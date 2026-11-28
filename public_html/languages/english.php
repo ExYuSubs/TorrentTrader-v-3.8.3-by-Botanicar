@@ -13,6 +13,9 @@
 $LANG = [];
 $LANG["PLURAL_FORMS"] = "n != 1";
 $LANG["READMORE"] = "Read More...";
+$LANG["YOUR_SNATCH_LIST"] = "Your snatch list";
+$LANG["DONATE_UPLOAD"] = "Donate upload";
+$LANG["LAST_CLEANUP"] = "Last cleanup";
 $LANG["EMAILS_LIST"] = "Email list";
 $LANG["TORRENTFREAK"] = "TorrentFreak";
 $LANG["FREE_REG_IS"] = "Registration is";
