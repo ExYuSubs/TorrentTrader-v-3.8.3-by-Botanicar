@@ -267,18 +267,38 @@ CONTENTS
      version of the domain (8.1 or newer).
 
 
-     <img width="1000" height="904" alt="1_requirements" src="https://github.com/user-attachments/assets/feb0de66-3baa-4fb7-9036-0dbbde92870d" />
 
-     <img width="1000" height="800" alt="2a_database_form" src="https://github.com/user-attachments/assets/a3eb3368-92d8-4688-a973-e6a1c58cd189" />
 
-<img width="1000" height="945" alt="2c_database_import" src="https://github.com/user-attachments/assets/5558388a-7ae6-41a1-9cf0-ca3bf2371346" />
 
-<img width="1000" height="811" alt="2b_database_connected" src="https://github.com/user-attachments/assets/af54fe15-9cce-4be4-a879-7b8475f4cbe7" />
 
-<img width="1000" height="800" alt="4_owner_account" src="https://github.com/user-attachments/assets/d0752f3f-8fc7-41f7-a7ad-aee315f1921c" />
 
-<img width="1000" height="800" alt="3_site" src="https://github.com/user-attachments/assets/606bce14-8420-4c24-9d02-7a7f22b6a38d" />
+<img width="1000" height="904" alt="1_requirements" src="https://github.com/user-attachments/assets/a2ca36bf-e2c4-4d69-8eef-0d95c171418e" />
 
-<img width="1000" height="800" alt="6_already_installed" src="https://github.com/user-attachments/assets/155f91f0-a87c-45e5-b81f-bf47a296e5a7" />
+<img width="1000" height="800" alt="2a_database_form" src="https://github.com/user-attachments/assets/2514b265-e284-48b7-8b83-d1ef080551b3" />
 
-<img width="1000" height="800" alt="5_finish" src="https://github.com/user-attachments/assets/e78b2be5-9db8-4085-9e8b-4c0245ad4a07" />
+<img width="1000" height="811" alt="2b_database_connected" src="https://github.com/user-attachments/assets/e9e3ea25-4933-4033-b2bb-1f9d4b7c554d" />
+
+<img width="1000" height="945" alt="2c_database_import" src="https://github.com/user-attachments/assets/f65189f5-e815-4bf2-8aca-9ee872824a12" />
+
+<img width="1000" height="800" alt="3_site" src="https://github.com/user-attachments/assets/77c1d393-5b7e-41e2-ac3e-e29b30f7528c" />
+
+<img width="1000" height="800" alt="4_owner_account" src="https://github.com/user-attachments/assets/c2dc0251-5634-4a10-abe5-03dfcdb3a2a0" />
+
+<img width="1000" height="800" alt="5_finish" src="https://github.com/user-attachments/assets/fc9d1b70-9fed-4d0c-80f1-d23cc16b1f1d" />
+
+<img width="1000" height="800" alt="6_already_installed" src="https://github.com/user-attachments/assets/79982323-2489-4f1a-b7a4-713500ed547b" />
+
+<img width="1000" height="600" alt="7_site_closed_until_install_php_deleted" src="https://github.com/user-attachments/assets/7c28dd14-5150-42c6-af3e-9f9f707d2516" />
+
+
+
+
+
+
+
+
+
+
+
+
+
