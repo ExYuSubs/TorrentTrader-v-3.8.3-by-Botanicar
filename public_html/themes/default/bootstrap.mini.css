@@ -1,0 +1,137 @@
+/* ==========================================================
+   modal.css - search modal (bez Bootstrapa)
+   Smjesti u: /themes/default/modal.css
+   Tema se mijenja preko atributa data-theme na <html>:
+     <html data-theme="dark">  /  <html data-theme="light">
+   Sve boje se mijenjaju samo u varijablama ispod.
+   ========================================================== */
+
+/* ---------- DARK (podrazumijevano) ---------- */
+:root,
+:root[data-theme="dark"]{
+  --sm-overlay-bg:   rgba(0,0,0,.65);
+  --sm-box-bg:       #121212;
+  --sm-box-text:     #e8e8e8;
+  --sm-box-border:   #2a2a2a;
+  --sm-divider:      #6c757d;
+  --sm-title:        #ffffff;
+  --sm-close:        #aaaaaa;
+  --sm-close-hover:  #ffffff;
+  --sm-row-bg:       #1c1c1c;
+  --sm-field-bg:     #8a9099;
+  --sm-field-text:   #ffffff;
+  --sm-field-ph:     #e6e9ee;
+  --sm-input-border: #1b4a8a;
+  --sm-focus:        #3b82f6;
+  --sm-option-bg:    #2b2f36;
+  --sm-option-text:  #ffffff;
+  --sm-arrow:        #ffffff;
+  --sm-btn-bg:       #28a745;
+  --sm-btn-bg-hover: #218838;
+  --sm-btn-text:     #ffffff;
+  --sm-shadow:       0 10px 40px rgba(0,0,0,.6);
+}
+
+/* ---------- LIGHT ---------- */
+:root[data-theme="light"]{
+  --sm-overlay-bg:   rgba(0,0,0,.45);
+  --sm-box-bg:       #ffffff;
+  --sm-box-text:     #222222;
+  --sm-box-border:   #d5d9de;
+  --sm-divider:      #dee2e6;
+  --sm-title:        #111111;
+  --sm-close:        #777777;
+  --sm-close-hover:  #000000;
+  --sm-row-bg:       #f3f5f7;
+  --sm-field-bg:     #ffffff;
+  --sm-field-text:   #222222;
+  --sm-field-ph:     #7a828c;
+  --sm-input-border: #b8c0c9;
+  --sm-focus:        #2563eb;
+  --sm-option-bg:    #ffffff;
+  --sm-option-text:  #222222;
+  --sm-arrow:        #444444;
+  --sm-btn-bg:       #28a745;
+  --sm-btn-bg-hover: #218838;
+  --sm-btn-text:     #ffffff;
+  --sm-shadow:       0 10px 40px rgba(0,0,0,.25);
+}
+
+/* ---------- Layout ---------- */
+.sm-overlay{
+  display:none;position:fixed;inset:0;z-index:99999;
+  background:var(--sm-overlay-bg);
+  align-items:flex-start;justify-content:center;
+  padding:60px 15px 15px;overflow-y:auto;
+}
+.sm-overlay.sm-open{display:flex}
+
+.sm-box{
+  width:100%;max-width:800px;
+  background:var(--sm-box-bg);color:var(--sm-box-text);
+  border:1px solid var(--sm-box-border);border-radius:6px;
+  box-shadow:var(--sm-shadow);font-family:inherit;
+}
+
+.sm-head{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:16px 20px;border-bottom:1px solid var(--sm-divider);
+}
+.sm-title{margin:0;font-size:18px;font-weight:600;color:var(--sm-title)}
+.sm-title i{margin-right:6px}
+.sm-close{
+  background:none;border:0;color:var(--sm-close);
+  font-size:26px;line-height:1;cursor:pointer;padding:0 4px;
+}
+.sm-close:hover{color:var(--sm-close-hover)}
+
+.sm-body{padding:20px}
+
+.sm-input,.sm-select{
+  display:block;width:100%;box-sizing:border-box;
+  background-color:var(--sm-field-bg);color:var(--sm-field-text);
+  border:0;border-radius:4px;padding:10px 12px;
+  font-size:14px;font-family:inherit;margin:0;height:auto;
+}
+.sm-input{margin-bottom:16px;border:1px solid var(--sm-input-border)}
+.sm-input::placeholder{color:var(--sm-field-ph);opacity:.85}
+.sm-input:focus,.sm-select:focus{outline:2px solid var(--sm-focus);outline-offset:0}
+
+.sm-row{
+  display:flex;gap:16px;
+  background:var(--sm-row-bg);padding:14px;border-radius:4px;
+}
+.sm-col{flex:1;min-width:0}
+
+.sm-select{
+  -webkit-appearance:none;-moz-appearance:none;appearance:none;
+  cursor:pointer;padding-right:30px;text-transform:uppercase;font-weight:600;
+  border:1px solid transparent;
+}
+/* strelica selecta - boja iz --sm-arrow */
+.sm-col{position:relative}
+.sm-col::after{
+  content:"";position:absolute;right:12px;top:50%;margin-top:-2px;
+  border:5px solid transparent;border-top-color:var(--sm-arrow);
+  pointer-events:none;
+}
+.sm-select option{background:var(--sm-option-bg);color:var(--sm-option-text)}
+
+.sm-foot{
+  display:flex;justify-content:flex-end;
+  padding:14px 20px;border-top:1px solid var(--sm-divider);
+}
+.sm-btn{
+  background:var(--sm-btn-bg);color:var(--sm-btn-text);
+  border:0;border-radius:4px;padding:8px 16px;
+  font-size:13px;font-weight:700;cursor:pointer;
+  text-transform:uppercase;font-family:inherit;
+}
+.sm-btn:hover{background:var(--sm-btn-bg-hover)}
+
+body.sm-lock{overflow:hidden}
+
+@media (max-width:640px){
+  .sm-overlay{padding-top:20px}
+  .sm-row{flex-direction:column;gap:10px}
+}

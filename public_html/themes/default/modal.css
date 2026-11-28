@@ -1,0 +1,148 @@
+/* ==========================================================
+   modal.css - search modal (bez Bootstrapa)
+   Smjesti u: /themes/default/modal.css
+
+   Boje se automatski preuzimaju iz varijabli tvoje teme
+   (--bg, --panel, --panel-alt, --border, --text, --muted)
+   pa prate dark/light toggle. Druga vrijednost u var(...)
+   je rezervna, ako varijabla u temi ne postoji.
+   ========================================================== */
+
+:root{
+  --sm-overlay-bg:   rgba(0,0,0,.6);
+  --sm-box-bg:       var(--panel,     #121f38);
+  --sm-box-text:     var(--text,      #e7edf7);
+  --sm-box-border:   var(--border,    rgba(255,255,255,.12));
+  --sm-divider:      var(--border,    rgba(255,255,255,.12));
+  --sm-title:        var(--text,      #e7edf7);
+  --sm-row-bg:       var(--panel-alt, #16274a);
+  --sm-field-bg:     var(--bg,        #0b1526);
+  --sm-field-text:   var(--text,      #e7edf7);
+  --sm-field-ph:     var(--muted,     #92a2bf);
+  --sm-field-border: var(--border,    rgba(255,255,255,.12));
+  --sm-focus:        #3b82f6;
+  --sm-option-bg:    var(--panel,     #121f38);
+  --sm-option-text:  var(--text,      #e7edf7);
+  --sm-arrow:        var(--text,      #e7edf7);
+  --sm-btn-bg:       #28a745;
+  --sm-btn-bg-hover: #218838;
+  --sm-btn-text:     #ffffff;
+  --sm-close-bg:     #dc3545;   /* crveno X dugme */
+  --sm-close-hover:  #b02a37;
+  --sm-close-text:   #ffffff;
+  --sm-shadow:       0 10px 40px rgba(0,0,0,.5);
+  --sm-speed:        .35s;      /* brzina fade/slide efekta */
+}
+
+/* Rezervne vrijednosti za light, samo ako tema nema svoje varijable */
+:root[data-theme="light"]{
+  --sm-overlay-bg:   rgba(0,0,0,.4);
+  --sm-box-bg:       var(--panel,     #ffffff);
+  --sm-box-text:     var(--text,      #1f2937);
+  --sm-box-border:   var(--border,    #d5d9de);
+  --sm-divider:      var(--border,    #dee2e6);
+  --sm-title:        var(--text,      #111827);
+  --sm-row-bg:       var(--panel-alt, #f3f5f7);
+  --sm-field-bg:     var(--bg,        #ffffff);
+  --sm-field-text:   var(--text,      #1f2937);
+  --sm-field-ph:     var(--muted,     #6b7280);
+  --sm-field-border: var(--border,    #b8c0c9);
+  --sm-option-bg:    var(--panel,     #ffffff);
+  --sm-option-text:  var(--text,      #1f2937);
+  --sm-arrow:        var(--text,      #1f2937);
+  --sm-shadow:       0 10px 40px rgba(0,0,0,.2);
+}
+
+/* ---------- Overlay (fade) ---------- */
+.sm-overlay{
+  position:fixed;inset:0;z-index:99999;
+  display:flex;align-items:center;justify-content:center;
+  padding:15px;overflow-y:auto;
+  background:var(--sm-overlay-bg);
+  opacity:0;visibility:hidden;pointer-events:none;
+  transition:opacity var(--sm-speed) ease, visibility 0s linear var(--sm-speed);
+}
+.sm-overlay.sm-open{
+  opacity:1;visibility:visible;pointer-events:auto;
+  transition:opacity var(--sm-speed) ease, visibility 0s;
+}
+
+/* ---------- Prozor (klizi odozgo prema sredini) ---------- */
+.sm-box{
+  width:100%;max-width:800px;margin:auto;
+  background:var(--sm-box-bg);color:var(--sm-box-text);
+  border:1px solid var(--sm-box-border);border-radius:8px;
+  box-shadow:var(--sm-shadow);font-family:inherit;
+  transform:translateY(-80px);
+  transition:transform var(--sm-speed) ease;
+}
+.sm-overlay.sm-open .sm-box{transform:translateY(0)}
+
+.sm-head{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 20px;border-bottom:1px solid var(--sm-divider);
+}
+.sm-title{margin:0;font-size:18px;font-weight:600;color:var(--sm-title)}
+.sm-title i{margin-right:6px}
+
+/* ---------- Crveno X dugme ---------- */
+.sm-close{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:32px;height:32px;padding:0;margin:0;
+  background:var(--sm-close-bg);color:var(--sm-close-text);
+  border:0;border-radius:6px;
+  font-size:22px;line-height:1;cursor:pointer;
+  transition:background .2s ease;
+}
+.sm-close:hover{background:var(--sm-close-hover)}
+
+/* ---------- Forma ---------- */
+.sm-body{padding:20px}
+
+.sm-input,.sm-select{
+  display:block;width:100%;box-sizing:border-box;
+  background-color:var(--sm-field-bg);color:var(--sm-field-text);
+  border:1px solid var(--sm-field-border);border-radius:4px;
+  padding:10px 12px;font-size:14px;font-family:inherit;margin:0;height:auto;
+}
+.sm-input{margin-bottom:16px}
+.sm-input::placeholder{color:var(--sm-field-ph);opacity:1}
+.sm-input:focus,.sm-select:focus{outline:2px solid var(--sm-focus);outline-offset:0}
+
+.sm-row{
+  display:flex;gap:16px;
+  background:var(--sm-row-bg);padding:14px;border-radius:4px;
+}
+.sm-col{flex:1;min-width:0;position:relative}
+
+.sm-select{
+  -webkit-appearance:none;-moz-appearance:none;appearance:none;
+  cursor:pointer;padding-right:30px;text-transform:uppercase;font-weight:600;
+}
+.sm-select option{background:var(--sm-option-bg);color:var(--sm-option-text)}
+.sm-col::after{
+  content:"";position:absolute;right:12px;top:50%;margin-top:-2px;
+  border:5px solid transparent;border-top-color:var(--sm-arrow);
+  pointer-events:none;
+}
+
+.sm-foot{
+  display:flex;justify-content:flex-end;
+  padding:14px 20px;border-top:1px solid var(--sm-divider);
+}
+.sm-btn{
+  background:var(--sm-btn-bg);color:var(--sm-btn-text);
+  border:0;border-radius:4px;padding:8px 16px;
+  font-size:13px;font-weight:700;cursor:pointer;
+  text-transform:uppercase;font-family:inherit;
+}
+.sm-btn:hover{background:var(--sm-btn-bg-hover)}
+
+body.sm-lock{overflow:hidden}
+
+@media (max-width:640px){
+  .sm-row{flex-direction:column;gap:10px}
+}
+@media (prefers-reduced-motion:reduce){
+  .sm-overlay,.sm-box{transition:none}
+}
