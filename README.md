@@ -276,10 +276,6 @@ CONTENTS
 
 <img width="1000" height="800" alt="2a_database_form" src="https://github.com/user-attachments/assets/2514b265-e284-48b7-8b83-d1ef080551b3" />
 
-<img width="1000" height="811" alt="2b_database_connected" src="https://github.com/user-attachments/assets/e9e3ea25-4933-4033-b2bb-1f9d4b7c554d" />
-
-<img width="1000" height="945" alt="2c_database_import" src="https://github.com/user-attachments/assets/f65189f5-e815-4bf2-8aca-9ee872824a12" />
-
 <img width="1000" height="800" alt="3_site" src="https://github.com/user-attachments/assets/77c1d393-5b7e-41e2-ac3e-e29b30f7528c" />
 
 <img width="1000" height="800" alt="4_owner_account" src="https://github.com/user-attachments/assets/c2dc0251-5634-4a10-abe5-03dfcdb3a2a0" />
