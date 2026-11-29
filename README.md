@@ -38,7 +38,8 @@ CONTENTS
 2. REQUIREMENTS
 ---------------
   Required
-    - PHP 8.1 or newer (tested with PHP 8.5) 
+    - PHP 8.1 or newer (tested with PHP 8.5) https://img.shields.io/badge/PHP-8.1%20or%20higher-orange
+
     - PHP extensions: mysqli, mbstring, json
     - Argon2id password support in PHP (password_hash with PASSWORD_ARGON2ID)
     - MySQL 5.7+ / MariaDB 10.3+ (tested with MariaDB 10.11), utf8mb4,
