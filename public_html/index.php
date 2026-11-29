@@ -41,7 +41,11 @@ require_once("blocks/index-blocks/last_torrents_block.php");
 //====| End of Latest torrents block |====//
 
 //===| Start of Disclamer block |===//
+// The disclaimer is not shown in the middle column: it is kept here and printed
+// by the footer below all blocks, centred above "Powered by" (start page only).
+ob_start();
 require_once("blocks/index-blocks/disclamer_block.php");
+$GLOBALS["tt_footer_before"] = ob_get_clean();
 //====| End of Disclamer block |====//
 
 

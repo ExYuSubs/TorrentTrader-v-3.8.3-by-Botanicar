@@ -29,6 +29,13 @@ function_exists('T_') or die;
     </table>
   </div>
 <!-- End Content -->
+      <?php
+      // Content a page gives to the footer (the start page: the disclaimer),
+      // centred between the blocks and "Powered by".
+      if (!empty($GLOBALS["tt_footer_before"])) {
+          echo "<div class='tt-footer-before' style='max-width:1260px;margin:24px auto 30px;padding:0 12px'>" . $GLOBALS["tt_footer_before"] . "</div>";
+      }
+      ?>
       <!-- START FOOTER CODE -->
       <div class='credits'>
         <?php
@@ -113,7 +120,7 @@ function_exists('T_') or die;
   document.addEventListener('click', function (e) {
     var t = e.target.closest('[data-sm-open], [data-target="#searchModal"], a[href="#searchModal"]');
     if (t) { e.preventDefault(); openModal(); return; }
-    // Zatvaranje SAMO klikom na crveno X dugme
+    // Close ONLY with the red X button
     if (e.target.closest('[data-sm-close]')) closeModal();
   });
 })();
