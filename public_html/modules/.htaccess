@@ -1,0 +1,2 @@
+# Files are loaded only through core/router.php
+Require all denied
