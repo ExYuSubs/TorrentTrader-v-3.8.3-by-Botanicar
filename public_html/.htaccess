@@ -57,13 +57,14 @@ RewriteRule ^camelotemail/.+\.txt$ - [F,L,NC]
 #      /index.php              -> /
 #    Exceptions (stay .php): announce and scrape (torrent clients),
 #    download (.torrent file download), torrents-details (has its own
-#    /ID/name form) and account-logout (logout).
+#    /ID/name form), account-logout (logout) and install (the web
+#    installer: /install would hit the install/ folder and return 403).
 # ---------------------------------------------------------------------
 RewriteCond %{THE_REQUEST} ^GET\s/index\.php[\s?] [NC]
 RewriteRule ^index\.php$ %{ENV:PROTO}://%{HTTP_HOST}/ [R=301,L]
 
 RewriteCond %{THE_REQUEST} ^GET\s/([A-Za-z0-9_-]+)\.php[\s?] [NC]
-RewriteCond %1 !^(announce|scrape|download|torrents-details|account-logout)$ [NC]
+RewriteCond %1 !^(announce|scrape|download|torrents-details|account-logout|install)$ [NC]
 RewriteRule ^([A-Za-z0-9_-]+)\.php$ %{ENV:PROTO}://%{HTTP_HOST}/$1 [R=301,L]
 
 # ---------------------------------------------------------------------
