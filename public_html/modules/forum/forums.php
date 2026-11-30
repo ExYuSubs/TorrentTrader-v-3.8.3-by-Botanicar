@@ -656,6 +656,9 @@ function fx_assets() {
 .fx-prev-h{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-bottom:1px dashed var(--fx-ln2);color:var(--fx-mu);font-size:12px}
 .fx-prev-b{padding:12px;overflow-wrap:anywhere}
 .fx-closed .fx-ed-in{display:none}
+/* reply box after the "Reply" button: short blue glow so it is easy to see */
+@keyframes fxFlash{0%{box-shadow:0 0 0 0 rgba(76,155,232,.0)}25%{box-shadow:0 0 0 4px rgba(76,155,232,.55)}100%{box-shadow:0 0 0 0 rgba(76,155,232,0)}}
+.fx-ed.fx-flash{animation:fxFlash 1.6s ease-out 2;border-radius:10px}
 .fx-fake{display:block;width:100%;padding:14px 16px;border:0;background:var(--fx-c1);color:var(--fx-mu);text-align:left;cursor:text;font:inherit}
 .fx:not(.x) .fx-ed:not(.fx-closed) .fx-fake{display:none}
 .fx-hist{border:1px solid var(--fx-ln2);border-radius:12px;margin:0 0 12px;overflow:hidden}
@@ -747,6 +750,20 @@ function fx_assets() {
 		var act = el.getAttribute('data-fx'), ed = el.closest('.fx-ed');
 		if (act === 'quote') { if (window.fxQuote(el.getAttribute('data-q'))) ev.preventDefault(); return; }
 		if (act === 'confirm') { if (!confirm(el.getAttribute('data-msg'))) ev.preventDefault(); return; }
+		if (act === 'open' && !ed) {
+			// "Reply" button at the top of the topic: open the reply box at the end of the page
+			var box = document.querySelector('#reply .fx-ed') || document.querySelector('.fx-ed');
+			if (!box) return;   // no reply box on this page: the link opens the reply page
+			ev.preventDefault();
+			box.classList.remove('fx-closed');
+			box.scrollIntoView({behavior: 'smooth', block: 'center'});
+			box.classList.remove('fx-flash');
+			void box.offsetWidth;   // restart the glow on every click
+			box.classList.add('fx-flash');
+			var bt = ta(box);
+			if (bt) setTimeout(function () { try { bt.focus({preventScroll: true}); } catch (e) { bt.focus(); } }, 350);
+			return;
+		}
 		if (!ed) return;
 		ev.preventDefault();
 		var t = ta(ed);
@@ -1393,7 +1410,9 @@ if ($action === 'viewtopic') {
 			? fx_post_button('unwatch', array('topicid' => $topicid), fx_t("FRM_UNWATCH", "Unwatch"), 'fa-eye-slash', 'fx-btn is-on')
 			: fx_post_button('watch', array('topicid' => $topicid), fx_t("FRM_WATCH", "Watch"), 'fa-eye', 'fx-btn');
 	if (fx_can_write($f) && ($t['locked'] !== 'yes' || $fx_mod))
-		$btn .= "<a class='fx-btn is-pri' href='#reply' data-fx='open' onclick=\"var e=document.querySelector('.fx-ed');if(e){e.classList.remove('fx-closed');}\"><i class='fa-solid fa-reply'></i> " . fx_t("FRM_REPLY", "Reply") . "</a>";
+		// the page has <base href="/">, so href='#reply' went to the start page (/#reply);
+		// the script opens the reply box below, the address is only the fallback without JavaScript
+		$btn .= "<a class='fx-btn is-pri' href='forums.php?action=reply&amp;topicid=$topicid' data-fx='open'><i class='fa-solid fa-reply'></i> " . fx_t("FRM_REPLY", "Reply") . "</a>";
 	fx_page_start($t['subject'], $crumbs, $btn);
 
 	if ($t['deleted'] === 'yes')
