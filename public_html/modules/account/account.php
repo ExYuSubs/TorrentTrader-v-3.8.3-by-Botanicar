@@ -18,6 +18,8 @@
 #   - settings: "Accept PMs" always showed "From all" - now shows the saved value
 #   - change password: "too short" was overwritten by the next check - fixed
 #   - your torrents: no SQL error when you have no torrents (page 0 / negative LIMIT)
+#   - (30.11.2026) settings: language choice under the theme; theme and language are
+#     saved only when they exist
 #   - PHP 8.5: no warnings for missing form fields (teams, acceptpms...) and for an
 #     avatar URL that is not an image
 #
@@ -222,6 +224,12 @@ if ($action == "edit_settings") {
 		foreach ($ss_sa as $ss_name => $ss_id)
 			$stylesheets .= "<option value='$ss_id'" . ($ss_id == $CURUSER["stylesheet"] ? " selected='selected'" : "") . ">" . htmlspecialchars($ss_name) . "</option>\n";
 
+		// languages (Admin CP -> Site languages)
+		$languages = "";
+		$lg_r = SQL_Query_exec("SELECT id, name FROM languages ORDER BY name");
+		while ($lg_a = mysqli_fetch_assoc($lg_r))
+			$languages .= "<option value='" . (int) $lg_a["id"] . "'" . ((int) $lg_a["id"] === (int) $CURUSER["language"] ? " selected='selected'" : "") . ">" . htmlspecialchars($lg_a["name"]) . "</option>\n";
+
 		// countries
 		$countries = "<option value='0'>----</option>\n";
 		$ct_r = SQL_Query_exec("SELECT id, name FROM countries ORDER BY name");
@@ -357,6 +365,10 @@ if ($action == "edit_settings") {
 				<div class="tt-field-control"><select id="acc-theme" name="stylesheet"><?php echo $stylesheets; ?></select></div>
 			</div>
 			<div class="tt-field">
+				<label for="acc-lang"><i class="fa-solid fa-language"></i><?php echo T_("LANGUAGE"); ?></label>
+				<div class="tt-field-control"><select id="acc-lang" name="language"><?php echo $languages; ?></select></div>
+			</div>
+			<div class="tt-field">
 				<label for="acc-tz"><i class="fa-solid fa-clock"></i><?php echo T_("TIMEZONE"); ?></label>
 				<div class="tt-field-control"><select id="acc-tz" name="tzoffset"><?php echo $tz; ?></select></div>
 			</div>
@@ -441,9 +453,10 @@ if ($action == "edit_settings") {
 		$teams      = $_POST["teams"] ?? null;
 		$timezone   = (int) ($_POST['tzoffset'] ?? 0);
 
-		if (is_valid_id($stylesheet))
+		// theme and language only when they exist (an unknown id would give an empty page)
+		if (is_valid_id($stylesheet) && mysqli_num_rows(SQL_Query_exec("SELECT id FROM stylesheets WHERE id = " . (int) $stylesheet)))
 			$updateset[] = "stylesheet = " . (int) $stylesheet;
-		if (is_valid_id($language))
+		if (is_valid_id($language) && mysqli_num_rows(SQL_Query_exec("SELECT id FROM languages WHERE id = " . (int) $language)))
 			$updateset[] = "language = " . (int) $language;
 		if (is_valid_id($teams) || $teams === "0")
 			$updateset[] = "team = " . (int) $teams;
