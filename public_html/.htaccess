@@ -1,1 +1,142 @@
+# =====================================================================
+#  Tracker - URL rewriting and router (universal, domain-independent)
+# =====================================================================
+#  All credits goes to M-Jay, MicroMonkey and me Botanicar
+#  Pretty links (permalinks):
+#    /7864/Torrent.name                 -> torrents-details.php?id=7864
+#    /tema-12, /tema-12-p148, /tema-12-plast -> forum topic (+ page)
+#    /forum-3, /forum-3-p2              -> forum (+ page)
+#    /account, /mailbox, /staff-chat... -> account.php, mailbox.php, ...
+#
+#  Old links (account.php, mailbox.php?..., forums.php?...) are redirected
+#  to the pretty form automatically. All access checks inside the PHP
+#  files stay the same, because the same file is executed.
+#
+#  This file contains NO domain names, IP addresses or absolute paths,
+#  so it works on any domain as long as the site is installed in the
+#  root of public_html. Requires Apache mod_rewrite and AllowOverride All.
+# =====================================================================
+
+Options -Indexes
+RewriteEngine On
+RewriteBase /
+ErrorDocument 404 /404.php
+
+# ---------------------------------------------------------------------
+# Camelot Mailer: block direct access to its .txt files
+# (receiver.txt = e-mail list, rt.txt = IP log, message/sender/subject).
+# Must stay BEFORE the "leave real files alone" rule, otherwise these
+# files would be publicly readable. mail.php keeps working normally
+# (logged-in admins only).
+# ---------------------------------------------------------------------
+RewriteRule ^camelotemail/.+\.txt$ - [F,L,NC]
+
+# ---------------------------------------------------------------------
+# 0) Old .php links -> pretty link (301)
+#    Only when a page is OPENED (GET). Forms that send data (POST) are
+#    not touched, so login, upload, messages... keep working.
+#      /account.php            -> /account
+#      /mailbox.php?compose=1  -> /mailbox?compose=1
+#      /index.php              -> /
+#    Exceptions (stay .php): announce and scrape (torrent clients),
+#    download (.torrent file download), torrents-details (has its own
+#    /ID/name form) and account-logout (logout).
+# ---------------------------------------------------------------------
+RewriteCond %{THE_REQUEST} ^GET\s/index\.php[\s?] [NC]
+RewriteRule ^index\.php$ / [R=301,L]
+
+RewriteCond %{THE_REQUEST} ^GET\s/([A-Za-z0-9_-]+)\.php[\s?] [NC]
+RewriteCond %1 !^(announce|scrape|download|torrents-details|account-logout)$ [NC]
+RewriteRule ^([A-Za-z0-9_-]+)\.php$ /$1 [R=301,L]
+
+# ---------------------------------------------------------------------
+# Leave real files and folders alone (images, css, js, .php...)
+# ---------------------------------------------------------------------
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# ---------------------------------------------------------------------
+# FORUM
+#   /tema-12        -> forums.php?action=viewtopic&topicid=12
+#   /tema-12-p148   -> forums.php?action=viewtopic&topicid=12&page=148
+#   /tema-12-plast  -> last page of the topic
+#   /forum-3        -> forums.php?action=viewforum&forumid=3
+#   /forum-3-p2     -> forums.php?action=viewforum&forumid=3&page=2
+# ---------------------------------------------------------------------
+RewriteRule ^tema-([0-9]+)(?:-p([0-9]+|last))?$ forums.php?action=viewtopic&topicid=$1&page=$2 [L,QSA]
+RewriteRule ^forum-([0-9]+)(?:-p([0-9]+))?$ forums.php?action=viewforum&forumid=$1&page=$2 [L,QSA]
+
+# ---------------------------------------------------------------------
+# Relative links from a /ID/name page
+# The theme uses relative paths (images/..., torrents.php...). On the
+# address /7864/name the browser requests them as /7864/images/..., so
+# they are mapped back to the root here.
+# ---------------------------------------------------------------------
+# a) images, css, js and other real files -> internal, invisible to the user
+RewriteCond %{DOCUMENT_ROOT}/$2 -f
+RewriteCond $2 !\.php$
+RewriteRule ^([0-9]+)/(.+)$ /$2 [L]
+
+# b) .php pages -> redirect to the real address (307 keeps POST forms)
+RewriteCond %{DOCUMENT_ROOT}/modules/admin/$2 -f [OR]
+RewriteCond %{DOCUMENT_ROOT}/modules/info/$2 -f [OR]
+RewriteCond %{DOCUMENT_ROOT}/modules/community/$2 -f [OR]
+RewriteCond %{DOCUMENT_ROOT}/modules/messages/$2 -f [OR]
+RewriteCond %{DOCUMENT_ROOT}/modules/forum/$2 -f [OR]
+RewriteCond %{DOCUMENT_ROOT}/modules/chat/$2 -f [OR]
+RewriteCond %{DOCUMENT_ROOT}/modules/files/$2 -f [OR]
+RewriteCond %{DOCUMENT_ROOT}/modules/account/$2 -f [OR]
+RewriteCond %{DOCUMENT_ROOT}/modules/torrents/$2 -f [OR]
+RewriteCond %{DOCUMENT_ROOT}/modules/tracker/$2 -f [OR]
+RewriteCond %{DOCUMENT_ROOT}/$2 -f
+RewriteRule ^([0-9]+)/(.+\.php)$ /$2 [R=307,L]
+
+# c) pages without .php (e.g. /7864/forums) -> redirect to /forums
+RewriteCond %{DOCUMENT_ROOT}/modules/admin/$2.php -f [OR]
+RewriteCond %{DOCUMENT_ROOT}/modules/info/$2.php -f [OR]
+RewriteCond %{DOCUMENT_ROOT}/modules/community/$2.php -f [OR]
+RewriteCond %{DOCUMENT_ROOT}/modules/messages/$2.php -f [OR]
+RewriteCond %{DOCUMENT_ROOT}/modules/forum/$2.php -f [OR]
+RewriteCond %{DOCUMENT_ROOT}/modules/chat/$2.php -f [OR]
+RewriteCond %{DOCUMENT_ROOT}/modules/files/$2.php -f [OR]
+RewriteCond %{DOCUMENT_ROOT}/modules/account/$2.php -f [OR]
+RewriteCond %{DOCUMENT_ROOT}/modules/torrents/$2.php -f [OR]
+RewriteCond %{DOCUMENT_ROOT}/modules/tracker/$2.php -f [OR]
+RewriteCond %{DOCUMENT_ROOT}/$2.php -f
+RewriteRule ^([0-9]+)/([A-Za-z0-9_-]+)$ /$2 [R=307,L]
+
+# d) torrent link from another torrent page (/7864/7850/name) -> /7850/name
+RewriteRule ^[0-9]+/([0-9]+/[^/]+)$ /$1 [R=301,L]
+
+# ---------------------------------------------------------------------
+# TORRENT: /ID/name  ->  torrents-details.php?id=ID
+# ---------------------------------------------------------------------
+RewriteRule ^([0-9]+)/([^/]+)$ torrents-details.php?id=$1 [L,QSA]
+
+# Old form from the first version (/ID-name) -> new form /ID/name
+RewriteRule ^([0-9]+)-([^/]+)$ /$1/$2 [R=301,L]
+
+# ---------------------------------------------------------------------
+# Other pages: /name -> name.php  (only if name.php really exists in root)
+#   /account, /watchedusers, /staff-chat, /vip-chat, /mailbox ...
+# ---------------------------------------------------------------------
+RewriteCond %{REQUEST_FILENAME}.php -f
+RewriteRule ^([A-Za-z0-9_-]+)$ $1.php [L,QSA]
+
+# =====================================================================
+# ROUTER - pages live in modules/ and includes/, only index.php is in root.
+# Addresses stay the same: if name.php is not in the root, core/router.php
+# loads it. Without this block every page returns "File not found".
+# =====================================================================
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^([A-Za-z0-9_-]+)\.php(/.*)$ core/router.php$2?_r=$1 [L,QSA]
+
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^([A-Za-z0-9_-]+)\.php$ core/router.php?_r=$1 [L,QSA]
+
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^([A-Za-z0-9_-]+)$ core/router.php?_r=$1 [L,QSA]
+# === END ROUTER ===
 
