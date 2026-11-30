@@ -1,7 +1,8 @@
 # =====================================================================
 #  Tracker - URL rewriting and router (universal, domain-independent)
-# =====================================================================
 #  All credits goes to M-Jay, MicroMonkey and me Botanicar
+#     Last update: 30.11.2026 22:58
+# =====================================================================
 #  Pretty links (permalinks):
 #    /7864/Torrent.name                 -> torrents-details.php?id=7864
 #    /tema-12, /tema-12-p148, /tema-12-plast -> forum topic (+ page)
