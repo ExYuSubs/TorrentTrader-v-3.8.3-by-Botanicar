@@ -57,7 +57,7 @@ $ACP_ACL = array(
 	// Owner / Team leader / Administrator panels
 	'groups' => 8, 'style' => 8, 'blocks' => 8, 'categories' => 8, 'massmail' => 8,
 	'invites' => 9, 'sqlerr' => 8, 'rules' => 8, 'users' => 8, 'seedbonus' => 8,
-	'censor' => 8, 'torrentlangs' => 8, 'mass2' => 8, 'globaltheme' => 8,
+	'censor' => 8, 'torrentlangs' => 8, 'languages' => 8, 'mass2' => 8, 'globaltheme' => 8,
 	'privacylevel' => 8, 'sitelog' => 8, 'clearstaffshoutbox' => 8, 'usersearch' => 8,
 	'messagespy' => 8, 'masspm' => 8, 'polls' => 8, 'emailbans' => 8, 'ipbans' => 8,
 	'news' => 8, 'whoswhere' => 8, 'torrentmanage' => 8, 'disabled' => 8, 'forum' => 8,
@@ -308,6 +308,9 @@ function admin_assets()
 	echo <<<'CSS'
 <style>
 @import url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css");
+/* 29.11.2026: --accent of the dark theme is the panel colour (#16274a), so icons and
+   links of the panel use --link and buttons use their own --acp-primary */
+:root{--acp-primary:#3a6bc4}
 .admin-panel{margin:18px 0;padding:4px 10px 10px;border:1px solid var(--border,#3a3a3a);border-radius:var(--radius,8px)}
 .admin-panel-title{font-size:13px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;margin:6px 0 0 4px}
 .admin-menu{width:100%;border-collapse:separate;border-spacing:14px;table-layout:fixed}
@@ -318,7 +321,7 @@ function admin_assets()
 .admin-menu .admin-icon{font-size:48px;line-height:1;color:var(--c) !important}
 .admin-menu .admin-label{font-size:12.5px;font-weight:600;line-height:1.3;color:var(--c);text-transform:uppercase;letter-spacing:.4px}
 .admin-action-icon{display:inline-block;padding:3px 5px;font-size:18px;color:var(--danger,#d73a49);transition:transform .15s ease,opacity .15s ease}
-.admin-action-icon.admin-edit-icon{color:var(--accent,#4c9be8)}
+.admin-action-icon.admin-edit-icon{color:var(--link,#4c9be8)}
 a:hover .admin-action-icon{transform:scale(1.15);opacity:.8}
 .admin-status-icon{margin:0 3px;font-size:15px;vertical-align:middle}
 .admin-yes,.admin-arrow-up{color:#2ea44f}
@@ -328,11 +331,11 @@ a:hover .admin-action-icon{transform:scale(1.15);opacity:.8}
 .acp-wrap{max-width:1100px;margin:12px auto;padding:0 4px}
 .acp-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
 .acp-intro{font-size:13px;opacity:.85;line-height:1.5}
-.acp-intro i{color:var(--accent,#4c9be8);margin-right:4px}
+.acp-intro i{color:var(--link,#4c9be8);margin-right:4px}
 .acp-card{background:var(--surface,#232323);border:1px solid var(--border,#3a3a3a);border-radius:var(--radius,8px);margin-bottom:16px;overflow:hidden}
 .acp-card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 16px;border-bottom:1px solid var(--border,#3a3a3a);background:var(--surface-2,#2c2c2c)}
 .acp-card-title{font-size:13px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;display:flex;align-items:center;gap:8px}
-.acp-card-title i{color:var(--accent,#4c9be8)}
+.acp-card-title i{color:var(--link,#4c9be8)}
 .acp-pill{min-width:26px;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:700;text-align:center}
 .acp-pill-on{background:rgba(46,164,79,.18);color:#2ea44f}
 .acp-pill-off{background:rgba(215,58,73,.16);color:var(--danger,#d73a49)}
@@ -347,21 +350,21 @@ a:hover .admin-action-icon{transform:scale(1.15);opacity:.8}
 .acp-muted{opacity:.75}
 .acp-tag{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:600;text-transform:capitalize;border:1px solid var(--border,#3a3a3a)}
 .acp-num{display:inline-block;min-width:26px;padding:2px 6px;border-radius:6px;background:var(--surface-2,#2c2c2c);font-weight:700;font-variant-numeric:tabular-nums}
-.acp-icon-btn{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:8px;border:1px solid var(--border,#3a3a3a);color:var(--accent,#4c9be8) !important;text-decoration:none !important;transition:background-color .15s ease,border-color .15s ease}
-.acp-icon-btn:hover{border-color:var(--accent,#4c9be8);background:var(--surface-2,#2c2c2c)}
+.acp-icon-btn{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:8px;border:1px solid var(--border,#3a3a3a);color:var(--link,#4c9be8) !important;text-decoration:none !important;transition:background-color .15s ease,border-color .15s ease}
+.acp-icon-btn:hover{border-color:var(--link,#4c9be8);background:var(--surface-2,#2c2c2c)}
 .acp-empty{padding:22px;text-align:center;opacity:.6;font-size:13px}
 .acp-btn{display:inline-flex;align-items:center;gap:7px;padding:9px 16px;border-radius:8px;border:1px solid var(--border,#3a3a3a);background:var(--surface-2,#2c2c2c);color:inherit;font:inherit;font-size:13px;font-weight:600;cursor:pointer;text-decoration:none !important;transition:filter .15s ease,transform .15s ease}
 .acp-btn:hover{filter:brightness(1.12);transform:translateY(-1px)}
-.acp-btn-primary{background:var(--accent,#4c9be8);border-color:var(--accent,#4c9be8);color:#fff !important}
-.acp-step{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--accent,#4c9be8);color:#fff;font-size:12px}
+.acp-btn-primary{background:var(--acp-primary);border-color:var(--acp-primary);color:#fff !important}
+.acp-step{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--acp-primary);color:#fff;font-size:12px}
 .acp-check-all{font-size:12.5px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:6px}
 .acp-chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;padding:16px}
 .acp-chip{position:relative;cursor:pointer;display:block}
 .acp-chip input{position:absolute;opacity:0;pointer-events:none}
 .acp-chip-body{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border:1px solid var(--border,#3a3a3a);border-radius:8px;transition:border-color .15s ease,background-color .15s ease}
-.acp-chip:hover .acp-chip-body{border-color:var(--accent,#4c9be8)}
-.acp-chip input:checked + .acp-chip-body{border-color:var(--accent,#4c9be8);background:rgba(76,155,232,.14)}
-.acp-chip input:focus-visible + .acp-chip-body{outline:2px solid var(--accent,#4c9be8);outline-offset:2px}
+.acp-chip:hover .acp-chip-body{border-color:var(--link,#4c9be8)}
+.acp-chip input:checked + .acp-chip-body{border-color:var(--link,#4c9be8);background:rgba(76,155,232,.14)}
+.acp-chip input:focus-visible + .acp-chip-body{outline:2px solid var(--link,#4c9be8);outline-offset:2px}
 .acp-chip-name{font-size:13px;font-weight:600}
 .acp-chip-count{font-size:11.5px;padding:1px 8px;border-radius:999px;background:var(--surface-2,#2c2c2c);opacity:.85;font-variant-numeric:tabular-nums}
 .acp-selected{padding:0 16px 14px;font-size:12.5px;opacity:.85}
@@ -369,7 +372,7 @@ a:hover .admin-action-icon{transform:scale(1.15);opacity:.8}
 .acp-field label{display:block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;margin-bottom:6px;opacity:.8}
 .acp-req{color:var(--danger,#d73a49)}
 .acp-input{width:100%;box-sizing:border-box;padding:9px 12px;border-radius:8px;border:1px solid var(--border,#3a3a3a);background:var(--surface-2,#2c2c2c);color:inherit;font:inherit;font-size:14px}
-.acp-input:focus{outline:none;border-color:var(--accent,#4c9be8)}
+.acp-input:focus{outline:none;border-color:var(--link,#4c9be8)}
 .acp-editor{padding-bottom:12px;overflow-x:auto}
 .acp-actions{display:flex;justify-content:flex-end;gap:10px;margin-bottom:10px}
 @media (max-width:600px){
@@ -387,10 +390,94 @@ a:hover .admin-action-icon{transform:scale(1.15);opacity:.8}
 .acp-note{text-align:center;margin:10px 0;line-height:1.6}
 .acp-good{color:#2ea44f}
 .acp-bad{color:var(--danger,#d73a49)}
-.acp-info{color:var(--accent,#4c9be8)}
+.acp-info{color:var(--link,#4c9be8)}
 .acp-orange{color:#e08a00}
+/* ===| Number fields:  -  [value]  +  (same look as Site settings) |=== */
+.acp-numbox{display:inline-flex;align-items:stretch;height:34px;border:1px solid var(--border-strong,#2a4170);border-radius:8px;background:var(--bg,#0b1526);overflow:hidden;vertical-align:middle}
+.acp-numbox:focus-within{border-color:var(--link,#4c9be8)}
+.acp-numbox .acp-numinp{width:72px;height:auto;border:0;border-radius:0;background:transparent;color:var(--text,#e7edf7);text-align:center;padding:0 6px;font:inherit;font-variant-numeric:tabular-nums;-moz-appearance:textfield;appearance:textfield}
+.acp-numbox .acp-numinp:focus{outline:none}
+.acp-numbox .acp-numinp::-webkit-inner-spin-button,.acp-numbox .acp-numinp::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.acp-numbox .acp-numinp.acp-numinp-wide{width:110px}
+.acp-numstep{width:30px;border:0;background:var(--surface-2,#16274a);color:var(--text-muted,#92a2bf);font-size:12px;cursor:pointer;padding:0}
+.acp-numstep:hover{color:var(--link,#4c9be8);background:color-mix(in srgb,var(--link,#4c9be8) 12%,var(--surface-2,#16274a))}
+.acp-numstep:first-child{border-right:1px solid var(--border-strong,#2a4170)}
+.acp-numstep:last-child{border-left:1px solid var(--border-strong,#2a4170)}
+/* ===| Message Spy |=== */
+.acp-stats{display:flex;flex-wrap:wrap;gap:8px}
+.acp-stat{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;border:1px solid var(--border-strong,#2a4170);background:var(--surface-2,#16274a);font-size:12.5px}
+.acp-stat b{font-variant-numeric:tabular-nums}
+.acp-stat i{color:var(--link,#4c9be8)}
+.acp-spy td{vertical-align:top}
+.acp-spy .acp-spy-who{width:230px;min-width:230px}
+.acp-spy-line{display:flex;align-items:center;gap:7px;white-space:nowrap;line-height:1.9}
+.acp-spy-line .lbl{min-width:80px;flex:none;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;opacity:.6}
+.acp-spy-line a,.acp-spy-line b{overflow:hidden;text-overflow:ellipsis;max-width:140px;display:inline-block;vertical-align:bottom}
+.acp-spy-subj{font-weight:700;margin-bottom:4px}
+.acp-spy-msg{line-height:1.6;word-break:break-word}
+.acp-spy .acp-spy-date{white-space:nowrap;width:1%;opacity:.85;font-variant-numeric:tabular-nums}
+.acp-spy .acp-spy-chk{width:1%}
+.acp-badge{display:inline-flex;align-items:center;gap:5px;padding:1px 9px;border-radius:999px;font-size:11.5px;font-weight:700}
+.acp-badge-yes{background:rgba(46,164,79,.16);color:#2ea44f}
+.acp-badge-no{background:rgba(215,58,73,.16);color:var(--danger,#d73a49)}
+.acp-btn-danger{background:transparent;border-color:var(--danger,#d73a49);color:var(--danger,#d73a49) !important}
+.acp-btn-danger-solid{background:var(--danger,#d73a49);border-color:var(--danger,#d73a49);color:#fff !important}
+.acp-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 16px;border-top:1px solid var(--border,#3a3a3a);background:var(--surface-2,#2c2c2c)}
+/* ===| Categories |=== */
+.acp-caticon{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:9px;background:var(--surface-2,#16274a);border:1px solid var(--border-strong,#2a4170);font-size:15px}
+.acp-caticon img{max-width:26px;max-height:26px}
+.acp-actions-cell{white-space:nowrap;text-align:right}
+.acp-actions-cell .acp-icon-btn{margin-left:6px}
+button.acp-icon-btn{background:transparent;padding:0;font:inherit;cursor:pointer;vertical-align:middle}
+.acp-icon-btn.acp-icon-del{color:var(--danger,#d73a49) !important}
+.acp-icon-btn.acp-icon-del:hover{border-color:var(--danger,#d73a49)}
+.acp-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 8px;padding-bottom:12px}
+.acp-form-grid .acp-field{padding-bottom:6px}
+.acp-hint{display:block;font-size:12px;opacity:.65;margin-top:5px;text-transform:none;letter-spacing:0;font-weight:400}
+.acp-inline{display:flex;align-items:center;gap:10px}
+.acp-color{width:42px;height:38px;padding:2px;border-radius:8px;border:1px solid var(--border,#3a3a3a);background:var(--surface-2,#2c2c2c);cursor:pointer}
+@media (max-width:700px){.acp-form-grid{grid-template-columns:1fr}.acp-spy .acp-spy-who{width:auto;min-width:0}}
 </style>
+<script>
+/* number fields of the panel: wrap each input.acp-numinp in  -  [value]  +  */
+document.addEventListener('DOMContentLoaded', function () {
+	document.querySelectorAll('input.acp-numinp').forEach(function (inp) {
+		if (inp.parentNode.classList.contains('acp-numbox')) return;
+		var box = document.createElement('span');
+		box.className = 'acp-numbox';
+		inp.parentNode.insertBefore(box, inp);
+		function btn(icon, dir) {
+			var b = document.createElement('button');
+			b.type = 'button';
+			b.className = 'acp-numstep';
+			b.setAttribute('aria-label', dir < 0 ? '-' : '+');
+			b.innerHTML = "<i class='fa-solid " + icon + "'></i>";
+			b.addEventListener('click', function () {
+				var inc = parseFloat(inp.getAttribute('data-inc') || inp.step || '1') || 1;
+				var v = inp.value === '' ? (inp.min !== '' ? parseFloat(inp.min) : 0) : parseFloat(inp.value) + dir * inc;
+				if (isNaN(v)) v = 0;
+				if (inp.min !== '') v = Math.max(parseFloat(inp.min), v);
+				if (inp.max !== '') v = Math.min(parseFloat(inp.max), v);
+				inp.value = Math.round(v * 100) / 100;
+				inp.dispatchEvent(new Event('input', {bubbles: true}));
+			});
+			return b;
+		}
+		box.appendChild(btn('fa-minus', -1));
+		box.appendChild(inp);
+		box.appendChild(btn('fa-plus', 1));
+	});
+});
+</script>
 CSS;
+}
+
+/** Number field with  -  [value]  +  buttons (the buttons are added by the script of admin_assets()). */
+function acp_num_input($name, $value, $min = 0, $max = '', $step = 1, $extra = '')
+{
+	$cls = strpos($extra, 'class=') === false ? " class='acp-numinp'" : '';   // $extra may bring its own class (must keep acp-numinp)
+	return "<input type='number'" . $cls . " name='" . tt_h($name) . "' value='" . tt_h((string)$value) . "' min='" . tt_h((string)$min) . "'"
+		. ($max !== '' ? " max='" . tt_h((string)$max) . "'" : "") . " step='" . tt_h((string)$step) . "'" . ($extra !== '' ? ' ' . $extra : '') . " />";
 }
 
 // stdhead() + FA styles on EVERY page of the admin panel (not only where navmenu() is called)
@@ -507,7 +594,8 @@ function navmenu()
 			array('admincp.php?action=seedbonus', 'fa-seedling', T_("SEED_BONUS_MANAGER")),
 			array('admincp.php?action=censor', 'fa-filter', T_("WORD_CENSOR")),
 			array('inactiveusers.php', 'fa-user-slash', T_("INACTIVE_USERS_MANAGER")),
-			array('admincp.php?action=torrentlangs&amp;do=view', 'fa-language', T_("LANGUAGES_MANAGER")),
+			array('admincp.php?action=languages', 'fa-globe', tt_t("ACP_SITE_LANGS", "Site languages")),
+			array('admincp.php?action=torrentlangs&amp;do=view', 'fa-language', tt_t("ACP_TORRENT_LANGS", "Torrent languages")),
 			array('admincp.php?action=mass2', 'fa-paper-plane', tt_t("ACP_CAMELOT_MAILER", "Camelot Mailer")),
 			array('snatchlist.php', 'fa-clipboard-list', tt_t("ACP_SNATCH_LIST", "Snatch list")),
 			array('admincp.php?action=globaltheme', 'fa-brush', T_("SET_ALL_USER_THEMES"))
@@ -682,7 +770,7 @@ if ($action == "groups" && $do == "edit") {
 		$yes = ($level[$col] == "yes");
 		echo "<tr><td>".T_($label).":</td><td style='padding-left:20px'>".T_("YES")." <input type='radio' name='$col' value='yes'".($yes ? " checked='checked'" : "")." />&nbsp;&nbsp; ".T_("NO")." <input type='radio' name='$col' value='no'".(!$yes ? " checked='checked'" : "")." /></td></tr>\n";
 	}
-	echo "<tr><td>".T_("GE_STAFF_SORT").":</td><td style='padding-left:20px'><input type='text' name='sort' size='3' value='".(int)$level["staff_sort"]."' /></td></tr>
+	echo "<tr><td>".T_("GE_STAFF_SORT").":</td><td style='padding-left:20px'>".acp_num_input('sort', (int)$level["staff_sort"], 0, 999)."</td></tr>
 	</table><table align='center'>
 	<tr><td align='center' style='padding-top:10px'><input type='submit' name='write' value='&nbsp;".tt_h(T_("CONFIRM"))."&nbsp;' /></td></tr>
 	</table></form><br />";
@@ -912,6 +1000,283 @@ if ($action == "style") {
 	}
 }
 
+#======================================================================#
+# Site Languages Manager (30.11.2026)
+#  The languages members can choose (table `languages` + files in languages/),
+#  in the style of the themes manager:
+#   - list with the file, members using it, how complete the translation is
+#     (phrases compared with English) and the default language
+#   - language files in languages/ that are not in the list can be added
+#   - "new language": copies all English files (english.php, english_extras.php,
+#     english_forum.php ...) to <name>.php ... so they can be translated
+#   - edit the name, delete (members of a deleted language get the default one;
+#     the files stay in languages/)
+#  Torrent languages (the language of a release) are a different page:
+#  admincp.php?action=torrentlangs
+#======================================================================#
+
+/** Valid language file name: lower case letters, digits, _ and -, ending in .php. */
+function acp_lang_valid_file($f)
+{
+	return preg_match('/^[a-z0-9][a-z0-9_-]{0,39}\.php$/', (string)$f) === 1;
+}
+
+/** Extra parts of the English language (english_extras.php -> 'extras', english_forum.php -> 'forum' ...). */
+function acp_lang_parts()
+{
+	$parts = array();
+	foreach (glob("languages/english_*.php") ?: array() as $f)
+		if (preg_match('/^english_([a-z0-9-]+)\.php$/', basename($f), $m)) $parts[] = $m[1];
+	return $parts;
+}
+
+/** Main language files of languages/ (without the extra parts like *_extras.php). */
+function acp_lang_main_files()
+{
+	$parts = acp_lang_parts();
+	$out = array();
+	foreach (glob("languages/*.php") ?: array() as $f) {
+		$b = basename($f);
+		if (!acp_lang_valid_file($b)) continue;
+		$isPart = false;
+		foreach ($parts as $p) if (substr($b, -strlen("_$p.php")) === "_$p.php" && $b !== "_$p.php") { $isPart = true; break; }
+		if (!$isPart) $out[] = $b;
+	}
+	sort($out);
+	return $out;
+}
+
+/** Phrase keys of one language: the main file and its extra parts (read in an own scope). */
+function acp_lang_keys($file)
+{
+	static $cache = array();
+	if (isset($cache[$file])) return $cache[$file];
+	$keys = array();
+	$base = substr($file, 0, -4);
+	$files = array("languages/$file");
+	foreach (acp_lang_parts() as $p) $files[] = "languages/{$base}_$p.php";
+	foreach ($files as $f) {
+		if (!is_file($f)) continue;
+		$src = (string)@file_get_contents($f);
+		if (preg_match('/\bfunction\s+[A-Za-z_]\w*\s*\(|\bclass\s+\w|\bdefine\s*\(/i', $src)) {
+			// a file with functions can not be read twice - only count the keys in the text
+			preg_match_all('/(?:\$LANG\s*\[\s*|^\s*)[\'"]([A-Za-z0-9_]+)[\'"]\s*(?:\]\s*=|=>)/m', $src, $m);
+			$keys += array_fill_keys($m[1], null);   // value unknown
+			continue;
+		}
+		$LANG = array();
+		ob_start();
+		try { $ret = include $f; } catch (Throwable $e) { $ret = null; }
+		ob_end_clean();
+		if (is_array($LANG)) $keys += $LANG;
+		if (is_array($ret)) $keys += $ret;   // files that return an array (e.g. *_forum.php)
+	}
+	return $cache[$file] = $keys;
+}
+
+/**
+ * Percent of the English phrases that are translated: the phrase exists and its
+ * text is not the English text any more (a fresh copy of English shows 0 %).
+ */
+function acp_lang_complete($file)
+{
+	$en = acp_lang_keys('english.php');
+	if (!$en || $file === 'english.php') return 100;
+	$lang = acp_lang_keys($file);
+	$done = 0;
+	foreach ($en as $k => $v) {
+		if (!array_key_exists($k, $lang)) continue;
+		// texts without letters (numbers, symbols, codes) count as translated when they are there
+		if ($lang[$k] === null || $v === null || $lang[$k] !== $v || !preg_match('/\pL{2}/u', (string)$v)) $done++;
+	}
+	return (int)floor($done * 100 / count($en));
+}
+
+if ($action == "languages") {
+	$defLang = (int)($site_config["default_language"] ?? 1);
+	$langDirOk = is_dir("languages") && is_writable("languages");
+
+	// ---------- add a file that is already in languages/ ----------
+	if ($do == "add" && $_SERVER['REQUEST_METHOD'] === 'POST') {
+		$name = trim((string)($_POST['name'] ?? ''));
+		$file = (string)($_POST['uri'] ?? '');
+		if ($name === '' || mb_strlen($name) > 50 || !acp_lang_valid_file($file) || !is_file("languages/$file"))
+			tt_redirect("admincp.php?action=languages", tt_t("ACP_LANG_BAD", "Enter a name and choose an existing language file."), "warning");
+		if (admin_num_rows(SQL_Query_exec("SELECT id FROM languages WHERE uri = " . tt_sqlq($file))))
+			tt_redirect("admincp.php?action=languages", tt_t("ACP_LANG_EXISTS", "This language file is already in the list."), "warning");
+		SQL_Query_exec("INSERT INTO languages (name, uri) VALUES (" . tt_sqlq($name) . ", " . tt_sqlq($file) . ")");
+		write_log("Language <b>" . tt_h($name) . "</b> (" . tt_h($file) . ") was added by " . tt_h($CURUSER["username"]));
+		tt_redirect("admincp.php?action=languages", sprintf(tt_t("ACP_LANG_ADDED", "Language '%s' added - members can choose it now."), tt_h($name)), "success");
+	}
+
+	// ---------- new language: copy of the English files ----------
+	if ($do == "create" && $_SERVER['REQUEST_METHOD'] === 'POST') {
+		$name = trim((string)($_POST['name'] ?? ''));
+		$key  = strtolower(trim((string)($_POST['key'] ?? '')));
+		if ($name === '' || mb_strlen($name) > 50 || !preg_match('/^[a-z][a-z0-9-]{1,30}$/', $key) || $key === 'english')
+			tt_redirect("admincp.php?action=languages", tt_t("ACP_LANG_BAD_KEY", "Enter a name and a file name with small letters only (e.g. german)."), "warning");
+		if (!$langDirOk)
+			tt_redirect("admincp.php?action=languages", tt_t("ACP_LANG_NOT_WRITABLE", "The folder languages/ is not writable - copy the files by FTP instead."), "error");
+		$copy = array('english.php' => "$key.php");
+		foreach (acp_lang_parts() as $p) $copy["english_$p.php"] = "{$key}_$p.php";
+		foreach ($copy as $from => $to)
+			if (is_file("languages/$to"))
+				tt_redirect("admincp.php?action=languages", sprintf(tt_t("ACP_LANG_FILE_EXISTS", "The file languages/%s exists already."), tt_h($to)), "warning");
+		foreach ($copy as $from => $to) {
+			if (!is_file("languages/$from")) continue;
+			$src = (string)file_get_contents("languages/$from");
+			// note at the top of the copy, the phrases stay English until they are translated
+			$src = preg_replace('/^<\?php\s*/', "<?php\n# languages/$to - " . str_replace(array("\r", "\n", '?>'), '', $name) . " (copy of $from made in the Admin CP on " . gmdate('Y-m-d') . ").\n# Translate the texts on the right side; keep the keys on the left side unchanged.\n", $src, 1);
+			if (@file_put_contents("languages/$to", $src) === false)
+				tt_redirect("admincp.php?action=languages", sprintf(tt_t("ACP_LANG_WRITE_FAIL", "languages/%s could not be written."), tt_h($to)), "error");
+			@chmod("languages/$to", 0644);
+		}
+		SQL_Query_exec("INSERT INTO languages (name, uri) VALUES (" . tt_sqlq($name) . ", " . tt_sqlq("$key.php") . ")");
+		write_log("Language <b>" . tt_h($name) . "</b> ($key.php, copy of English) was created by " . tt_h($CURUSER["username"]));
+		tt_redirect("admincp.php?action=languages", sprintf(tt_t("ACP_LANG_CREATED", "Language '%s' created: languages/%s and its parts are copies of English - translate them."), tt_h($name), "$key.php"), "success", 6);
+	}
+
+	// ---------- edit name / file ----------
+	if ($do == "edit") {
+		$id = (int)($_REQUEST['id'] ?? 0);
+		$row = admin_fetch_assoc(SQL_Query_exec("SELECT * FROM languages WHERE id = $id"));
+		if (!$row) show_error_msg(T_("ERROR"), T_("INVALID_ID"), 1);
+		if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+			$name = trim((string)($_POST['name'] ?? ''));
+			$file = (string)($_POST['uri'] ?? '');
+			if ($name === '' || mb_strlen($name) > 50 || !acp_lang_valid_file($file) || !is_file("languages/$file"))
+				tt_redirect("admincp.php?action=languages&do=edit&id=$id", tt_t("ACP_LANG_BAD", "Enter a name and choose an existing language file."), "warning");
+			SQL_Query_exec("UPDATE languages SET name = " . tt_sqlq($name) . ", uri = " . tt_sqlq($file) . " WHERE id = $id");
+			tt_redirect("admincp.php?action=languages", tt_t("ACP_LANG_SAVED", "Language saved."), "success");
+		}
+		admin_stdhead(tt_t("ACP_SITE_LANGS", "Site languages"));
+		begin_frame(tt_t("ACP_LANG_EDIT", "Edit language"));
+		echo "<div class='acp-wrap' style='max-width:820px'><form method='post' action='admincp.php?action=languages&amp;do=edit&amp;id=$id'>";
+		echo "<div class='acp-card'><div class='acp-card-head'><span class='acp-card-title'><i class='fa-solid fa-pen' aria-hidden='true'></i> " . tt_h($row['name']) . "</span></div><div class='acp-form-grid'>";
+		echo "<div class='acp-field'><label for='lang_name'>" . T_("NAME") . " <span class='acp-req'>*</span></label><input type='text' id='lang_name' name='name' class='acp-input' maxlength='50' value=\"" . tt_h($row['name']) . "\" required /></div>";
+		echo "<div class='acp-field'><label for='lang_uri'>" . tt_t("ACP_LANG_FILE", "Language file") . "</label><select id='lang_uri' name='uri' class='acp-input'>";
+		foreach (acp_lang_main_files() as $f)
+			echo "<option value='" . tt_h($f) . "'" . ($f === $row['uri'] ? " selected='selected'" : "") . ">languages/" . tt_h($f) . "</option>";
+		echo "</select></div></div></div>";
+		echo "<div class='acp-actions'><a class='acp-btn' href='admincp.php?action=languages'><i class='fa-solid fa-xmark' aria-hidden='true'></i> " . tt_t("ACP_CANCEL", "Cancel") . "</a>"
+			. "<button type='submit' class='acp-btn acp-btn-primary'><i class='fa-solid fa-floppy-disk' aria-hidden='true'></i> " . tt_t("ACP_SAVE", "Save") . "</button></div></form></div>";
+		end_frame();
+		stdfoot();
+		die;
+	}
+
+	// ---------- delete ----------
+	if ($do == "delete") {
+		acp_need_post();
+		$id = (int)($_POST['id'] ?? 0);
+		$total = admin_row_count("languages");
+		if ($id === $defLang || $total <= 1)
+			tt_redirect("admincp.php?action=languages", tt_t("ACP_LANG_NO_DEL_DEFAULT", "The default language can not be deleted."), "warning");
+		$row = admin_fetch_assoc(SQL_Query_exec("SELECT * FROM languages WHERE id = $id"));
+		if (!$row) show_error_msg(T_("ERROR"), T_("INVALID_ID"), 1);
+		SQL_Query_exec("DELETE FROM languages WHERE id = $id");
+		SQL_Query_exec("UPDATE users SET language = $defLang WHERE language = $id");
+		write_log("Language <b>" . tt_h($row['name']) . "</b> was removed from the list by " . tt_h($CURUSER["username"]));
+		tt_redirect("admincp.php?action=languages", sprintf(tt_t("ACP_LANG_DELETED", "Language '%s' removed from the list. Its members use the default language now; the files stay in languages/."), tt_h($row['name'])), "success", 5);
+	}
+
+	// ---------- list ----------
+	admin_stdhead(tt_t("ACP_SITE_LANGS", "Site languages"));
+	begin_frame(tt_t("ACP_SITE_LANGS", "Site languages"));
+
+	$users = array();
+	$r = SQL_Query_exec("SELECT language, COUNT(*) AS n FROM users GROUP BY language");
+	while ($u = admin_fetch_assoc($r)) $users[(int)$u['language']] = (int)$u['n'];
+	$rows = array();
+	$r = SQL_Query_exec("SELECT * FROM languages ORDER BY id");
+	while ($l = admin_fetch_assoc($r)) $rows[] = $l;
+	$listed = array_column($rows, 'uri');
+	$free = array_values(array_diff(acp_lang_main_files(), $listed));
+	$parts = acp_lang_parts();
+
+	echo "<div class='acp-wrap'>";
+	echo "<div class='acp-toolbar'><div class='acp-intro'><i class='fa-solid fa-globe' aria-hidden='true'></i> "
+		. tt_t("ACP_LANG_INTRO", "Languages of the site that members can choose in their settings. The texts are in the files of the folder languages/.") . "</div>"
+		. "<a class='acp-btn' href='admincp.php?action=torrentlangs&amp;do=view'><i class='fa-solid fa-language' aria-hidden='true'></i> " . tt_t("ACP_TORRENT_LANGS", "Torrent languages") . "</a></div>";
+
+	// list
+	echo "<div class='acp-card'><div class='acp-card-head'><span class='acp-card-title'><i class='fa-solid fa-globe' aria-hidden='true'></i> " . tt_t("ACP_LANG_ACTIVE", "Languages members can choose") . "</span><span class='acp-pill acp-pill-on'>" . count($rows) . "</span></div>";
+	echo "<div class='acp-table-wrap'><table class='acp-table'><thead><tr>"
+		. "<th style='width:50px' class='acp-c'>ID</th><th>" . T_("NAME") . "</th><th>" . tt_t("ACP_LANG_FILE", "Language file") . "</th>"
+		. "<th class='acp-c'>" . tt_t("ACP_MEMBERS", "Members") . "</th><th style='width:220px'>" . tt_t("ACP_LANG_TRANSLATED", "Translated") . "</th><th style='width:110px;text-align:right'>" . tt_t("ACP_ACTION", "Action") . "</th>"
+		. "</tr></thead><tbody>";
+	foreach ($rows as $l) {
+		$id = (int)$l['id'];
+		$ok = acp_lang_valid_file($l['uri']) && is_file("languages/" . $l['uri']);
+		$pct = $ok ? acp_lang_complete($l['uri']) : 0;
+		$bar = $pct >= 95 ? '#2ea44f' : ($pct >= 60 ? '#e0a800' : 'var(--danger,#d73a49)');
+		$fileInfo = "<code>languages/" . tt_h($l['uri']) . "</code>";
+		if ($ok && $l['uri'] !== '') {
+			$have = array();
+			foreach ($parts as $p) if (is_file("languages/" . substr($l['uri'], 0, -4) . "_$p.php")) $have[] = $p;
+			if ($have) $fileInfo .= "<div class='acp-muted' style='font-size:11.5px;margin-top:3px'>+ " . tt_h(implode(', ', $have)) . "</div>";
+		} else
+			$fileInfo .= " <span class='acp-badge acp-badge-no'>" . tt_t("ACP_LANG_MISSING", "file missing") . "</span>";
+		echo "<tr><td class='acp-c'><span class='acp-num'>$id</span></td>"
+			. "<td class='acp-strong'>" . tt_h($l['name']) . ($id === $defLang ? " <span class='acp-badge acp-badge-yes' title='\$site_config[\"default_language\"]'><i class='fa-solid fa-star' aria-hidden='true'></i> " . tt_t("ACP_DEFAULT", "default") . "</span>" : "") . "</td>"
+			. "<td>$fileInfo</td>"
+			. "<td class='acp-c'><span class='acp-num'>" . number_format($users[$id] ?? 0) . "</span></td>"
+			. "<td><div style='display:flex;align-items:center;gap:8px'><div style='flex:1;height:8px;border-radius:999px;background:var(--surface-2,#16274a);overflow:hidden;border:1px solid var(--border,#3a3a3a)'><div style='width:$pct%;height:100%;background:$bar'></div></div><b style='font-size:12px;width:38px;text-align:right'>$pct%</b></div></td>"
+			. "<td class='acp-actions-cell'><a class='acp-icon-btn' href='admincp.php?action=languages&amp;do=edit&amp;id=$id' title='" . tt_h(T_("EDIT")) . "'><i class='fa-solid fa-pen' aria-hidden='true'></i></a>";
+		if ($id !== $defLang && count($rows) > 1)
+			echo "<form method='post' action='admincp.php?action=languages&amp;do=delete' style='display:inline'><input type='hidden' name='id' value='$id' />"
+				. "<button type='submit' class='acp-icon-btn acp-icon-del' title='" . tt_h(T_("DELETE")) . "'" . acp_confirm(sprintf(tt_t("ACP_LANG_CONFIRM_DEL", "Remove %s from the list? Its members get the default language."), $l['name'])) . "><i class='fa-solid fa-trash' aria-hidden='true'></i></button></form>";
+		echo "</td></tr>";
+	}
+	echo "</tbody></table></div>";
+	echo "<div class='acp-foot'><span class='acp-muted' style='font-size:12.5px'><i class='fa-solid fa-circle-info' aria-hidden='true'></i> "
+		. tt_t("ACP_LANG_DEFAULT_NOTE", "The default language (for guests and new members) is \$site_config['default_language'] in config.php - the ID of the list above.") . "</span></div></div>";
+
+	// files in languages/ that are not in the list
+	echo "<div class='acp-card'><div class='acp-card-head'><span class='acp-card-title'><i class='fa-solid fa-file-circle-plus' aria-hidden='true'></i> " . tt_t("ACP_LANG_FREE", "Language files not in the list") . "</span><span class='acp-pill " . ($free ? "acp-pill-on" : "acp-pill-off") . "'>" . count($free) . "</span></div>";
+	if ($free) {
+		echo "<div class='acp-table-wrap'><table class='acp-table'><thead><tr><th>" . tt_t("ACP_LANG_FILE", "Language file") . "</th><th>" . T_("NAME") . "</th><th style='width:220px'>" . tt_t("ACP_LANG_TRANSLATED", "Translated") . "</th><th style='width:120px'></th></tr></thead><tbody>";
+		foreach ($free as $f) {
+			$pct = acp_lang_complete($f);
+			echo "<tr><td><code>languages/" . tt_h($f) . "</code></td><td colspan='3'><form method='post' action='admincp.php?action=languages&amp;do=add' style='display:flex;gap:10px;align-items:center'>"
+				. "<input type='hidden' name='uri' value='" . tt_h($f) . "' />"
+				. "<input type='text' name='name' class='acp-input' maxlength='50' style='max-width:260px' value='" . tt_h(ucfirst(str_replace(array('_', '-'), ' ', substr($f, 0, -4)))) . "' required />"
+				. "<span style='flex:1;font-size:12px' class='acp-muted'>$pct%</span>"
+				. "<button type='submit' class='acp-btn acp-btn-primary'><i class='fa-solid fa-plus' aria-hidden='true'></i> " . tt_t("ACP_ADD", "Add") . "</button></form></td></tr>";
+		}
+		echo "</tbody></table></div>";
+	} else
+		echo "<div class='acp-empty' style='padding:14px 16px'>" . tt_t("ACP_LANG_FREE_NONE", "Every language file of languages/ is in the list.") . "</div>";
+	echo "</div>";
+
+	// new language from English
+	echo "<form method='post' action='admincp.php?action=languages&amp;do=create'><div class='acp-card'><div class='acp-card-head'><span class='acp-card-title'><i class='fa-solid fa-wand-magic-sparkles' aria-hidden='true'></i> " . tt_t("ACP_LANG_NEW", "New language (copy of English to translate)") . "</span></div>";
+	echo "<div class='acp-form-grid'>"
+		. "<div class='acp-field'><label for='nl_name'>" . T_("NAME") . " <span class='acp-req'>*</span></label><input type='text' id='nl_name' name='name' class='acp-input' maxlength='50' placeholder='Deutsch' required /><span class='acp-hint'>" . tt_t("ACP_LANG_NAME_HINT", "Shown to the members, best in the language itself (Deutsch, Français, Hrvatski).") . "</span></div>"
+		. "<div class='acp-field'><label for='nl_key'>" . tt_t("ACP_LANG_KEY", "File name") . " <span class='acp-req'>*</span></label><input type='text' id='nl_key' name='key' class='acp-input' maxlength='31' pattern='[a-z][a-z0-9\\-]{1,30}' placeholder='german' required /><span class='acp-hint' id='nl_files'></span></div>"
+		. "</div>";
+	if (!$langDirOk)
+		echo "<div class='acp-hint' style='padding:0 16px 12px;color:var(--danger,#d73a49);opacity:1'><i class='fa-solid fa-triangle-exclamation' aria-hidden='true'></i> " . tt_t("ACP_LANG_NOT_WRITABLE", "The folder languages/ is not writable - copy the files by FTP instead.") . "</div>";
+	echo "<div class='acp-foot'><span class='acp-muted' style='font-size:12.5px'>" . tt_t("ACP_LANG_NEW_NOTE", "All texts stay English until you translate the new files; the new language is in the list at once.") . "</span>"
+		. "<button type='submit' class='acp-btn acp-btn-primary'" . ($langDirOk ? "" : " disabled") . "><i class='fa-solid fa-plus' aria-hidden='true'></i> " . tt_t("ACP_LANG_CREATE", "Create language") . "</button></div></div></form>";
+	echo "<script>
+	(function () {
+		var k = document.getElementById('nl_key'), out = document.getElementById('nl_files'), parts = " . json_encode(array_values($parts)) . ";
+		function show() {
+			var v = k.value.toLowerCase().replace(/[^a-z0-9-]/g, '');
+			if (v !== k.value) k.value = v;
+			out.textContent = v ? 'languages/' + v + '.php' + parts.map(function (p) { return ', ' + v + '_' + p + '.php'; }).join('') : '';
+		}
+		k.addEventListener('input', show); show();
+	})();
+	</script>";
+	echo "</div>";
+
+	end_frame();
+	stdfoot();
+	die;
+}
+
 //===| NEWS |===//
 if ($action == "news" && $do == "view") {
 	admin_stdhead(T_("NEWS_MANAGEMENT"));
@@ -1131,18 +1496,49 @@ function acp_category_from_post($hasImage, $hasFa)
 	return $set;
 }
 
-/** The fields of the add / edit category form. */
+/** The fields of the add / edit category form (cards with labels, number field with - / +, icon preview). */
 function acp_category_fields($arr, $hasImage, $hasFa)
 {
-	$out  = "<tr><td class='table_col1' align='left'><b>".tt_t("ACP_CAT_PARENT", "Parent category").":</b></td><td class='table_col2' align='right'><input type='text' size='30' name='parent_cat' value=\"".tt_h($arr['parent_cat'] ?? '')."\" /></td></tr>\n";
-	$out .= "<tr><td class='table_col1' align='left'><b>".tt_t("ACP_CAT_SUB", "Sub category").":</b></td><td class='table_col2' align='right'><input type='text' size='30' name='name' value=\"".tt_h($arr['name'] ?? '')."\" /></td></tr>\n";
-	$out .= "<tr><td class='table_col1' align='left'><b>".T_("_SORT_").":</b></td><td class='table_col2' align='right'><input type='text' size='30' name='sort_index' value=\"".(int)($arr['sort_index'] ?? 0)."\" /></td></tr>\n";
-	if ($hasFa) {
-		$out .= "<tr><td class='table_col1' align='left'><b>".tt_t("ACP_CAT_ICON", "Icon (e.g. fa-film)").":</b></td><td class='table_col2' align='right'><input type='text' size='30' name='fa_icon' value=\"".tt_h($arr['fa_icon'] ?? '')."\" /></td></tr>\n";
-		$out .= "<tr><td class='table_col1' align='left'><b>".tt_t("ACP_CAT_COLOR", "Icon colour (e.g. #3498db)").":</b></td><td class='table_col2' align='right'><input type='text' size='30' name='fa_color' value=\"".tt_h($arr['fa_color'] ?? '')."\" /></td></tr>\n";
-	}
+	$parents = array();
+	$r = SQL_Query_exec("SELECT DISTINCT parent_cat FROM categories ORDER BY parent_cat");
+	while ($row = admin_fetch_assoc($r)) $parents[] = (string)$row['parent_cat'];
+
+	$out  = "<div class='acp-form-grid'>";
+	$out .= "<div class='acp-field'><label for='cat_parent'>" . tt_t("ACP_CAT_PARENT", "Parent category") . " <span class='acp-req'>*</span></label>"
+		. "<input type='text' id='cat_parent' name='parent_cat' class='acp-input' list='cat_parents' maxlength='30' value=\"" . tt_h($arr['parent_cat'] ?? '') . "\" required />"
+		. "<datalist id='cat_parents'>";
+	foreach ($parents as $pc) $out .= "<option value=\"" . tt_h($pc) . "\">";
+	$out .= "</datalist><span class='acp-hint'>" . tt_t("ACP_CAT_GROUP_NOTE", "All subcategories with EXACTLY the same parent category are grouped") . "</span></div>";
+	$out .= "<div class='acp-field'><label for='cat_name'>" . tt_t("ACP_CAT_SUB", "Sub category") . " <span class='acp-req'>*</span></label>"
+		. "<input type='text' id='cat_name' name='name' class='acp-input' maxlength='30' value=\"" . tt_h($arr['name'] ?? '') . "\" required /></div>";
+	$out .= "<div class='acp-field'><label>" . T_("_SORT_") . "</label>" . acp_num_input('sort_index', (int)($arr['sort_index'] ?? 0), 0, 9999) . "</div>";
 	if ($hasImage)
-		$out .= "<tr><td class='table_col1' align='left'><b>".tt_t("ACP_IMAGE", "Image").":</b></td><td class='table_col2' align='right'><input type='text' size='30' name='image' value=\"".tt_h($arr['image'] ?? '')."\" /></td></tr>\n";
+		$out .= "<div class='acp-field'><label for='cat_image'>" . tt_t("ACP_IMAGE", "Image") . "</label>"
+			. "<input type='text' id='cat_image' name='image' class='acp-input' value=\"" . tt_h($arr['image'] ?? '') . "\" /><span class='acp-hint'>images/categories/...</span></div>";
+	if ($hasFa) {
+		$icon  = (string)($arr['fa_icon'] ?? '');
+		$color = acp_valid_color($arr['fa_color'] ?? '') ? (string)$arr['fa_color'] : '';
+		$out .= "<div class='acp-field'><label for='cat_icon'>" . tt_t("ACP_CAT_ICON", "Icon (e.g. fa-film)") . "</label><div class='acp-inline'>"
+			. "<span class='acp-caticon'><i id='cat_icon_prev' class='fas " . (acp_valid_fa_icon($icon) ? tt_h($icon) : 'fa-folder') . "' style='color:" . ($color !== '' ? tt_h($color) : 'silver') . "'></i></span>"
+			. "<input type='text' id='cat_icon' name='fa_icon' class='acp-input' maxlength='40' placeholder='fa-film' value=\"" . tt_h($icon) . "\" /></div>"
+			. "<span class='acp-hint'><a href='https://fontawesome.com/search?ic=free' target='_blank' rel='noopener'>fontawesome.com</a></span></div>";
+		$out .= "<div class='acp-field'><label for='cat_color'>" . tt_t("ACP_CAT_COLOR", "Icon colour (e.g. #3498db)") . "</label><div class='acp-inline'>"
+			. "<input type='color' class='acp-color' id='cat_color_pick' value='" . ($color !== '' ? tt_h(strtolower(strlen($color) === 4 ? '#' . $color[1] . $color[1] . $color[2] . $color[2] . $color[3] . $color[3] : $color)) : '#c0c0c0') . "' aria-label='" . tt_h(tt_t("ACP_CAT_COLOR", "Icon colour")) . "' />"
+			. "<input type='text' id='cat_color' name='fa_color' class='acp-input' maxlength='7' placeholder='#3498db' value=\"" . tt_h($color) . "\" /></div></div>";
+		$out .= "<script>
+		(function () {
+			var ic = document.getElementById('cat_icon'), col = document.getElementById('cat_color'), pick = document.getElementById('cat_color_pick'), prev = document.getElementById('cat_icon_prev');
+			function show() {
+				prev.className = 'fas ' + (/^fa-[a-z0-9-]{1,40}$/.test(ic.value.trim()) ? ic.value.trim() : 'fa-folder');
+				prev.style.color = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(col.value.trim()) ? col.value.trim() : 'silver';
+			}
+			ic.addEventListener('input', show);
+			col.addEventListener('input', function () { if (/^#[0-9a-f]{6}$/i.test(col.value.trim())) pick.value = col.value.trim().toLowerCase(); show(); });
+			pick.addEventListener('input', function () { col.value = pick.value; show(); });
+		})();
+		</script>";
+	}
+	$out .= "</div>";
 	return $out;
 }
 
@@ -1150,38 +1546,42 @@ if ($action == "categories" && $do == "view") {
 	admin_stdhead(T_("CATEGORY_MANAGEMENT"));
 
 	begin_frame(T_("TORRENT_CATEGORIES"));
-	echo "<br /><center>[<a href='admincp.php?action=categories&amp;do=add'><b>".tt_t("ACP_CAT_ADD", "Add new category")."</b></a>]</center><br />";
+	$sql = SQL_Query_exec("SELECT * FROM categories ORDER BY sort_index ASC, parent_cat ASC, name ASC");
+	$total = admin_num_rows($sql);
 
-	echo("<table class='table_table' width='70%' cellpadding='4' align='center'>");
-	echo("<tr>
-		<th class='table_head' align='left'>".T_("_SORT_")."</th>
-		<th class='table_head' align='left'>".tt_t("ACP_CAT_PARENT", "Parent category")."</th>
-		<th class='table_head' align='left'>".tt_t("ACP_CAT_SUB", "Sub category")."</th>
-		<th class='table_head'>".tt_t("ACP_ICON", "Icon")."</th>
-		<th class='table_head'>".tt_t("ACP_ACTION", "Action")."</th>
-	</tr>");
-	$sql = SQL_Query_exec("SELECT * FROM categories ORDER BY sort_index ASC");
+	echo "<div class='acp-wrap'>";
+	echo "<div class='acp-toolbar'><div class='acp-intro'><i class='fa-solid fa-folder-tree' aria-hidden='true'></i> " . tt_t("ACP_CAT_INTRO", "Torrent categories. Subcategories with the same parent category are shown together.") . "</div>"
+		. "<a class='acp-btn acp-btn-primary' href='admincp.php?action=categories&amp;do=add'><i class='fa-solid fa-plus' aria-hidden='true'></i> " . tt_t("ACP_CAT_ADD", "Add new category") . "</a></div>";
+	echo "<div class='acp-card'><div class='acp-card-head'><span class='acp-card-title'><i class='fa-solid fa-folder-open' aria-hidden='true'></i> " . T_("TORRENT_CATEGORIES") . "</span><span class='acp-pill acp-pill-on'>" . (int)$total . "</span></div>";
+	echo "<div class='acp-table-wrap'><table class='acp-table'><thead><tr>"
+		. "<th class='acp-c' style='width:70px'>" . T_("_SORT_") . "</th>"
+		. "<th>" . tt_t("ACP_CAT_PARENT", "Parent category") . "</th>"
+		. "<th>" . tt_t("ACP_CAT_SUB", "Sub category") . "</th>"
+		. "<th class='acp-c' style='width:80px'>" . tt_t("ACP_ICON", "Icon") . "</th>"
+		. "<th style='width:110px;text-align:right'>" . tt_t("ACP_ACTION", "Action") . "</th>"
+		. "</tr></thead><tbody>";
+	if (!$total)
+		echo "<tr><td colspan='5' class='acp-empty'>" . tt_t("ACP_CAT_NONE", "No categories yet.") . "</td></tr>";
 	while ($row = admin_fetch_assoc($sql)) {
 		$id = (int)$row['id'];
 		if ($CAT_HAS_FA && acp_valid_fa_icon($row["fa_icon"]))
-			$icon = "<i class='fas ".tt_h($row["fa_icon"])."' style='color:".(acp_valid_color($row["fa_color"]) ? $row["fa_color"] : "silver")."' title='".tt_h($row["name"])."'></i>";
+			$icon = "<i class='fas " . tt_h($row["fa_icon"]) . "' style='color:" . (acp_valid_color($row["fa_color"]) ? $row["fa_color"] : "silver") . "' title='" . tt_h($row["name"]) . "'></i>";
 		elseif ($CAT_HAS_IMAGE && !empty($row["image"]))
-			$icon = "<img border='0' src='images/categories/".tt_h(basename($row["image"]))."' alt='".tt_h($row["name"])."' />";
+			$icon = "<img src='images/categories/" . tt_h(basename($row["image"])) . "' alt='" . tt_h($row["name"]) . "' />";
 		else
-			$icon = "-";
+			$icon = "<i class='fas fa-folder' style='color:silver'></i>";
 
-		print("<tr>
-			<td class='table_col1'>".(int)$row['sort_index']."</td>
-			<td class='table_col2'>".tt_h($row['parent_cat'])."</td>
-			<td class='table_col1'>".tt_h($row['name'])."</td>
-			<td class='table_col2' align='center'>$icon</td>
-			<td class='table_col1' align='center'>
-				<a href='admincp.php?action=categories&amp;do=edit&amp;id=$id'><i class='fa-solid fa-pen-to-square admin-action-icon admin-edit-icon' aria-hidden='true' title='".tt_h(T_("EDIT"))."'></i></a> &nbsp;
-				<a href='admincp.php?action=categories&amp;do=delete&amp;id=$id'><i class='fa-solid fa-trash admin-action-icon' aria-hidden='true' title='".tt_h(T_("DELETE"))."'></i></a>
-			</td>
-		</tr>");
+		echo "<tr>"
+			. "<td class='acp-c'><span class='acp-num'>" . (int)$row['sort_index'] . "</span></td>"
+			. "<td><span class='acp-tag'>" . tt_h($row['parent_cat']) . "</span></td>"
+			. "<td class='acp-strong'>" . tt_h($row['name']) . "</td>"
+			. "<td class='acp-c'><span class='acp-caticon'>$icon</span></td>"
+			. "<td class='acp-actions-cell'>"
+			. "<a class='acp-icon-btn' href='admincp.php?action=categories&amp;do=edit&amp;id=$id' title='" . tt_h(T_("EDIT")) . "'><i class='fa-solid fa-pen' aria-hidden='true'></i></a>"
+			. "<a class='acp-icon-btn acp-icon-del' href='admincp.php?action=categories&amp;do=delete&amp;id=$id' title='" . tt_h(T_("DELETE")) . "'><i class='fa-solid fa-trash' aria-hidden='true'></i></a>"
+			. "</td></tr>";
 	}
-	echo("</table><br />");
+	echo "</tbody></table></div></div></div>";
 	end_frame();
 	stdfoot();
 	die;
@@ -1207,12 +1607,11 @@ if ($action == "categories" && $do == "edit") {
 
 	admin_stdhead(T_("CATEGORY_MANAGEMENT"));
 	begin_frame(T_("CATEGORY_EDIT"));
-	print("<br /><center>".tt_t("ACP_CAT_GROUP_NOTE", "All subcategories with EXACTLY the same parent category are grouped")."</center>\n");
-	print("<form method='post' action='admincp.php?action=categories&amp;do=edit&amp;id=$id'>\n");
-	print("<br /><table class='table_table' cellpadding='4' align='center'>\n");
-	print(acp_category_fields($arr, $CAT_HAS_IMAGE, $CAT_HAS_FA));
-	print("<tr><td align='center' colspan='2' style='padding-top:5px'><br /><input type='submit' class='button' value='".tt_h(T_("SUBMIT"))."' /><br /></td></tr>\n");
-	print("</table>\n</form>\n");
+	echo "<div class='acp-wrap' style='max-width:820px'><form method='post' action='admincp.php?action=categories&amp;do=edit&amp;id=$id'>";
+	echo "<div class='acp-card'><div class='acp-card-head'><span class='acp-card-title'><i class='fa-solid fa-pen' aria-hidden='true'></i> " . tt_h($arr['parent_cat'] . " / " . $arr['name']) . "</span></div>";
+	echo acp_category_fields($arr, $CAT_HAS_IMAGE, $CAT_HAS_FA);
+	echo "</div><div class='acp-actions'><a class='acp-btn' href='admincp.php?action=categories&amp;do=view'><i class='fa-solid fa-xmark' aria-hidden='true'></i> " . tt_t("ACP_CANCEL", "Cancel") . "</a>"
+		. "<button type='submit' class='acp-btn acp-btn-primary'><i class='fa-solid fa-floppy-disk' aria-hidden='true'></i> " . T_("SUBMIT") . "</button></div></form></div>";
 	end_frame();
 	stdfoot();
 	die;
@@ -1238,16 +1637,14 @@ if ($action == "categories" && $do == "delete") {
 
 	admin_stdhead(T_("CATEGORY_MANAGEMENT"));
 	begin_frame(T_("CATEGORY_DEL"));
-	print("<form method='post' action='admincp.php?action=categories&amp;do=delete&amp;id=$id'>\n");
-	print("<center><table border='0' cellspacing='0' cellpadding='5'>\n");
-	print("<tr><td align='left'><br /><b>".tt_t("ACP_CAT_MOVE_TO", "Move all torrents of this category to").": </b><select name='newcat'>");
+	echo "<div class='acp-wrap' style='max-width:820px'><form method='post' action='admincp.php?action=categories&amp;do=delete&amp;id=$id'>";
+	echo "<div class='acp-card'><div class='acp-card-head'><span class='acp-card-title'><i class='fa-solid fa-trash' aria-hidden='true' style='color:var(--danger,#d73a49)'></i> " . T_("CATEGORY_DEL") . "</span></div>";
+	echo "<div class='acp-field' style='padding-bottom:16px'><label for='cat_newcat'>" . tt_t("ACP_CAT_MOVE_TO", "Move all torrents of this category to") . "</label><select id='cat_newcat' name='newcat' class='acp-input'>";
 	$cres = SQL_Query_exec("SELECT id, parent_cat, name FROM categories WHERE id != $id ORDER BY parent_cat, sort_index");
 	while ($c = admin_fetch_assoc($cres))
-		print("<option value='".(int)$c["id"]."'>".tt_h($c["parent_cat"]." / ".$c["name"])."</option>");
-	print("</select></td></tr>\n");
-	print("<tr><td align='center'><br /><input type='submit' class='button' value='".tt_h(T_("DELETE"))."' /></td></tr>\n");
-	print("</table></center>\n");
-	print("</form>\n");
+		echo "<option value='" . (int)$c["id"] . "'>" . tt_h($c["parent_cat"] . " / " . $c["name"]) . "</option>";
+	echo "</select></div></div><div class='acp-actions'><a class='acp-btn' href='admincp.php?action=categories&amp;do=view'><i class='fa-solid fa-xmark' aria-hidden='true'></i> " . tt_t("ACP_CANCEL", "Cancel") . "</a>"
+		. "<button type='submit' class='acp-btn acp-btn-danger-solid'><i class='fa-solid fa-trash' aria-hidden='true'></i> " . T_("DELETE") . "</button></div></form></div>";
 	end_frame();
 	stdfoot();
 	die;
@@ -1268,13 +1665,12 @@ if ($action == "categories" && $do == "add") {
 	admin_stdhead(T_("CATEGORY_MANAGEMENT"));
 
 	begin_frame(T_("CATEGORY_ADD"));
-	print("<form method='post' action='admincp.php'>\n");
-	print("<input type='hidden' name='action' value='categories' />\n");
-	print("<input type='hidden' name='do' value='takeadd' />\n");
-	print("<br /><table class='table_table' cellpadding='4' align='center'>\n");
-	print(acp_category_fields(array(), $CAT_HAS_IMAGE, $CAT_HAS_FA));
-	print("<tr><td colspan='2' align='center' style='padding-top:5px'><br /><input type='submit' class='button' value='".tt_h(T_("SUBMIT"))."' /></td></tr>\n");
-	print("</table></form><br />\n");
+	echo "<div class='acp-wrap' style='max-width:820px'><form method='post' action='admincp.php'>";
+	echo "<input type='hidden' name='action' value='categories' /><input type='hidden' name='do' value='takeadd' />";
+	echo "<div class='acp-card'><div class='acp-card-head'><span class='acp-card-title'><i class='fa-solid fa-plus' aria-hidden='true'></i> " . T_("CATEGORY_ADD") . "</span></div>";
+	echo acp_category_fields(array(), $CAT_HAS_IMAGE, $CAT_HAS_FA);
+	echo "</div><div class='acp-actions'><a class='acp-btn' href='admincp.php?action=categories&amp;do=view'><i class='fa-solid fa-xmark' aria-hidden='true'></i> " . tt_t("ACP_CANCEL", "Cancel") . "</a>"
+		. "<button type='submit' class='acp-btn acp-btn-primary'><i class='fa-solid fa-plus' aria-hidden='true'></i> " . T_("SUBMIT") . "</button></div></form></div>";
 	end_frame();
 	stdfoot();
 	die;
@@ -1379,7 +1775,7 @@ if ($action == "peers") {
 
 	echo "<div class='acp-wrap' style='max-width:none'>";
 	echo "<div class='acp-pstats'>"
-		. "<div class='acp-pstat' style='--c:var(--accent,#4c9be8)'><i class='fa-solid fa-network-wired'></i><div><b>" . number_format($count) . "</b><small>" . tt_t("ACP_PEERS_ALL", "Peers") . "</small></div></div>"
+		. "<div class='acp-pstat' style='--c:var(--link,#4c9be8)'><i class='fa-solid fa-network-wired'></i><div><b>" . number_format($count) . "</b><small>" . tt_t("ACP_PEERS_ALL", "Peers") . "</small></div></div>"
 		. "<div class='acp-pstat' style='--c:#2ea44f'><i class='fa-solid fa-arrow-up'></i><div><b>" . number_format($seeds) . "</b><small>" . tt_t("ACP_SEEDERS", "Seeders") . "</small></div></div>"
 		. "<div class='acp-pstat' style='--c:#d73a49'><i class='fa-solid fa-arrow-down'></i><div><b>" . number_format($count - $seeds) . "</b><small>" . tt_t("ACP_LEECHERS", "Leechers") . "</small></div></div>"
 		. "<div class='acp-pstat' style='--c:#e0a800'><i class='fa-solid fa-plug-circle-check'></i><div><b>" . number_format($conn) . "</b><small>" . tt_t("ACP_CONNECTABLE_LONG", "Connectable") . "</small></div></div>"
@@ -1573,61 +1969,71 @@ if ($action == "messagespy") {
 	$mess   = number_format(admin_row_count("messages"));
 	$read   = number_format(admin_row_count("messages", "WHERE unread = 'no'"));
 	$unread = number_format(admin_row_count("messages", "WHERE unread = 'yes'"));
+	$cols   = $spy_can_delete ? 4 : 3;
 
-	print(acp_note(tt_t("ACP_MESSAGES", "Messages") . ": <b>$mess</b> &nbsp;|&nbsp; " . tt_t("ACP_READ", "Read") . ": <b>$read</b> &nbsp;|&nbsp; " . tt_t("ACP_UNREAD", "Unread") . ": <b>$unread</b>"));
-	print("<br />");
+	echo "<div class='acp-wrap' style='max-width:none'>";
+	echo "<div class='acp-toolbar'><div class='acp-stats'>"
+		. "<span class='acp-stat'><i class='fa-solid fa-envelope' aria-hidden='true'></i>" . tt_t("ACP_MESSAGES", "Messages") . ": <b>$mess</b></span>"
+		. "<span class='acp-stat'><i class='fa-solid fa-envelope-open' aria-hidden='true'></i>" . tt_t("ACP_READ", "Read") . ": <b>$read</b></span>"
+		. "<span class='acp-stat'><i class='fa-solid fa-envelope-circle-check' aria-hidden='true'></i>" . tt_t("ACP_UNREAD", "Unread") . ": <b>$unread</b></span>"
+		. "</div></div>";
 
 	echo $pagertop;
 
 	// own "check all" - does not depend on the theme loading checkAll()
-	print("<script type='text/javascript'>
+	echo "<script>
 	function spyCheckAll(src) {
 		var boxes = document.querySelectorAll(\"#messagespy input[name='del[]']\");
 		for (var i = 0; i < boxes.length; i++) boxes[i].checked = src.checked;
 	}
-	</script>\n");
+	</script>\n";
 
-	print("<form id='messagespy' method='post' action='admincp.php?action=messagespy&amp;do=del'><table border='0' cellspacing='0' cellpadding='3' align='center' class='table_table'>\n");
-
-	print("<tr>\n");
+	echo "<form id='messagespy' method='post' action='admincp.php?action=messagespy&amp;do=del'>";
+	echo "<div class='acp-card'><div class='acp-table-wrap'><table class='acp-table acp-spy'><thead><tr>";
 	if ($spy_can_delete)
-		print("<th class='table_head' align='left'><input type='checkbox' name='checkall' onclick='spyCheckAll(this);' /></th>\n");
-	print("<th class='table_head' align='left'>".tt_t("ACP_INFO", "Info")."</th>
-		<th class='table_head' align='left'>".tt_t("ACP_TEXT", "Text")."</th>
-		<th class='table_head' align='center' width='10%'>".tt_t("ACP_DATE", "Date")."</th>
-	</tr>\n");
+		echo "<th class='acp-spy-chk'><input type='checkbox' name='checkall' onclick='spyCheckAll(this);' aria-label='" . tt_h(tt_t("ACP_CHECK_ALL", "Check all")) . "' /></th>";
+	echo "<th class='acp-spy-who'>" . tt_t("ACP_INFO", "Info") . "</th><th>" . tt_t("ACP_TEXT", "Text") . "</th><th class='acp-spy-date'>" . tt_t("ACP_DATE", "Date") . "</th></tr></thead><tbody>";
 
+	$rows = 0;
 	while ($arr = admin_fetch_assoc($res)) {
+		$rows++;
 		$receiver = acp_user_link($arr["receiver"], $arr["receiver_name"]);
 		if ((int)$arr["sender"] == 0)
 			$sender = "<b style='color:" . tt_h($site_config["system_color"] ?? '') . "'>" . tt_t("ACP_SYSTEM", "System") . "</b>";
 		else
 			$sender = acp_user_link($arr["sender"], $arr["sender_name"]);
-		$msg = format_comment($arr["msg"]);
+		$isRead = ($arr["unread"] != "yes");
+		$msg = "<div class='acp-spy-msg'>" . format_comment($arr["msg"]) . "</div>";
 		if (!empty($arr["subject"]))
-			$msg = "<b>" . tt_h($arr["subject"]) . "</b><br />" . $msg;
+			$msg = "<div class='acp-spy-subj'>" . tt_h($arr["subject"]) . "</div>" . $msg;
 
-		print("<tr>");
+		echo "<tr>";
 		if ($spy_can_delete)
-			print("<td class='table_col2'><input type='checkbox' name='del[]' value='".(int)$arr["id"]."' /></td>");
-		print("<td align='left' class='table_col1'>
-				".tt_t("ACP_SENDER", "Sender").":&nbsp;$sender
-				<div style='margin-top:5px; margin-bottom:5px'>".tt_t("ACP_RECEIVER", "Receiver").":&nbsp;$receiver</div>
-				".tt_t("ACP_READ", "Read").":&nbsp;".acp_yn_text($arr["unread"] != "yes")."
-			</td>
-			<td align='left' class='table_col1'>$msg</td>
-			<td align='center' class='table_col2'>".acp_date($arr["added"])."</td>
-		</tr>");
+			echo "<td class='acp-spy-chk'><input type='checkbox' name='del[]' value='" . (int)$arr["id"] . "' /></td>";
+		echo "<td class='acp-spy-who'>"
+			. "<div class='acp-spy-line'><span class='lbl'>" . tt_t("ACP_SENDER", "Sender") . "</span>$sender</div>"
+			. "<div class='acp-spy-line'><span class='lbl'>" . tt_t("ACP_RECEIVER", "Receiver") . "</span>$receiver</div>"
+			. "<div class='acp-spy-line'><span class='lbl'>" . tt_t("ACP_READ", "Read") . "</span><span class='acp-badge " . ($isRead ? "acp-badge-yes" : "acp-badge-no") . "'>" . ($isRead ? T_("YES") : T_("NO")) . "</span></div>"
+			. "</td>"
+			. "<td>$msg</td>"
+			. "<td class='acp-spy-date'>" . acp_date($arr["added"]) . "</td>"
+			. "</tr>";
 	}
+	if (!$rows)
+		echo "<tr><td colspan='$cols' class='acp-empty'>" . tt_t("ACP_NO_MESSAGES", "No messages.") . "</td></tr>";
+	echo "</tbody></table></div>";
 
-	echo "<tr><td class='table_head' colspan='" . ($spy_can_delete ? 4 : 3) . "' align='left'>";
-	if ($spy_can_delete)
-		echo "<input type='submit' class='btnSubmit2' value='".tt_h(tt_t("ACP_DELETE_CHECKED", "Delete checked"))."' />&nbsp;";
-	if ($spy_can_deleteall)
-		echo "<input type='submit' class='btnSubmit' value='".tt_h(tt_t("ACP_DELETE_ALL", "Delete all"))."' name='delall'".acp_confirm(tt_t("ACP_CONFIRM_DELETE_ALL_MSG", "Delete ALL user messages?"))." />";
-	echo "</td></tr></table></form>";
+	if ($spy_can_delete && $rows) {
+		echo "<div class='acp-foot'><span class='acp-muted' style='font-size:12.5px'>" . tt_t("ACP_SPY_HINT", "Check the messages to delete.") . "</span><span style='display:flex;gap:8px'>";
+		echo "<button type='submit' class='acp-btn acp-btn-danger'><i class='fa-solid fa-trash' aria-hidden='true'></i> " . tt_t("ACP_DELETE_CHECKED", "Delete checked") . "</button>";
+		if ($spy_can_deleteall)
+			echo "<button type='submit' class='acp-btn acp-btn-danger-solid' name='delall' value='1'" . acp_confirm(tt_t("ACP_CONFIRM_DELETE_ALL_MSG", "Delete ALL user messages?")) . "><i class='fa-solid fa-dumpster' aria-hidden='true'></i> " . tt_t("ACP_DELETE_ALL", "Delete all") . "</button>";
+		echo "</span></div>";
+	}
+	echo "</div></form>";
 
-	print($pagerbottom);
+	echo $pagerbottom;
+	echo "</div>";
 
 	end_frame();
 	stdfoot();
@@ -1904,8 +2310,8 @@ if ($action == "cheats") {
 	?>
 		<form action='admincp.php?action=cheats' method='post'><br />
 			<table class='table_table' align='center' cellpadding='5' border='0'>
-				<tr><td class='table_col1'><?php echo tt_t("ACP_CHEATS_DAYS", "Number of days joined"); ?>:</td><td class='table_col2'>&nbsp;<input type='text' class='btnSmall' maxlength='4' name='daysago' />&nbsp; <?php echo tt_t("TIME_DAYS", "days"); ?></td></tr>
-				<tr><td class='table_col1'><?php echo tt_t("ACP_CHEATS_GB", "Gigabytes uploaded"); ?>:</td><td class='table_col2'>&nbsp;<input type='text' class='btnSmall' maxlength='5' name='megabts' />&nbsp; GB<br /></td></tr>
+				<tr><td class='table_col1'><?php echo tt_t("ACP_CHEATS_DAYS", "Number of days joined"); ?>:</td><td class='table_col2'>&nbsp;<?php echo acp_num_input('daysago', '', 0, 9999); ?>&nbsp; <?php echo tt_t("TIME_DAYS", "days"); ?></td></tr>
+				<tr><td class='table_col1'><?php echo tt_t("ACP_CHEATS_GB", "Gigabytes uploaded"); ?>:</td><td class='table_col2'>&nbsp;<?php echo acp_num_input('megabts', '', 0, 99999); ?>&nbsp; GB<br /></td></tr>
 				<tr><td colspan='2' align='center'><br /><input type='submit' class='btnSubmit' value='<?php echo tt_h(T_("SEARCH")); ?>' /></td></tr>
 			</table>
 		</form>
@@ -2237,7 +2643,7 @@ if ($action == "torrentlangs") {
 		print("<form method='post' action='admincp.php?action=torrentlangs&amp;do=$do" . ($id ? "&amp;id=$id" : "") . "'>\n");
 		print("<br /><center><table class='table_table' border='0' cellspacing='0' cellpadding='5'>\n");
 		print("<tr><td class='table_col1' align='left'><b>".T_("NAME").":</b></td><td class='table_col2' align='right'><input type='text' name='name' value=\"".tt_h($arr['name'] ?? '')."\" /></td></tr>\n");
-		print("<tr><td class='table_col1' align='left'><b>".T_("_SORT_").":</b></td><td class='table_col2' align='right'><input type='text' name='sort_index' value=\"".(int)($arr['sort_index'] ?? 0)."\" /></td></tr>\n");
+		print("<tr><td class='table_col1' align='left'><b>".T_("_SORT_").":</b></td><td class='table_col2' align='right'>".acp_num_input('sort_index', (int)($arr['sort_index'] ?? 0), 0, 9999)."</td></tr>\n");
 		print("<tr><td class='table_col1' align='left'><b>".tt_t("ACP_IMAGE", "Image").":</b></td><td class='table_col2' align='right'><input type='text' name='image' value=\"".tt_h($arr['image'] ?? '')."\" /></td></tr>\n");
 		print("<tr><td colspan='2' align='center'><br /><input type='submit' class='button' value='".tt_h(T_("SUBMIT"))."' /></td></tr>\n");
 		print("</table></center>\n");
@@ -4441,7 +4847,7 @@ if ($action == "forum") {
 		<input type='hidden' name='id' value='$id' />
 		<table class='f-border a-form' align='center' width='80%' cellspacing='2' cellpadding='5'>
 		<tr class='f-form'><td>".tt_t("ACP_FORUM_NEW_NAME", "New name for the forum").":</td><td align='right'><input type='text' name='changed_forum' class='option' size='35' value='".tt_h($r["name"])."' /></td></tr>
-		<tr class='f-form'><td>".tt_t("ACP_NEW_SORT", "New sort order").":</td><td align='right'><input type='text' name='changed_sort' class='option' size='35' value='".(int)$r["sort"]."' /></td></tr>
+		<tr class='f-form'><td>".tt_t("ACP_NEW_SORT", "New sort order").":</td><td align='right'>".acp_num_input('changed_sort', (int)$r["sort"], 0, 9999)."</td></tr>
 		<tr class='f-form'><td>".T_("DESCRIPTION").":</td><td align='right'><textarea cols='50' rows='5' name='changed_forum_desc'>".tt_h($r["description"])."</textarea></td></tr>
 		<tr class='f-form'><td>".tt_t("ACP_NEW_CATEGORY", "New category").":</td><td align='right'>".$cat_select('changed_forum_cat', $r["category"])."</td></tr>
 		<tr class='f-form'><td>".tt_t("ACP_MIN_CLASS_READ", "Minimum class needed to read").":</td><td align='right'>".$group_select('minclassread', $r["minclassread"])."</td></tr>
@@ -4488,7 +4894,7 @@ if ($action == "forum") {
 		<tr class='p-title'><td class='f-border'>".tt_t("ACP_FORUMCAT_NEW_NAME", "New name for the category").":</td></tr>
 		<tr><td align='center' class='f-form'><input type='text' name='changed_forumcat' class='option' size='35' value='".tt_h($r["name"])."' /></td></tr>
 		<tr><td align='center' class='f-form'>".tt_t("ACP_NEW_SORT", "New sort order").":</td></tr>
-		<tr><td align='center' class='f-form'><input type='text' name='changed_sortcat' class='option' size='35' value='".(int)$r["sort"]."' /></td></tr>
+		<tr><td align='center' class='f-form'>".acp_num_input('changed_sortcat', (int)$r["sort"], 0, 9999)."</td></tr>
 		<tr><td align='center' class='f-form'><input type='submit' class='button' value='".tt_h(tt_t("ACP_CHANGE", "Change"))."' /></td></tr>
 		</table>
 		</form>";
@@ -4505,7 +4911,7 @@ if ($action == "forum") {
 	<input type='hidden' name='do' value='add_this_forum' />
 	<table class='f-border a-form' align='center' width='80%' cellspacing='2' cellpadding='5'>
 	<tr class='f-form'><td>".tt_t("ACP_FORUM_NEW", "Name of the new forum").":</td><td align='right'><input type='text' name='new_forum_name' size='90' maxlength='30' value='".tt_h($new_forum_name)."' /></td></tr>
-	<tr class='f-form'><td>".tt_t("ACP_FORUM_SORT", "Forum sort order").":</td><td align='right'><input type='text' name='new_forum_sort' size='30' maxlength='10' value='".tt_h($new_forum_sort)."' /></td></tr>
+	<tr class='f-form'><td>".tt_t("ACP_FORUM_SORT", "Forum sort order").":</td><td align='right'>".acp_num_input('new_forum_sort', $new_forum_sort, 0, 9999)."</td></tr>
 	<tr class='f-form'><td>".tt_t("ACP_FORUM_NEW_DESC", "Description of the new forum").":</td><td align='right'><textarea cols='50' rows='5' name='new_desc'>".tt_h($new_desc)."</textarea></td></tr>
 	<tr class='f-form'><td>".tt_t("ACP_FORUM_CATEGORY", "Forum category").":</td><td align='right'>".$cat_select('new_forum_cat', 0)."</td></tr>
 	<tr class='f-form'><td>".tt_t("ACP_MIN_CLASS_READ", "Minimum class needed to read").":</td><td align='right'>".$group_select('minclassread', 0)."</td></tr>
@@ -4559,7 +4965,7 @@ if ($action == "forum") {
 	<input type='hidden' name='do' value='add_this_forumcat' />
 	<table class='f-border a-form' align='center' width='80%' cellspacing='2' cellpadding='5'>
 	<tr class='f-form'><td>".tt_t("ACP_FORUMCAT_NEW", "Name of the new category").":</td><td align='right' class='f-form'><input type='text' name='new_forumcat_name' size='60' maxlength='30' value='".tt_h($new_forumcat_name)."' /></td></tr>
-	<tr class='f-form'><td>".tt_t("ACP_FORUMCAT_SORT", "Category sort order").":</td><td align='right' class='f-form'><input type='text' name='new_forumcat_sort' size='20' maxlength='10' value='".tt_h($new_forumcat_sort)."' /></td></tr>
+	<tr class='f-form'><td>".tt_t("ACP_FORUMCAT_SORT", "Category sort order").":</td><td align='right' class='f-form'>".acp_num_input('new_forumcat_sort', $new_forumcat_sort, 0, 9999)."</td></tr>
 	<tr class='f-form'><td class='f-form' colspan='2' align='center'>
 		<input type='submit' class='btnSubmit2' value='".tt_h(tt_t("ACP_FORUMCAT_ADD", "Add new category"))."' />
 		<input type='reset' class='button' value='".tt_h(T_("RESET"))."' />
@@ -4737,68 +5143,324 @@ if (isset($ACP_SHOUTBOXES[$action])) {
 
 
 #======================================================================#
-# Mass Mail
+# Mass Mail (29.11.2026)
+#  - sends in small parts from the browser (no time limit / Cloudflare 100 s
+#    problem), with a progress bar, sent / failed counts and the reasons
+#  - one SMTP connection per part (begin_batch), short pause between parts
+#  - "Send a test to me" + check of the mail setup (SPF, DKIM, DMARC, MX,
+#    reverse DNS) - the reasons why Gmail refuses mails
+#  - dark carbon HTML mail: label, date and site logo (MAIL_LOGO or
+#    images/tt-logo.png, else the site name), title, text, button, footer;
+#    links and pictures with the full address,
+#    plain text part, {username} in subject and text
+#  config.php (optional): MASSMAIL_BATCH (mails per part, default 20),
+#  MASSMAIL_PAUSE (seconds between parts, default 2), MAIL_LOGO (address or
+#  path of the logo in the mail)
 #======================================================================#
 if ($action == "massmail")
 {
-	if ($do == "send")
-	{
-		acp_need_post();
-		@set_time_limit(0);
+	$mmDir = ROOT_DIR . '/cache';
 
-		// no line breaks in the subject (mail header injection)
-		$subject = trim(str_replace(array("\r", "\n"), ' ', (string)($_POST["subject"] ?? '')));
-		$body = format_comment((string)($_POST["body"] ?? ''));
-
-		if ($subject === '' || trim((string)($_POST["body"] ?? '')) === '')
-			show_error_msg(T_("ERROR"), tt_t("ACP_MM_NO_SUBJECT_BODY", "No subject or body specified."), 1);
-
-		$ids = acp_int_list($_POST["groups"] ?? array());
-		if (!$ids)
-			show_error_msg(T_("ERROR"), tt_t("ACP_NO_GROUPS_SELECTED", "No groups selected."), 1);
-		$list = implode(",", $ids);
-
-		$msg_log = "to classes: ";
-		$res_log = SQL_Query_exec("SELECT DISTINCT level FROM groups WHERE group_id IN ($list)");
-		while ($row_log = admin_fetch_assoc($res_log))
-			$msg_log .= tt_h($row_log["level"]) . " | ";
-
-		$sent = 0;
-		$from = preg_replace('/[^A-Za-z0-9@._+\-]/', '', (string)($site_config["SITEEMAIL"] ?? ''));
-		$res = SQL_Query_exec("SELECT u.email FROM users u WHERE u.enabled = 'yes' AND u.status = 'confirmed' AND u.class IN ($list)");
-		while ($row = admin_fetch_assoc($res))
-		{
-			if (!validemail($row["email"])) continue;
-			sendmail($row["email"], $subject, $body, "Content-type: text/html; charset=utf-8", "-f" . $from);
-			$sent++;
-		}
-
-		write_log("<a href='account-details.php?id=" . (int)$CURUSER["id"] . "'><b>" . tt_h($CURUSER["username"]) . "</b></a> has sent a <b>Mass E-Mail</b> $msg_log ($sent)");
-		tt_redirect("admincp.php?action=massmail", sprintf(tt_t("ACP_MM_SENT", "Your mass e-mail was sent to %s addresses."), $sent), "success", 4);
+	/** Address of the logo for the mail: MAIL_LOGO in config.php, else images/tt-logo.png when it exists, else none. */
+	function acp_mm_logo() {
+		global $site_config;
+		$url = rtrim((string)($site_config["SITEURL"] ?? ''), '/');
+		$logo = trim((string)($site_config["MAIL_LOGO"] ?? ''));
+		if ($logo === '' && is_file(ROOT_DIR . '/images/tt-logo.png')) $logo = 'images/tt-logo.png';
+		if ($logo !== '' && !preg_match('~^https?://~i', $logo)) $logo = $url . '/' . ltrim($logo, '/');
+		return $logo;
 	}
 
-	// number of active members per class (shown on every group)
+	/** Text of the mail: BBCode to HTML, quotes as cards, links and bold text readable on the dark mail. */
+	function acp_mm_body($raw) {
+		$raw = preg_replace('~\[quote(?:=[^\]]*)?\]~i', "\x01QS\x01", $raw);
+		$raw = preg_replace('~\[/quote\]~i', "\x01QE\x01", $raw);
+		$html = format_comment($raw);
+		// a quote box of format_comment() around the marker is not wanted - only the card below
+		$html = str_replace(array("\x01QS\x01", "\x01QE\x01"),
+			array('<div style="border-left:3px solid #4c9be8;background:#1b2028;padding:10px 14px;margin:6px 0;border-radius:0 8px 8px 0;color:#aeb9c8">', '</div>'), $html);
+		$html = preg_replace('~<a\s(?![^>]*\bstyle=)~i', '<a style="color:#5aa9ff;text-decoration:none;font-weight:600" ', $html);
+		$html = preg_replace('~<(b|strong)>~i', '<$1 style="color:#ffffff">', $html);
+		$html = preg_replace('~<img\s(?![^>]*\bstyle=)~i', '<img style="max-width:100%;height:auto;border:0" ', $html);
+		return acp_mm_abs_urls($html);
+	}
+
+	/** Full HTML mail (dark carbon): header with label, date and logo, title, text, button, footer. */
+	function acp_mm_template($subject, $html, $label = '') {
+		global $site_config;
+		$siteName = strip_tags((string)($site_config["SITENAME"] ?? ''));
+		$site = tt_h($siteName);
+		$url = rtrim((string)($site_config["SITEURL"] ?? ''), '/');
+		$host = tt_h(preg_replace('/^www\./', '', (string)parse_url($url, PHP_URL_HOST)));
+		$u = tt_h($url);
+		$logo = acp_mm_logo();
+		$brand = $logo !== ''
+			? '<img src="' . tt_h($logo) . '" alt="' . $site . '" height="38" style="height:38px;width:auto;max-width:240px;display:block;border:0">'
+			: '<span style="color:#f1f4f8;font-size:18px;font-weight:800;letter-spacing:.02em">' . $site . '</span>';
+		$pill = trim($label) !== '' ? '<span style="display:inline-block;padding:4px 11px;border-radius:999px;background:#232832;border:1px solid #303744;color:#9fb0c8;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase">' . tt_h($label) . '</span>' : '';
+		$btn = 'display:inline-block;margin-left:6px;padding:7px 12px;border-radius:8px;background:#1b1f25;border:1px solid #2a3039;color:#c9d1dc;font-size:12px;text-decoration:none';
+		return '<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><meta name="supported-color-schemes" content="dark"><title>' . tt_h($subject) . '</title></head>'
+			. '<body style="margin:0;padding:0;background:#0b0d10">'
+			. '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#0b0d10;padding:28px 12px;font-family:Segoe UI,Arial,sans-serif"><tr><td align="center">'
+			. '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:620px;background:#15181d;border:1px solid #262b33;border-radius:14px;overflow:hidden">'
+			. '<tr><td style="height:3px;background:#4c9be8;background:linear-gradient(90deg,#2f6fd6,#4c9be8 45%,#2fb37a);font-size:0;line-height:0">&nbsp;</td></tr>'
+			. '<tr><td style="background:#1b1f25;background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.025) 0 2px,transparent 2px 6px);padding:18px 24px;border-bottom:1px solid #262b33">'
+			. '<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>'
+			. '<td style="vertical-align:middle">' . $pill . '<div style="color:#7d8898;font-size:12px;margin-top:' . ($pill !== '' ? '8' : '0') . 'px">' . date('j F Y') . '</div></td>'
+			. '<td align="right" style="vertical-align:middle"><a href="' . $u . '/" style="text-decoration:none">' . $brand . '</a></td>'
+			. '</tr></table></td></tr>'
+			. '<tr><td style="padding:28px 28px 8px"><div style="color:#f1f4f8;font-size:22px;font-weight:700;line-height:1.3">' . tt_h($subject) . '</div></td></tr>'
+			. '<tr><td style="padding:10px 28px 6px;color:#c9d1dc;font-size:15px;line-height:1.7">' . $html . '</td></tr>'
+			. '<tr><td style="padding:18px 28px 30px"><a href="' . $u . '/" style="display:inline-block;padding:12px 24px;border-radius:999px;background:#3b82e6;background:linear-gradient(135deg,#2f6fd6,#4c9be8);color:#ffffff;font-weight:700;font-size:14px;text-decoration:none">Open ' . $site . ' &rarr;</a></td></tr>'
+			. '<tr><td style="background:#101215;border-top:1px solid #23272e;padding:22px 28px">'
+			. '<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>'
+			. '<td style="vertical-align:top;color:#7d8898;font-size:12px;line-height:1.6"><div style="color:#c9d1dc;font-weight:700;font-size:13px;margin-bottom:4px">' . $site . '</div>'
+			. 'You receive this e-mail because you are a member of ' . $site . '.<br><a href="' . $u . '/" style="color:#5aa9ff;text-decoration:none">' . $host . '</a></td>'
+			. '<td align="right" style="vertical-align:top;white-space:nowrap">'
+			. '<a href="' . $u . '/forums.php" style="' . $btn . '">Forum</a><a href="' . $u . '/torrents.php" style="' . $btn . '">Torrents</a><a href="' . $u . '/account.php" style="' . $btn . '">My account</a>'
+			. '</td></tr></table>'
+			. '<div style="margin-top:16px;padding-top:12px;border-top:1px dashed #23272e;color:#5d6773;font-size:11px;text-align:center">&copy; ' . date('Y') . ' ' . $site . ' &middot; Sent from the Admin CP &middot; Please do not reply to this e-mail</div>'
+			. '</td></tr></table></td></tr></table></body></html>';
+	}
+
+	/** Links and pictures of the text with the full site address (mail programs have no "current site"). */
+	function acp_mm_abs_urls($html) {
+		global $site_config;
+		$base = rtrim((string)($site_config["SITEURL"] ?? ''), '/');
+		return preg_replace_callback('~\b(src|href)\s*=\s*(["\'])(.*?)\2~i', function ($m) use ($base) {
+			$u = trim($m[3]);
+			if ($u === '' || preg_match('~^([a-z][a-z0-9+.\-]*:|//|#)~i', $u)) return $m[0];
+			return $m[1] . '=' . $m[2] . $base . '/' . ltrim($u, './') . $m[2];
+		}, $html);
+	}
+
+	/** Mail setup check: what Gmail / Outlook look at. */
+	function acp_mm_checks() {
+		global $site_config;
+		$M = $GLOBALS['TTMail'];
+		$from = (string)($site_config['SITEEMAIL'] ?? '');
+		$fd = strtolower(substr(strrchr($from, '@') ?: '', 1));
+		$sd = preg_replace('/^www\./', '', strtolower((string)parse_url((string)($site_config['SITEURL'] ?? ''), PHP_URL_HOST)));
+		$c = array();
+		$txt = function ($name) {
+			$out = array();
+			foreach ((array)@dns_get_record($name, DNS_TXT) as $r) $out[] = isset($r['entries']) ? implode('', $r['entries']) : (string)($r['txt'] ?? '');
+			return $out;
+		};
+		$free = in_array($fd, array('gmail.com', 'googlemail.com', 'yahoo.com', 'hotmail.com', 'outlook.com', 'live.com', 'icloud.com', 'gmx.com', 'gmx.net', 'aol.com'), true);
+		$c[] = array(filter_var($from, FILTER_VALIDATE_EMAIL) && !$free ? 'ok' : 'bad', 'Sender address (SITEEMAIL)', tt_h($from),
+			$free ? 'A ' . tt_h($fd) . ' address can not be sent from your server - Gmail refuses it (DMARC). Use an address of your own domain, e.g. noreply@' . tt_h($sd) . '.' : (filter_var($from, FILTER_VALIDATE_EMAIL) ? '' : 'Set a valid SITEEMAIL in config.php.'));
+		$c[] = array('ok', 'Sending method', tt_h($M->describe()), TT_MAIL_PHPMAILER ? '' : 'The folder backend/PHPMailer is missing - mails are built without it (works, but SMTP is not possible).');
+		if ($fd !== '' && !$free) {
+			$spf = array_values(array_filter($txt($fd), function ($t) { return stripos($t, 'v=spf1') === 0; }));
+			$c[] = array($spf ? 'ok' : 'bad', 'SPF record of ' . tt_h($fd), $spf ? tt_h($spf[0]) : 'none',
+				$spf ? '' : 'Gmail refuses mails without SPF or DKIM. Add a TXT record for ' . tt_h($fd) . ' (see the help below).');
+			$dkim = '';
+			$sels = array_unique(array_filter(array((string)($site_config['mail_dkim_selector'] ?? ''), 'default', 'mail', 'dkim', 'x', 'selector1', 'google', 'k1')));
+			foreach ($sels as $s) foreach ($txt($s . '._domainkey.' . $fd) as $t) if (stripos($t, 'p=') !== false) { $dkim = $s; break 2; }
+			$c[] = array($dkim !== '' ? 'ok' : 'warn', 'DKIM key', $dkim !== '' ? 'found (selector ' . tt_h($dkim) . ')' : 'not found',
+				$dkim !== '' ? '' : 'No DKIM key with a usual selector. Turn on DKIM for the domain in CWP (Email &rarr; DKIM Manager) and copy the TXT record to Cloudflare.');
+			$dm = array_values(array_filter($txt('_dmarc.' . $fd), function ($t) { return stripos($t, 'v=DMARC1') === 0; }));
+			$c[] = array($dm ? 'ok' : 'warn', 'DMARC record', $dm ? tt_h($dm[0]) : 'none',
+				$dm ? '' : 'Gmail wants DMARC for mails to many members. TXT record _dmarc.' . tt_h($fd) . ' = v=DMARC1; p=none; rua=mailto:' . tt_h($from));
+			$mx = (array)@dns_get_record($fd, DNS_MX);
+			$c[] = array($mx ? 'ok' : 'warn', 'MX record', $mx ? tt_h($mx[0]['target'] ?? '') : 'none',
+				$mx ? '' : 'Without MX nobody can answer your mails and some servers trust the domain less.');
+		}
+		$ip = (string)($_SERVER['SERVER_ADDR'] ?? '');
+		if ($M->type === 'php' && filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE)) {
+			$ptr = @gethostbyaddr($ip);
+			$fwd = $ptr && $ptr !== $ip ? @gethostbyname($ptr) : '';
+			$okPtr = $ptr && $ptr !== $ip && $fwd === $ip;
+			$c[] = array($okPtr ? (preg_match('/(vps|ip-|static|dynamic|\d+-\d+-\d+)/i', $ptr) ? 'warn' : 'ok') : 'bad', 'Reverse DNS of the server ' . tt_h($ip), $ptr && $ptr !== $ip ? tt_h($ptr) : 'none',
+				$okPtr ? (preg_match('/(vps|ip-|static|dynamic|\d+-\d+-\d+)/i', $ptr) ? 'Works, but a name like mail.' . tt_h($fd ?: $sd) . ' is better (OVH panel &rarr; IP &rarr; Reverse DNS).' : '') : 'Gmail refuses servers without a working reverse DNS. Set it in the OVH panel (IP &rarr; Reverse DNS).');
+		}
+		return $c;
+	}
+
+	function acp_mm_json($a) {
+		while (ob_get_level() > 0) @ob_end_clean();
+		header('Content-Type: application/json; charset=utf-8');
+		header('Cache-Control: no-store');
+		echo json_encode($a, JSON_UNESCAPED_UNICODE);
+		exit;
+	}
+
+	function acp_mm_job_file($dir, $id) {
+		return preg_match('/^[a-f0-9]{24}$/', (string)$id) ? $dir . '/massmail_' . $id . '.json' : '';
+	}
+
+	// ---------- test mail to my own address ----------
+	if ($do == "test")
+	{
+		acp_need_post();
+		$subject = trim(str_replace(array("\r", "\n"), ' ', (string)($_POST["subject"] ?? ''))) ?: tt_t("ACP_MM_TEST_SUBJECT", "Test e-mail");
+		$raw = trim((string)($_POST["body"] ?? '')) !== '' ? (string)$_POST["body"] : tt_t("ACP_MM_TEST_BODY", "This is a test e-mail from the Admin CP.");
+		$name = (string)$CURUSER["username"];
+		$subject = '[TEST] ' . str_replace('{username}', $name, $subject);
+		$label = trim(str_replace(array("\r", "\n"), ' ', (string)($_POST["label"] ?? '')));
+		$html = acp_mm_template($subject, str_replace('{username}', tt_h($name), acp_mm_body($raw)), $label);
+		$ok = sendmail($CURUSER["email"], $subject, $html, "Content-type: text/html; charset=utf-8");
+		acp_mm_json(array('ok' => $ok, 'to' => $CURUSER["email"], 'error' => $ok ? '' : $GLOBALS['TTMail']->error));
+	}
+
+	// ---------- start: list of receivers into a job file ----------
+	if ($do == "start")
+	{
+		acp_need_post();
+		$subject = trim(str_replace(array("\r", "\n"), ' ', (string)($_POST["subject"] ?? '')));
+		$raw = (string)($_POST["body"] ?? '');
+		if ($subject === '' || trim($raw) === '')
+			acp_mm_json(array('ok' => false, 'error' => tt_t("ACP_MM_NO_SUBJECT_BODY", "No subject or body specified.")));
+		$ids = acp_int_list($_POST["groups"] ?? array());
+		if (!$ids)
+			acp_mm_json(array('ok' => false, 'error' => tt_t("ACP_NO_GROUPS_SELECTED", "No groups selected.")));
+		if (!is_dir($mmDir) || !is_writable($mmDir))
+			acp_mm_json(array('ok' => false, 'error' => 'The folder cache/ is not writable.'));
+		$list = implode(",", $ids);
+		$classes = array();
+		$r = SQL_Query_exec("SELECT DISTINCT level FROM groups WHERE group_id IN ($list)");
+		while ($row = admin_fetch_assoc($r)) $classes[] = $row["level"];
+		$users = array();
+		$r = SQL_Query_exec("SELECT id FROM users WHERE enabled = 'yes' AND status = 'confirmed' AND class IN ($list) AND email <> '' ORDER BY id");
+		while ($row = admin_fetch_assoc($r)) $users[] = (int)$row["id"];
+		if (!$users)
+			acp_mm_json(array('ok' => false, 'error' => tt_t("ACP_MM_NOBODY", "The selected groups have no active members.")));
+		// old jobs (older than one day) are removed
+		foreach (glob($mmDir . '/massmail_*.json') ?: array() as $f) if (filemtime($f) < time() - 86400) @unlink($f);
+		$id = bin2hex(random_bytes(12));
+		$job = array('by' => (int)$CURUSER["id"], 'subject' => $subject, 'label' => mb_substr(trim(str_replace(array("\r", "\n"), ' ', (string)($_POST["label"] ?? ''))), 0, 40), 'body' => acp_mm_body($raw), 'users' => $users, 'pos' => 0,
+			'sent' => 0, 'failed' => 0, 'errors' => array(), 'classes' => $classes, 'started' => time(), 'done' => false);
+		file_put_contents(acp_mm_job_file($mmDir, $id), json_encode($job, JSON_UNESCAPED_UNICODE), LOCK_EX);
+		acp_mm_json(array('ok' => true, 'job' => $id, 'total' => count($users)));
+	}
+
+	// ---------- one part of the sending ----------
+	if ($do == "batch" || $do == "cancel")
+	{
+		acp_need_post();
+		$file = acp_mm_job_file($mmDir, $_POST["job"] ?? '');
+		$fh = $file !== '' && is_file($file) ? fopen($file, 'c+') : false;
+		if (!$fh) acp_mm_json(array('ok' => false, 'error' => tt_t("ACP_MM_NO_JOB", "This sending does not exist any more.")));
+		flock($fh, LOCK_EX);   // two tabs can never send the same part twice
+		$job = json_decode(stream_get_contents($fh), true);
+		if (!is_array($job) || (int)$job['by'] !== (int)$CURUSER["id"]) { flock($fh, LOCK_UN); fclose($fh); acp_mm_json(array('ok' => false, 'error' => 'Not your sending.')); }
+		$total = count($job['users']);
+		if ($do == "cancel" && !$job['done']) {
+			$job['done'] = true;
+			$job['cancelled'] = true;
+		} elseif (!$job['done']) {
+			@set_time_limit(120);
+			$size = max(1, min(100, (int)tt_cfg('MASSMAIL_BATCH', 20)));
+			$part = array_slice($job['users'], $job['pos'], $size);
+			$names = array();
+			if ($part) {
+				$r = SQL_Query_exec("SELECT id, username, email FROM users WHERE id IN (" . implode(',', array_map('intval', $part)) . ") AND enabled = 'yes'");
+				while ($row = admin_fetch_assoc($r)) $names[(int)$row['id']] = $row;
+			}
+			$GLOBALS['TTMail']->begin_batch();
+			foreach ($part as $uid) {
+				$job['pos']++;
+				$u = $names[$uid] ?? null;
+				if (!$u || !validemail($u['email'])) {
+					$job['failed']++;
+					if ($u && count($job['errors']) < 50) $job['errors'][] = array($u['username'], 'Invalid e-mail address: ' . $u['email']);
+					continue;
+				}
+				$subj = str_replace('{username}', $u['username'], $job['subject']);
+				$html = acp_mm_template($subj, str_replace('{username}', tt_h($u['username']), $job['body']), (string)($job['label'] ?? ''));
+				if (sendmail($u['email'], $subj, $html, "Content-type: text/html; charset=utf-8")) {
+					$job['sent']++;
+				} else {
+					$job['failed']++;
+					if (count($job['errors']) < 50) $job['errors'][] = array($u['username'], $GLOBALS['TTMail']->error);
+				}
+			}
+			$GLOBALS['TTMail']->end_batch();
+			if ($job['pos'] >= $total) $job['done'] = true;
+		}
+		if ($job['done'] && empty($job['logged'])) {
+			$job['logged'] = true;
+			write_log("<a href='account-details.php?id=" . (int)$CURUSER["id"] . "'><b>" . tt_h($CURUSER["username"]) . "</b></a> has sent a <b>Mass E-Mail</b> to classes: "
+				. tt_h(implode(' | ', $job['classes'])) . " (" . (int)$job['sent'] . " sent, " . (int)$job['failed'] . " failed" . (!empty($job['cancelled']) ? ", stopped" : "") . ")");
+		}
+		ftruncate($fh, 0);
+		rewind($fh);
+		fwrite($fh, json_encode($job, JSON_UNESCAPED_UNICODE));
+		fflush($fh);
+		flock($fh, LOCK_UN);
+		fclose($fh);
+		if ($job['done']) @unlink($file);
+		acp_mm_json(array('ok' => true, 'done' => $job['done'], 'pos' => $job['pos'], 'total' => $total, 'sent' => $job['sent'], 'failed' => $job['failed'],
+			'errors' => array_map(function ($e) { return array(tt_h($e[0]), tt_h($e[1])); }, $job['errors']), 'cancelled' => !empty($job['cancelled'])));
+	}
+
+	// ---------- page ----------
 	$class_count = array();
 	$total_members = 0;
-	$cres = SQL_Query_exec("SELECT class, COUNT(*) AS n FROM users WHERE enabled = 'yes' AND status = 'confirmed' GROUP BY class");
+	$cres = SQL_Query_exec("SELECT class, COUNT(*) AS n FROM users WHERE enabled = 'yes' AND status = 'confirmed' AND email <> '' GROUP BY class");
 	while ($crow = admin_fetch_assoc($cres)) {
 		$class_count[(int)$crow["class"]] = (int)$crow["n"];
 		$total_members += (int)$crow["n"];
 	}
-
 	$res = SQL_Query_exec("SELECT `group_id`, `level` FROM `groups` ORDER BY `group_id` ASC");
+	$checks = acp_mm_checks();
+	$bad = 0;
+	foreach ($checks as $ch) if ($ch[0] === 'bad') $bad++;
 
 	admin_stdhead(T_("MASS_MAIL"));
 	begin_frame(T_("MASS_MAIL"));
 	?>
+	<style>
+	.acp-mm-checks{padding:6px 16px 14px}
+	.acp-mm-row{display:grid;grid-template-columns:22px 230px 1fr;gap:10px;padding:9px 0;border-bottom:1px dashed var(--border,#3a3a3a);font-size:13px;align-items:start}
+	.acp-mm-row:last-child{border-bottom:0}
+	.acp-mm-row .v{word-break:break-all;opacity:.9}
+	.acp-mm-row .h{grid-column:3;font-size:12px;opacity:.8;margin-top:2px}
+	.acp-mm-ok{color:#2ea44f}.acp-mm-warn{color:#e0a800}.acp-mm-bad{color:var(--danger,#d73a49)}
+	.acp-mm-help{padding:0 16px 14px;font-size:12.5px;line-height:1.6;opacity:.9}
+	.acp-mm-help code{font-size:12px;padding:1px 5px;border-radius:5px;background:var(--surface-2,#2c2c2c);word-break:break-all}
+	.acp-mm-help summary{cursor:pointer;font-weight:700;margin:6px 0}
+	.acp-mm-progress{display:none}
+	.acp-mm-bar{height:12px;margin:16px;border-radius:999px;background:var(--surface-2,#2c2c2c);overflow:hidden;border:1px solid var(--border,#3a3a3a)}
+	.acp-mm-bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--link,#4c9be8),#2ea44f);transition:width .3s}
+	.acp-mm-stats{display:flex;gap:18px;flex-wrap:wrap;padding:0 16px 12px;font-size:13px}
+	.acp-mm-stats b{font-variant-numeric:tabular-nums}
+	.acp-mm-errors{margin:0 16px 14px;max-height:200px;overflow:auto;font-size:12px;border:1px solid var(--border,#3a3a3a);border-radius:8px;padding:8px 10px;display:none}
+	.acp-mm-msg{margin:0 16px 14px;font-size:13px}
+	.acp-mm-hint{padding:4px 16px 14px;font-size:12px;opacity:.75}
+	@media (max-width:700px){.acp-mm-row{grid-template-columns:22px 1fr}.acp-mm-row .v,.acp-mm-row .h{grid-column:2}}
+	</style>
 
 	<div class="acp-wrap">
 		<div class="acp-toolbar">
 			<div class="acp-intro"><i class="fa-solid fa-envelope" aria-hidden="true"></i> <?php echo tt_t("ACP_MM_INTRO", "Send an e-mail to all active members of the selected groups."); ?> <?php echo tt_t("ACP_MM_TOTAL", "Active members in total"); ?>: <b><?php echo number_format($total_members); ?></b></div>
 		</div>
 
-		<form id="massmail" name="massmail" method="post" action="admincp.php?action=massmail" onsubmit="return acpMassmailCheck(this);">
-			<input type="hidden" name="do" value="send" />
+		<div class="acp-card">
+			<div class="acp-card-head">
+				<span class="acp-card-title"><i class="fa-solid fa-stethoscope" aria-hidden="true"></i> <?php echo tt_t("ACP_MM_CHECK", "Mail setup check"); ?></span>
+				<span class="acp-pill <?php echo $bad ? 'acp-pill-off' : 'acp-pill-on'; ?>"><?php echo $bad ? $bad . ' ' . tt_t("ACP_MM_PROBLEMS", "problem(s)") : 'OK'; ?></span>
+			</div>
+			<div class="acp-mm-checks">
+			<?php foreach ($checks as $ch): $ic = $ch[0] === 'ok' ? 'fa-circle-check' : ($ch[0] === 'warn' ? 'fa-triangle-exclamation' : 'fa-circle-xmark'); ?>
+				<div class="acp-mm-row"><i class="fa-solid <?php echo $ic; ?> acp-mm-<?php echo $ch[0]; ?>" aria-hidden="true"></i><b><?php echo $ch[1]; ?></b><span class="v"><?php echo $ch[2]; ?></span><?php if ($ch[3] !== '') echo '<span class="h">' . $ch[3] . '</span>'; ?></div>
+			<?php endforeach; ?>
+			</div>
+			<div class="acp-mm-help">
+				<details><summary><?php echo tt_t("ACP_MM_HELP", "How to make Gmail accept the mails"); ?></summary>
+				1. SITEEMAIL in config.php must be an address of your own domain (not gmail.com).<br>
+				2. SPF - Cloudflare &rarr; DNS &rarr; TXT, name <code>@</code>, value <code>v=spf1 a mx ip4:IP-OF-THE-SERVER ~all</code><br>
+				3. DKIM - CWP &rarr; Email &rarr; DKIM Manager &rarr; add the domain, copy the TXT record (<code>default._domainkey</code>) to Cloudflare.<br>
+				4. DMARC - TXT, name <code>_dmarc</code>, value <code>v=DMARC1; p=none; rua=mailto:YOUR-ADDRESS</code><br>
+				5. Reverse DNS of the server IP (OVH panel &rarr; IP &rarr; Reverse DNS), e.g. <code>mail.your-domain</code>, with an A record of the same name (DNS only, grey cloud).<br>
+				6. Send a test to yourself and to <a href="https://www.mail-tester.com" target="_blank" rel="noopener">mail-tester.com</a> - it shows the score and what is missing.
+				</details>
+			</div>
+		</div>
+
+		<form id="massmail" name="massmail" method="post" action="admincp.php?action=massmail" onsubmit="return false;">
+			<input type="hidden" name="do" value="start" />
 
 			<div class="acp-card">
 				<div class="acp-card-head">
@@ -4830,14 +5492,36 @@ if ($action == "massmail")
 					<input type="text" id="mm_subject" name="subject" class="acp-input" maxlength="200" placeholder="<?php echo tt_h(tt_t("ACP_MM_SUBJECT_PH", "E-mail subject")); ?>" />
 				</div>
 				<div class="acp-field">
+					<label for="mm_label"><?php echo tt_t("ACP_MM_LABEL", "Label (top left of the e-mail, empty = none)"); ?></label>
+					<input type="text" id="mm_label" name="label" class="acp-input" maxlength="40" value="Announcement" list="mm_labels" />
+					<datalist id="mm_labels"><option value="Announcement"><option value="News"><option value="Event"><option value="Update"><option value="Maintenance"></datalist>
+				</div>
+				<div class="acp-field">
 					<label><?php echo tt_t("ACP_MM_CONTENT", "Content"); ?> <span class="acp-req">*</span></label>
 					<div class="acp-editor"><?php echo textbbcode("massmail", "body"); ?></div>
 				</div>
+				<div class="acp-mm-hint"><?php echo tt_t("ACP_MM_PLACEHOLDER", "{username} in the subject or text is replaced with the name of each member."); ?></div>
+			</div>
+
+			<div class="acp-card acp-mm-progress" id="mm_progress">
+				<div class="acp-card-head">
+					<span class="acp-card-title"><span class="acp-step">3</span> <?php echo tt_t("ACP_MM_SENDING", "Sending"); ?></span>
+					<button type="button" class="acp-btn" id="mm_stop" onclick="acpMmStop()"><i class="fa-solid fa-stop" aria-hidden="true"></i> <?php echo tt_t("ACP_MM_STOP", "Stop"); ?></button>
+				</div>
+				<div class="acp-mm-bar"><span id="mm_bar"></span></div>
+				<div class="acp-mm-stats">
+					<span><?php echo tt_t("ACP_MM_DONE", "Done"); ?>: <b id="mm_pos">0</b> / <b id="mm_total">0</b></span>
+					<span class="acp-mm-ok"><i class="fa-solid fa-check" aria-hidden="true"></i> <?php echo tt_t("ACP_MM_SENT_N", "Sent"); ?>: <b id="mm_sent">0</b></span>
+					<span class="acp-mm-bad"><i class="fa-solid fa-xmark" aria-hidden="true"></i> <?php echo tt_t("ACP_MM_FAILED_N", "Failed"); ?>: <b id="mm_failed">0</b></span>
+				</div>
+				<div class="acp-mm-msg" id="mm_msg"><?php echo tt_t("ACP_MM_KEEP_OPEN", "Keep this page open until the sending is finished."); ?></div>
+				<div class="acp-mm-errors" id="mm_errors"></div>
 			</div>
 
 			<div class="acp-actions">
 				<button type="reset" class="acp-btn" onclick="setTimeout(acpMassmailCount, 0)"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i> <?php echo T_("RESET"); ?></button>
-				<button type="submit" class="acp-btn acp-btn-primary"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i> <?php echo tt_t("ACP_SEND", "Send"); ?></button>
+				<button type="button" class="acp-btn" id="mm_test" onclick="acpMmTest()"><i class="fa-solid fa-vial" aria-hidden="true"></i> <?php echo tt_t("ACP_MM_TEST", "Send a test to me"); ?> <span class="acp-muted">(<?php echo tt_h($CURUSER["email"]); ?>)</span></button>
+				<button type="button" class="acp-btn acp-btn-primary" id="mm_send" onclick="acpMmStart()"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i> <?php echo tt_t("ACP_SEND", "Send"); ?></button>
 			</div>
 		</form>
 	</div>
@@ -4846,8 +5530,15 @@ if ($action == "massmail")
 	var acpMmText = <?php echo json_encode(array(
 		'nogroup'  => tt_t("ACP_MM_JS_NO_GROUP", "Select at least one group."),
 		'nosubj'   => tt_t("ACP_MM_JS_NO_SUBJECT", "Enter a subject."),
+		'nobody'   => tt_t("ACP_MM_JS_NO_BODY", "Enter the text of the e-mail."),
 		'confirm'  => tt_t("ACP_MM_JS_CONFIRM", "Send the e-mail to %s addresses?"),
+		'testok'   => tt_t("ACP_MM_JS_TEST_OK", "The test e-mail was given to the mail server for %s. Check the inbox and the spam folder."),
+		'testbad'  => tt_t("ACP_MM_JS_TEST_BAD", "The test e-mail was not sent:"),
+		'finished' => tt_t("ACP_MM_JS_FINISHED", "Finished."),
+		'stopped'  => tt_t("ACP_MM_JS_STOPPED", "Stopped."),
+		'neterr'   => tt_t("ACP_MM_JS_NET", "Connection problem - trying again in 10 seconds..."),
 	), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT); ?>;
+	var acpMmPause = <?php echo max(0, (float)tt_cfg('MASSMAIL_PAUSE', 2)) * 1000; ?>, acpMmJob = '', acpMmStopReq = false, acpMmTries = 0;
 	function acpMassmailBoxes() { return document.querySelectorAll('#massmail input[name="groups[]"]'); }
 	function acpMassmailCount() {
 		var total = 0, all = true, boxes = acpMassmailBoxes();
@@ -4863,13 +5554,70 @@ if ($action == "massmail")
 		for (var i = 0; i < boxes.length; i++) boxes[i].checked = src.checked;
 		acpMassmailCount();
 	}
-	function acpMassmailCheck(f) {
-		var any = false, boxes = acpMassmailBoxes();
-		for (var i = 0; i < boxes.length; i++) if (boxes[i].checked) { any = true; break; }
-		if (!any) { alert(acpMmText.nogroup); return false; }
-		if (!f.subject.value.replace(/\s/g, '')) { alert(acpMmText.nosubj); f.subject.focus(); return false; }
-		return confirm(acpMmText.confirm.replace('%s', document.getElementById('mm_count').textContent));
+	function acpMmBody() {   // the editor may keep its text outside the textarea (SCEditor)
+		try { if (window.sceditor) { var ta = document.querySelector('#massmail textarea[name="body"]'), ed = ta && sceditor.instance(ta); if (ed) ed.updateOriginal(); } } catch (e) {}
+		var t = document.querySelector('#massmail [name="body"]');
+		return t ? t.value : '';
 	}
+	function acpMmPost(doName, extra) {
+		acpMmBody();
+		var fd = new FormData(document.getElementById('massmail'));
+		fd.set('do', doName);
+		if (extra) for (var k in extra) fd.set(k, extra[k]);
+		return fetch(window.location.href.split('#')[0], { method: 'POST', body: fd, credentials: 'same-origin' })
+			.then(function (r) { return r.text(); })
+			.then(function (t) { try { return JSON.parse(t); } catch (e) { var d = new DOMParser().parseFromString(t, 'text/html'); d.querySelectorAll('script,style,nav,header,noscript').forEach(function (n) { n.remove(); }); throw new Error(((d.body && d.body.textContent) || 'Error').replace(/\s+/g, ' ').trim().slice(0, 300)); } });
+	}
+	function acpMmTest() {
+		var b = document.getElementById('mm_test'); b.disabled = true;
+		acpMmPost('test').then(function (d) {
+			alert(d.ok ? acpMmText.testok.replace('%s', d.to) : acpMmText.testbad + '\n' + (d.error || ''));
+		}).catch(function (e) { alert(e.message); }).then(function () { b.disabled = false; });
+	}
+	function acpMmStart() {
+		var f = document.getElementById('massmail'), any = false, boxes = acpMassmailBoxes();
+		for (var i = 0; i < boxes.length; i++) if (boxes[i].checked) { any = true; break; }
+		if (!any) { alert(acpMmText.nogroup); return; }
+		if (!f.subject.value.replace(/\s/g, '')) { alert(acpMmText.nosubj); f.subject.focus(); return; }
+		if (!acpMmBody().replace(/\s/g, '')) { alert(acpMmText.nobody); return; }
+		if (!confirm(acpMmText.confirm.replace('%s', document.getElementById('mm_count').textContent))) return;
+		document.getElementById('mm_send').disabled = true;
+		document.getElementById('mm_test').disabled = true;
+		acpMmPost('start').then(function (d) {
+			if (!d.ok) throw new Error(d.error || 'Error');
+			acpMmJob = d.job; acpMmStopReq = false;
+			document.getElementById('mm_total').textContent = d.total;
+			var p = document.getElementById('mm_progress'); p.style.display = 'block'; p.scrollIntoView({ behavior: 'smooth' });
+			acpMmNext();
+		}).catch(function (e) { alert(e.message); document.getElementById('mm_send').disabled = false; document.getElementById('mm_test').disabled = false; });
+	}
+	function acpMmShow(d) {
+		document.getElementById('mm_pos').textContent = d.pos;
+		document.getElementById('mm_sent').textContent = d.sent;
+		document.getElementById('mm_failed').textContent = d.failed;
+		document.getElementById('mm_bar').style.width = (d.total ? Math.floor(d.pos * 100 / d.total) : 100) + '%';
+		var box = document.getElementById('mm_errors');
+		if (d.errors && d.errors.length) { box.style.display = 'block'; box.innerHTML = d.errors.map(function (e) { return '<div><b>' + e[0] + '</b>: ' + e[1] + '</div>'; }).join(''); }
+	}
+	function acpMmNext() {
+		acpMmPost(acpMmStopReq ? 'cancel' : 'batch', { job: acpMmJob }).then(function (d) {
+			if (!d.ok) throw new Error(d.error || 'Error');
+			acpMmTries = 0;
+			acpMmShow(d);
+			if (d.done) {
+				document.getElementById('mm_msg').textContent = d.cancelled ? acpMmText.stopped : acpMmText.finished;
+				document.getElementById('mm_stop').disabled = true;
+				document.getElementById('mm_send').disabled = false;
+				document.getElementById('mm_test').disabled = false;
+				return;
+			}
+			setTimeout(acpMmNext, acpMmPause);
+		}).catch(function (e) {
+			if (++acpMmTries <= 3 && !/exist|Not your/.test(e.message)) { document.getElementById('mm_msg').textContent = acpMmText.neterr; setTimeout(acpMmNext, 10000); }
+			else { document.getElementById('mm_msg').textContent = e.message; document.getElementById('mm_send').disabled = false; document.getElementById('mm_test').disabled = false; }
+		});
+	}
+	function acpMmStop() { acpMmStopReq = true; document.getElementById('mm_stop').disabled = true; }
 	</script>
 
 	<?php
@@ -4904,47 +5652,45 @@ if ($action == "seedbonus" && $do != "change")
 	admin_stdhead(T_("SEED_BONUS_MANAGER"));
 	begin_frame(T_("SEED_BONUS_MANAGER"));
 
-	echo acp_note(tt_t("ACP_SB_INTRO", "This page displays all trade options for which users can trade their points")
-		. "<div style='margin-top:5px'>" . sprintf(tt_t("ACP_SB_COUNT", "Currently %s options are available"), "<b class='acp-info'>" . number_format($count) . "</b>")
-		. " &nbsp; [<a href='admincp.php?action=seedbonus&amp;do=change&amp;id=0'><b>" . tt_t("ACP_SB_ADD", "Add new option") . "</b></a>]</div>");
+	$sbIcons = array('invite' => array('fa-envelope-open-text', '#c792ea'), 'traffic' => array('fa-cloud-arrow-up', '#7fd08f'), 'other' => array('fa-gift', '#f0b86a'));
+	echo "<div class='acp-wrap'>";
+	echo "<div class='acp-toolbar'><div class='acp-intro'><i class='fa-solid fa-seedling' aria-hidden='true'></i> " . tt_t("ACP_SB_INTRO", "This page displays all trade options for which users can trade their points") . "</div>"
+		. "<a class='acp-btn acp-btn-primary' href='admincp.php?action=seedbonus&amp;do=change&amp;id=0'><i class='fa-solid fa-plus' aria-hidden='true'></i> " . tt_t("ACP_SB_ADD", "Add new option") . "</a></div>";
 
-	if ($count > 0): ?>
-	<form id="seedbonus" method="post" action="admincp.php?action=seedbonus">
-		<input type="hidden" name="do" value="del" />
-		<table border="0" cellpadding="3" cellspacing="0" width="100%" align="center" class="table_table">
-			<tr>
-				<th class="table_head"><?php echo tt_t("ACP_TITLE", "Title"); ?></th>
-				<th class="table_head"><?php echo T_("DESCRIPTION"); ?></th>
-				<th class="table_head"><?php echo tt_t("ACP_COST", "Cost"); ?></th>
-				<th class="table_head"><?php echo tt_t("ACP_VALUE", "Value"); ?></th>
-				<th class="table_head"><?php echo T_("TYPE"); ?></th>
-				<th class="table_head"><?php echo T_("EDIT"); ?></th>
-				<th class="table_head"><input type="checkbox" name="checkall" onclick="checkAll(this.form.id);" /></th>
-			</tr>
-
-		  <?php while ($row = admin_fetch_object($res)): ?>
-			<tr>
-				<td class="table_col1" align="center"><?php echo tt_h($row->title); ?></td>
-				<td class="table_col2"><?php echo tt_h($row->descr); ?></td>
-				<td class="table_col1" align="center"><?php echo tt_h($row->cost); ?></td>
-				<td class="table_col2" align="center"><?php echo tt_h($row->value); ?></td>
-				<td class="table_col1" align="center"><?php echo tt_h($row->type); ?></td>
-				<td class="table_col2" align="center"><a href="admincp.php?action=seedbonus&amp;do=change&amp;id=<?php echo (int)$row->id; ?>"><i class="fa-solid fa-pen-to-square admin-action-icon admin-edit-icon" aria-hidden="true" title="<?php echo tt_h(T_("EDIT")); ?>"></i></a></td>
-				<td class="table_col1" align="center"><input type="checkbox" name="ids[]" value="<?php echo (int)$row->id; ?>" /></td>
-			</tr>
-		  <?php endwhile; ?>
-
-			<tr>
-				<td colspan="7" align="right">
-					<input type="submit" class="btnSubmit2" value="<?php echo tt_h(tt_t("ACP_DELETE_CHECKED", "Delete checked")); ?>" />
-				</td>
-			</tr>
-		</table>
-	</form>
-	<?php
-	endif;
-
+	echo "<form id='seedbonus' method='post' action='admincp.php?action=seedbonus'><input type='hidden' name='do' value='del' />";
+	echo "<div class='acp-card'><div class='acp-card-head'><span class='acp-card-title'><i class='fa-solid fa-store' aria-hidden='true'></i> " . tt_t("ACP_SB_OPTIONS", "Trade options") . "</span><span class='acp-pill acp-pill-on'>" . number_format($count) . "</span></div>";
+	echo "<div class='acp-table-wrap'><table class='acp-table'><thead><tr>"
+		. "<th style='width:1%'><input type='checkbox' name='checkall' onclick=\"var c=this.checked;document.querySelectorAll('#seedbonus input[name=\\'ids[]\\']').forEach(function(b){b.checked=c;});\" aria-label='" . tt_h(tt_t("ACP_CHECK_ALL", "Check all")) . "' /></th>"
+		. "<th>" . tt_t("ACP_TITLE", "Title") . "</th>"
+		. "<th>" . T_("DESCRIPTION") . "</th>"
+		. "<th class='acp-c'>" . T_("TYPE") . "</th>"
+		. "<th class='acp-c'>" . tt_t("ACP_COST", "Cost") . "</th>"
+		. "<th class='acp-c'>" . tt_t("ACP_VALUE", "Value") . "</th>"
+		. "<th style='width:60px;text-align:right'>" . T_("EDIT") . "</th>"
+		. "</tr></thead><tbody>";
+	if (!$count)
+		echo "<tr><td colspan='7' class='acp-empty'>" . tt_t("ACP_SB_NONE", "No trade options yet.") . "</td></tr>";
+	while ($row = admin_fetch_object($res)) {
+		$ic = $sbIcons[$row->type] ?? $sbIcons['other'];
+		$val = $row->type === 'traffic' && (float)$row->value >= 1048576 ? mksize((float)$row->value) : number_format((float)$row->value);
+		echo "<tr>"
+			. "<td><input type='checkbox' name='ids[]' value='" . (int)$row->id . "' /></td>"
+			. "<td class='acp-strong'>" . tt_h($row->title) . "</td>"
+			. "<td class='acp-muted' style='max-width:420px'>" . tt_h($row->descr) . "</td>"
+			. "<td class='acp-c'><span class='acp-tag'><i class='fa-solid " . $ic[0] . "' style='color:" . $ic[1] . "' aria-hidden='true'></i> " . tt_h($row->type) . "</span></td>"
+			. "<td class='acp-c'><span class='acp-num'>" . tt_h(rtrim(rtrim((string)$row->cost, '0'), '.')) . "</span></td>"
+			. "<td class='acp-c'><span class='acp-num'>" . tt_h($val) . "</span></td>"
+			. "<td class='acp-actions-cell'><a class='acp-icon-btn' href='admincp.php?action=seedbonus&amp;do=change&amp;id=" . (int)$row->id . "' title='" . tt_h(T_("EDIT")) . "'><i class='fa-solid fa-pen' aria-hidden='true'></i></a></td>"
+			. "</tr>";
+	}
+	echo "</tbody></table></div>";
+	if ($count)
+		echo "<div class='acp-foot'><span class='acp-muted' style='font-size:12.5px'>" . tt_t("ACP_SB_HINT", "Check the options to delete.") . "</span>"
+			. "<button type='submit' class='acp-btn acp-btn-danger'" . acp_confirm(tt_t("ACP_SB_CONFIRM_DEL", "Delete the checked options?")) . "><i class='fa-solid fa-trash' aria-hidden='true'></i> " . tt_t("ACP_DELETE_CHECKED", "Delete checked") . "</button></div>";
+	echo "</div></form>";
 	if ($count > 25) echo $pagerbottom;
+	echo "</div>";
+
 	end_frame();
 	stdfoot();
 	die;
@@ -4979,50 +5725,65 @@ if ($action == "seedbonus" && $do == "change")
 
 	admin_stdhead(T_("SEED_BONUS_MANAGER"));
 	begin_frame(tt_t("ACP_SB_ADD_EDIT", "Add / edit option"));
+	$curType = $row ? (string)$row->type : 'other';
+	$curVal  = $row ? sprintf('%.0f', (float)$row->value) : '';
 	?>
-
-	<br />
+	<div class="acp-wrap" style="max-width:820px">
 	<form method="post" action="admincp.php?action=seedbonus&amp;do=change">
-		<?php if ($row != null): ?>
-			<input type="hidden" name="id" value="<?php echo (int)$row->id; ?>" />
-		<?php endif; ?>
-
-		<table border="0" class="table_table" cellpadding="4" align="center">
-			<tr>
-				<th class="table_head" colspan="2"><?php echo T_("SEED_BONUS_MANAGER"); ?></th>
-			</tr>
-			<tr>
-				<td class="table_col1"><b><?php echo tt_t("ACP_TITLE", "Title"); ?>:</b></td>
-				<td class="table_col2"><input type="text" name="title" value="<?php echo tt_h($row ? $row->title : ''); ?>" size="75" /></td>
-			</tr>
-			<tr>
-				<td class="table_col1"><b><?php echo tt_t("ACP_COST", "Cost"); ?>:</b></td>
-				<td class="table_col2"><input type="text" name="cost" value="<?php echo tt_h($row ? $row->cost : ''); ?>" size="5" /></td>
-			</tr>
-			<tr>
-				<td class="table_col1"><b><?php echo T_("TYPE"); ?>:</b></td>
-				<td class="table_col2">
-				<select name="type">
-					<?php foreach (array('invite', 'traffic', 'other') as $type): ?>
-						<option value="<?php echo $type; ?>"<?php echo ($row && $row->type == $type) ? ' selected="selected"' : ''; ?>><?php echo $type; ?></option>
-					<?php endforeach; ?>
-				</select>
-				</td>
-			</tr>
-			<tr>
-				<td class="table_col1"><b><?php echo tt_t("ACP_VALUE", "Value"); ?>:</b></td>
-				<td class="table_col2"><input type="text" name="value" value="<?php echo tt_h($row ? $row->value : ''); ?>" size="10" /></td>
-			</tr>
-			<tr>
-				<td class="table_col1" valign="top"><b><?php echo T_("DESCRIPTION"); ?>:</b></td>
-				<td class="table_col2"><textarea name="descr" rows="5" cols="75"><?php echo tt_h($row ? $row->descr : ''); ?></textarea></td>
-			</tr>
-			<tr>
-				<td align="left">[<a href="admincp.php?action=seedbonus"><b><?php echo T_("GO_BACK"); ?></b></a>]</td>
-				<td colspan="2" align="right"><input type="reset" class="btnSubmit" value="<?php echo tt_h(T_("RESET")); ?>" /> <input type="submit" class="button" value="<?php echo tt_h(tt_t("ACP_SAVE", "Save")); ?>" /></td>
-			</tr>
-		</table>
+		<?php if ($row != null): ?><input type="hidden" name="id" value="<?php echo (int)$row->id; ?>" /><?php endif; ?>
+		<div class="acp-card">
+			<div class="acp-card-head"><span class="acp-card-title"><i class="fa-solid <?php echo $row ? 'fa-pen' : 'fa-plus'; ?>" aria-hidden="true"></i> <?php echo $row ? tt_h($row->title) : tt_t("ACP_SB_ADD", "Add new option"); ?></span></div>
+			<div class="acp-form-grid">
+				<div class="acp-field" style="grid-column:1/-1">
+					<label for="sb_title"><?php echo tt_t("ACP_TITLE", "Title"); ?> <span class="acp-req">*</span></label>
+					<input type="text" id="sb_title" name="title" class="acp-input" maxlength="255" value="<?php echo tt_h($row ? $row->title : ''); ?>" required />
+				</div>
+				<div class="acp-field">
+					<label for="sb_type"><?php echo T_("TYPE"); ?></label>
+					<select id="sb_type" name="type" class="acp-input">
+						<?php foreach (array('invite' => tt_t("ACP_SB_T_INVITE", "invite - number of invites"), 'traffic' => tt_t("ACP_SB_T_TRAFFIC", "traffic - upload credit"), 'other' => tt_t("ACP_SB_T_OTHER", "other")) as $type => $label): ?>
+							<option value="<?php echo $type; ?>"<?php echo $curType === $type ? ' selected="selected"' : ''; ?>><?php echo tt_h($label); ?></option>
+						<?php endforeach; ?>
+					</select>
+				</div>
+				<div class="acp-field">
+					<label><?php echo tt_t("ACP_COST", "Cost"); ?> <span class="acp-req">*</span></label>
+					<?php echo acp_num_input('cost', $row ? rtrim(rtrim((string)$row->cost, '0'), '.') : '', 0, '', 'any', "data-inc='10' required"); ?>
+					<span class="acp-hint"><?php echo tt_t("ACP_SB_COST_HINT", "Points the member pays (- / + changes by 10)."); ?></span>
+				</div>
+				<div class="acp-field" style="grid-column:1/-1">
+					<label><?php echo tt_t("ACP_VALUE", "Value"); ?> <span class="acp-req">*</span></label>
+					<?php echo acp_num_input('value', $curVal, 0, '', 'any', "id='sb_value' class='acp-numinp acp-numinp-wide' data-inc='1' required"); ?>
+					<span class="acp-hint" id="sb_value_hint"></span>
+				</div>
+				<div class="acp-field" style="grid-column:1/-1">
+					<label for="sb_descr"><?php echo T_("DESCRIPTION"); ?> <span class="acp-req">*</span></label>
+					<textarea id="sb_descr" name="descr" class="acp-input" rows="4" required><?php echo tt_h($row ? $row->descr : ''); ?></textarea>
+				</div>
+			</div>
+		</div>
+		<div class="acp-actions">
+			<a class="acp-btn" href="admincp.php?action=seedbonus"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> <?php echo T_("GO_BACK"); ?></a>
+			<button type="reset" class="acp-btn"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i> <?php echo T_("RESET"); ?></button>
+			<button type="submit" class="acp-btn acp-btn-primary"><i class="fa-solid fa-floppy-disk" aria-hidden="true"></i> <?php echo tt_t("ACP_SAVE", "Save"); ?></button>
+		</div>
 	</form>
+	</div>
+	<script>
+	// traffic is saved in bytes: - / + changes by 1 GB and the size is shown under the field
+	(function () {
+		var type = document.getElementById('sb_type'), val = document.getElementById('sb_value'), hint = document.getElementById('sb_value_hint');
+		var txt = <?php echo json_encode(array('traffic' => tt_t("ACP_SB_V_TRAFFIC", "Bytes of upload credit (- / + = 1 GB):"), 'invite' => tt_t("ACP_SB_V_INVITE", "Number of invites the member gets."), 'other' => tt_t("ACP_SB_V_OTHER", "Value used by the shop for this option.")), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT); ?>;
+		function size(b) { var u = ['B', 'KB', 'MB', 'GB', 'TB'], i = 0; b = parseFloat(b) || 0; while (b >= 1024 && i < u.length - 1) { b /= 1024; i++; } return b.toFixed(i ? 2 : 0) + ' ' + u[i]; }
+		function show() {
+			val.setAttribute('data-inc', type.value === 'traffic' ? '1073741824' : '1');
+			hint.textContent = txt[type.value] + (type.value === 'traffic' ? ' ' + size(val.value) : '');
+		}
+		type.addEventListener('change', show);
+		val.addEventListener('input', show);
+		show();
+	})();
+	</script>
 
 	<?php
 	end_frame();
@@ -5318,11 +6079,11 @@ if ($action == "invites") {
 						<table border="0" align="center" cellpadding="5" cellspacing="2">
 							<tr>
 								<td><b><?php echo tt_t("ACP_INV_ADD", "Number of invites to ADD"); ?></b>:</td>
-								<td align="right"><input type="text" name="inviteadd" size="3" /></td>
+								<td align="right"><?php echo acp_num_input('inviteadd', '', 0, 1000); ?></td>
 							</tr>
 							<tr>
 								<td><b><?php echo tt_t("ACP_INV_REMOVE", "Number of invites to REMOVE"); ?></b>:</td>
-								<td align="right"><input type="text" name="inviteremove" size="3" /></td>
+								<td align="right"><?php echo acp_num_input('inviteremove', '', 0, 1000); ?></td>
 							</tr>
 						</table>
 					</td>
