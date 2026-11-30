@@ -4737,324 +4737,68 @@ if (isset($ACP_SHOUTBOXES[$action])) {
 
 
 #======================================================================#
-# Mass Mail (29.11.2026)
-#  - sends in small parts from the browser (no time limit / Cloudflare 100 s
-#    problem), with a progress bar, sent / failed counts and the reasons
-#  - one SMTP connection per part (begin_batch), short pause between parts
-#  - "Send a test to me" + check of the mail setup (SPF, DKIM, DMARC, MX,
-#    reverse DNS) - the reasons why Gmail refuses mails
-#  - dark carbon HTML mail: label, date and site logo (MAIL_LOGO or
-#    images/tt-logo.png, else the site name), title, text, button, footer;
-#    links and pictures with the full address,
-#    plain text part, {username} in subject and text
-#  config.php (optional): MASSMAIL_BATCH (mails per part, default 20),
-#  MASSMAIL_PAUSE (seconds between parts, default 2), MAIL_LOGO (address or
-#  path of the logo in the mail)
+# Mass Mail
 #======================================================================#
 if ($action == "massmail")
 {
-	$mmDir = ROOT_DIR . '/cache';
-
-	/** Address of the logo for the mail: MAIL_LOGO in config.php, else images/tt-logo.png when it exists, else none. */
-	function acp_mm_logo() {
-		global $site_config;
-		$url = rtrim((string)($site_config["SITEURL"] ?? ''), '/');
-		$logo = trim((string)($site_config["MAIL_LOGO"] ?? ''));
-		if ($logo === '' && is_file(ROOT_DIR . '/images/tt-logo.png')) $logo = 'images/tt-logo.png';
-		if ($logo !== '' && !preg_match('~^https?://~i', $logo)) $logo = $url . '/' . ltrim($logo, '/');
-		return $logo;
-	}
-
-	/** Text of the mail: BBCode to HTML, quotes as cards, links and bold text readable on the dark mail. */
-	function acp_mm_body($raw) {
-		$raw = preg_replace('~\[quote(?:=[^\]]*)?\]~i', "\x01QS\x01", $raw);
-		$raw = preg_replace('~\[/quote\]~i', "\x01QE\x01", $raw);
-		$html = format_comment($raw);
-		// a quote box of format_comment() around the marker is not wanted - only the card below
-		$html = str_replace(array("\x01QS\x01", "\x01QE\x01"),
-			array('<div style="border-left:3px solid #4c9be8;background:#1b2028;padding:10px 14px;margin:6px 0;border-radius:0 8px 8px 0;color:#aeb9c8">', '</div>'), $html);
-		$html = preg_replace('~<a\s(?![^>]*\bstyle=)~i', '<a style="color:#5aa9ff;text-decoration:none;font-weight:600" ', $html);
-		$html = preg_replace('~<(b|strong)>~i', '<$1 style="color:#ffffff">', $html);
-		$html = preg_replace('~<img\s(?![^>]*\bstyle=)~i', '<img style="max-width:100%;height:auto;border:0" ', $html);
-		return acp_mm_abs_urls($html);
-	}
-
-	/** Full HTML mail (dark carbon): header with label, date and logo, title, text, button, footer. */
-	function acp_mm_template($subject, $html, $label = '') {
-		global $site_config;
-		$siteName = strip_tags((string)($site_config["SITENAME"] ?? ''));
-		$site = tt_h($siteName);
-		$url = rtrim((string)($site_config["SITEURL"] ?? ''), '/');
-		$host = tt_h(preg_replace('/^www\./', '', (string)parse_url($url, PHP_URL_HOST)));
-		$u = tt_h($url);
-		$logo = acp_mm_logo();
-		$brand = $logo !== ''
-			? '<img src="' . tt_h($logo) . '" alt="' . $site . '" height="38" style="height:38px;width:auto;max-width:240px;display:block;border:0">'
-			: '<span style="color:#f1f4f8;font-size:18px;font-weight:800;letter-spacing:.02em">' . $site . '</span>';
-		$pill = trim($label) !== '' ? '<span style="display:inline-block;padding:4px 11px;border-radius:999px;background:#232832;border:1px solid #303744;color:#9fb0c8;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase">' . tt_h($label) . '</span>' : '';
-		$btn = 'display:inline-block;margin-left:6px;padding:7px 12px;border-radius:8px;background:#1b1f25;border:1px solid #2a3039;color:#c9d1dc;font-size:12px;text-decoration:none';
-		return '<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><meta name="supported-color-schemes" content="dark"><title>' . tt_h($subject) . '</title></head>'
-			. '<body style="margin:0;padding:0;background:#0b0d10">'
-			. '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#0b0d10;padding:28px 12px;font-family:Segoe UI,Arial,sans-serif"><tr><td align="center">'
-			. '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:620px;background:#15181d;border:1px solid #262b33;border-radius:14px;overflow:hidden">'
-			. '<tr><td style="height:3px;background:#4c9be8;background:linear-gradient(90deg,#2f6fd6,#4c9be8 45%,#2fb37a);font-size:0;line-height:0">&nbsp;</td></tr>'
-			. '<tr><td style="background:#1b1f25;background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.025) 0 2px,transparent 2px 6px);padding:18px 24px;border-bottom:1px solid #262b33">'
-			. '<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>'
-			. '<td style="vertical-align:middle">' . $pill . '<div style="color:#7d8898;font-size:12px;margin-top:' . ($pill !== '' ? '8' : '0') . 'px">' . date('j F Y') . '</div></td>'
-			. '<td align="right" style="vertical-align:middle"><a href="' . $u . '/" style="text-decoration:none">' . $brand . '</a></td>'
-			. '</tr></table></td></tr>'
-			. '<tr><td style="padding:28px 28px 8px"><div style="color:#f1f4f8;font-size:22px;font-weight:700;line-height:1.3">' . tt_h($subject) . '</div></td></tr>'
-			. '<tr><td style="padding:10px 28px 6px;color:#c9d1dc;font-size:15px;line-height:1.7">' . $html . '</td></tr>'
-			. '<tr><td style="padding:18px 28px 30px"><a href="' . $u . '/" style="display:inline-block;padding:12px 24px;border-radius:999px;background:#3b82e6;background:linear-gradient(135deg,#2f6fd6,#4c9be8);color:#ffffff;font-weight:700;font-size:14px;text-decoration:none">Open ' . $site . ' &rarr;</a></td></tr>'
-			. '<tr><td style="background:#101215;border-top:1px solid #23272e;padding:22px 28px">'
-			. '<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>'
-			. '<td style="vertical-align:top;color:#7d8898;font-size:12px;line-height:1.6"><div style="color:#c9d1dc;font-weight:700;font-size:13px;margin-bottom:4px">' . $site . '</div>'
-			. 'You receive this e-mail because you are a member of ' . $site . '.<br><a href="' . $u . '/" style="color:#5aa9ff;text-decoration:none">' . $host . '</a></td>'
-			. '<td align="right" style="vertical-align:top;white-space:nowrap">'
-			. '<a href="' . $u . '/forums.php" style="' . $btn . '">Forum</a><a href="' . $u . '/torrents.php" style="' . $btn . '">Torrents</a><a href="' . $u . '/account.php" style="' . $btn . '">My account</a>'
-			. '</td></tr></table>'
-			. '<div style="margin-top:16px;padding-top:12px;border-top:1px dashed #23272e;color:#5d6773;font-size:11px;text-align:center">&copy; ' . date('Y') . ' ' . $site . ' &middot; Sent from the Admin CP &middot; Please do not reply to this e-mail</div>'
-			. '</td></tr></table></td></tr></table></body></html>';
-	}
-
-	/** Links and pictures of the text with the full site address (mail programs have no "current site"). */
-	function acp_mm_abs_urls($html) {
-		global $site_config;
-		$base = rtrim((string)($site_config["SITEURL"] ?? ''), '/');
-		return preg_replace_callback('~\b(src|href)\s*=\s*(["\'])(.*?)\2~i', function ($m) use ($base) {
-			$u = trim($m[3]);
-			if ($u === '' || preg_match('~^([a-z][a-z0-9+.\-]*:|//|#)~i', $u)) return $m[0];
-			return $m[1] . '=' . $m[2] . $base . '/' . ltrim($u, './') . $m[2];
-		}, $html);
-	}
-
-	/** Mail setup check: what Gmail / Outlook look at. */
-	function acp_mm_checks() {
-		global $site_config;
-		$M = $GLOBALS['TTMail'];
-		$from = (string)($site_config['SITEEMAIL'] ?? '');
-		$fd = strtolower(substr(strrchr($from, '@') ?: '', 1));
-		$sd = preg_replace('/^www\./', '', strtolower((string)parse_url((string)($site_config['SITEURL'] ?? ''), PHP_URL_HOST)));
-		$c = array();
-		$txt = function ($name) {
-			$out = array();
-			foreach ((array)@dns_get_record($name, DNS_TXT) as $r) $out[] = isset($r['entries']) ? implode('', $r['entries']) : (string)($r['txt'] ?? '');
-			return $out;
-		};
-		$free = in_array($fd, array('gmail.com', 'googlemail.com', 'yahoo.com', 'hotmail.com', 'outlook.com', 'live.com', 'icloud.com', 'gmx.com', 'gmx.net', 'aol.com'), true);
-		$c[] = array(filter_var($from, FILTER_VALIDATE_EMAIL) && !$free ? 'ok' : 'bad', 'Sender address (SITEEMAIL)', tt_h($from),
-			$free ? 'A ' . tt_h($fd) . ' address can not be sent from your server - Gmail refuses it (DMARC). Use an address of your own domain, e.g. noreply@' . tt_h($sd) . '.' : (filter_var($from, FILTER_VALIDATE_EMAIL) ? '' : 'Set a valid SITEEMAIL in config.php.'));
-		$c[] = array('ok', 'Sending method', tt_h($M->describe()), TT_MAIL_PHPMAILER ? '' : 'The folder backend/PHPMailer is missing - mails are built without it (works, but SMTP is not possible).');
-		if ($fd !== '' && !$free) {
-			$spf = array_values(array_filter($txt($fd), function ($t) { return stripos($t, 'v=spf1') === 0; }));
-			$c[] = array($spf ? 'ok' : 'bad', 'SPF record of ' . tt_h($fd), $spf ? tt_h($spf[0]) : 'none',
-				$spf ? '' : 'Gmail refuses mails without SPF or DKIM. Add a TXT record for ' . tt_h($fd) . ' (see the help below).');
-			$dkim = '';
-			$sels = array_unique(array_filter(array((string)($site_config['mail_dkim_selector'] ?? ''), 'default', 'mail', 'dkim', 'x', 'selector1', 'google', 'k1')));
-			foreach ($sels as $s) foreach ($txt($s . '._domainkey.' . $fd) as $t) if (stripos($t, 'p=') !== false) { $dkim = $s; break 2; }
-			$c[] = array($dkim !== '' ? 'ok' : 'warn', 'DKIM key', $dkim !== '' ? 'found (selector ' . tt_h($dkim) . ')' : 'not found',
-				$dkim !== '' ? '' : 'No DKIM key with a usual selector. Turn on DKIM for the domain in CWP (Email &rarr; DKIM Manager) and copy the TXT record to Cloudflare.');
-			$dm = array_values(array_filter($txt('_dmarc.' . $fd), function ($t) { return stripos($t, 'v=DMARC1') === 0; }));
-			$c[] = array($dm ? 'ok' : 'warn', 'DMARC record', $dm ? tt_h($dm[0]) : 'none',
-				$dm ? '' : 'Gmail wants DMARC for mails to many members. TXT record _dmarc.' . tt_h($fd) . ' = v=DMARC1; p=none; rua=mailto:' . tt_h($from));
-			$mx = (array)@dns_get_record($fd, DNS_MX);
-			$c[] = array($mx ? 'ok' : 'warn', 'MX record', $mx ? tt_h($mx[0]['target'] ?? '') : 'none',
-				$mx ? '' : 'Without MX nobody can answer your mails and some servers trust the domain less.');
-		}
-		$ip = (string)($_SERVER['SERVER_ADDR'] ?? '');
-		if ($M->type === 'php' && filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE)) {
-			$ptr = @gethostbyaddr($ip);
-			$fwd = $ptr && $ptr !== $ip ? @gethostbyname($ptr) : '';
-			$okPtr = $ptr && $ptr !== $ip && $fwd === $ip;
-			$c[] = array($okPtr ? (preg_match('/(vps|ip-|static|dynamic|\d+-\d+-\d+)/i', $ptr) ? 'warn' : 'ok') : 'bad', 'Reverse DNS of the server ' . tt_h($ip), $ptr && $ptr !== $ip ? tt_h($ptr) : 'none',
-				$okPtr ? (preg_match('/(vps|ip-|static|dynamic|\d+-\d+-\d+)/i', $ptr) ? 'Works, but a name like mail.' . tt_h($fd ?: $sd) . ' is better (OVH panel &rarr; IP &rarr; Reverse DNS).' : '') : 'Gmail refuses servers without a working reverse DNS. Set it in the OVH panel (IP &rarr; Reverse DNS).');
-		}
-		return $c;
-	}
-
-	function acp_mm_json($a) {
-		while (ob_get_level() > 0) @ob_end_clean();
-		header('Content-Type: application/json; charset=utf-8');
-		header('Cache-Control: no-store');
-		echo json_encode($a, JSON_UNESCAPED_UNICODE);
-		exit;
-	}
-
-	function acp_mm_job_file($dir, $id) {
-		return preg_match('/^[a-f0-9]{24}$/', (string)$id) ? $dir . '/massmail_' . $id . '.json' : '';
-	}
-
-	// ---------- test mail to my own address ----------
-	if ($do == "test")
+	if ($do == "send")
 	{
 		acp_need_post();
-		$subject = trim(str_replace(array("\r", "\n"), ' ', (string)($_POST["subject"] ?? ''))) ?: tt_t("ACP_MM_TEST_SUBJECT", "Test e-mail");
-		$raw = trim((string)($_POST["body"] ?? '')) !== '' ? (string)$_POST["body"] : tt_t("ACP_MM_TEST_BODY", "This is a test e-mail from the Admin CP.");
-		$name = (string)$CURUSER["username"];
-		$subject = '[TEST] ' . str_replace('{username}', $name, $subject);
-		$label = trim(str_replace(array("\r", "\n"), ' ', (string)($_POST["label"] ?? '')));
-		$html = acp_mm_template($subject, str_replace('{username}', tt_h($name), acp_mm_body($raw)), $label);
-		$ok = sendmail($CURUSER["email"], $subject, $html, "Content-type: text/html; charset=utf-8");
-		acp_mm_json(array('ok' => $ok, 'to' => $CURUSER["email"], 'error' => $ok ? '' : $GLOBALS['TTMail']->error));
-	}
+		@set_time_limit(0);
 
-	// ---------- start: list of receivers into a job file ----------
-	if ($do == "start")
-	{
-		acp_need_post();
+		// no line breaks in the subject (mail header injection)
 		$subject = trim(str_replace(array("\r", "\n"), ' ', (string)($_POST["subject"] ?? '')));
-		$raw = (string)($_POST["body"] ?? '');
-		if ($subject === '' || trim($raw) === '')
-			acp_mm_json(array('ok' => false, 'error' => tt_t("ACP_MM_NO_SUBJECT_BODY", "No subject or body specified.")));
+		$body = format_comment((string)($_POST["body"] ?? ''));
+
+		if ($subject === '' || trim((string)($_POST["body"] ?? '')) === '')
+			show_error_msg(T_("ERROR"), tt_t("ACP_MM_NO_SUBJECT_BODY", "No subject or body specified."), 1);
+
 		$ids = acp_int_list($_POST["groups"] ?? array());
 		if (!$ids)
-			acp_mm_json(array('ok' => false, 'error' => tt_t("ACP_NO_GROUPS_SELECTED", "No groups selected.")));
-		if (!is_dir($mmDir) || !is_writable($mmDir))
-			acp_mm_json(array('ok' => false, 'error' => 'The folder cache/ is not writable.'));
+			show_error_msg(T_("ERROR"), tt_t("ACP_NO_GROUPS_SELECTED", "No groups selected."), 1);
 		$list = implode(",", $ids);
-		$classes = array();
-		$r = SQL_Query_exec("SELECT DISTINCT level FROM groups WHERE group_id IN ($list)");
-		while ($row = admin_fetch_assoc($r)) $classes[] = $row["level"];
-		$users = array();
-		$r = SQL_Query_exec("SELECT id FROM users WHERE enabled = 'yes' AND status = 'confirmed' AND class IN ($list) AND email <> '' ORDER BY id");
-		while ($row = admin_fetch_assoc($r)) $users[] = (int)$row["id"];
-		if (!$users)
-			acp_mm_json(array('ok' => false, 'error' => tt_t("ACP_MM_NOBODY", "The selected groups have no active members.")));
-		// old jobs (older than one day) are removed
-		foreach (glob($mmDir . '/massmail_*.json') ?: array() as $f) if (filemtime($f) < time() - 86400) @unlink($f);
-		$id = bin2hex(random_bytes(12));
-		$job = array('by' => (int)$CURUSER["id"], 'subject' => $subject, 'label' => mb_substr(trim(str_replace(array("\r", "\n"), ' ', (string)($_POST["label"] ?? ''))), 0, 40), 'body' => acp_mm_body($raw), 'users' => $users, 'pos' => 0,
-			'sent' => 0, 'failed' => 0, 'errors' => array(), 'classes' => $classes, 'started' => time(), 'done' => false);
-		file_put_contents(acp_mm_job_file($mmDir, $id), json_encode($job, JSON_UNESCAPED_UNICODE), LOCK_EX);
-		acp_mm_json(array('ok' => true, 'job' => $id, 'total' => count($users)));
+
+		$msg_log = "to classes: ";
+		$res_log = SQL_Query_exec("SELECT DISTINCT level FROM groups WHERE group_id IN ($list)");
+		while ($row_log = admin_fetch_assoc($res_log))
+			$msg_log .= tt_h($row_log["level"]) . " | ";
+
+		$sent = 0;
+		$from = preg_replace('/[^A-Za-z0-9@._+\-]/', '', (string)($site_config["SITEEMAIL"] ?? ''));
+		$res = SQL_Query_exec("SELECT u.email FROM users u WHERE u.enabled = 'yes' AND u.status = 'confirmed' AND u.class IN ($list)");
+		while ($row = admin_fetch_assoc($res))
+		{
+			if (!validemail($row["email"])) continue;
+			sendmail($row["email"], $subject, $body, "Content-type: text/html; charset=utf-8", "-f" . $from);
+			$sent++;
+		}
+
+		write_log("<a href='account-details.php?id=" . (int)$CURUSER["id"] . "'><b>" . tt_h($CURUSER["username"]) . "</b></a> has sent a <b>Mass E-Mail</b> $msg_log ($sent)");
+		tt_redirect("admincp.php?action=massmail", sprintf(tt_t("ACP_MM_SENT", "Your mass e-mail was sent to %s addresses."), $sent), "success", 4);
 	}
 
-	// ---------- one part of the sending ----------
-	if ($do == "batch" || $do == "cancel")
-	{
-		acp_need_post();
-		$file = acp_mm_job_file($mmDir, $_POST["job"] ?? '');
-		$fh = $file !== '' && is_file($file) ? fopen($file, 'c+') : false;
-		if (!$fh) acp_mm_json(array('ok' => false, 'error' => tt_t("ACP_MM_NO_JOB", "This sending does not exist any more.")));
-		flock($fh, LOCK_EX);   // two tabs can never send the same part twice
-		$job = json_decode(stream_get_contents($fh), true);
-		if (!is_array($job) || (int)$job['by'] !== (int)$CURUSER["id"]) { flock($fh, LOCK_UN); fclose($fh); acp_mm_json(array('ok' => false, 'error' => 'Not your sending.')); }
-		$total = count($job['users']);
-		if ($do == "cancel" && !$job['done']) {
-			$job['done'] = true;
-			$job['cancelled'] = true;
-		} elseif (!$job['done']) {
-			@set_time_limit(120);
-			$size = max(1, min(100, (int)tt_cfg('MASSMAIL_BATCH', 20)));
-			$part = array_slice($job['users'], $job['pos'], $size);
-			$names = array();
-			if ($part) {
-				$r = SQL_Query_exec("SELECT id, username, email FROM users WHERE id IN (" . implode(',', array_map('intval', $part)) . ") AND enabled = 'yes'");
-				while ($row = admin_fetch_assoc($r)) $names[(int)$row['id']] = $row;
-			}
-			$GLOBALS['TTMail']->begin_batch();
-			foreach ($part as $uid) {
-				$job['pos']++;
-				$u = $names[$uid] ?? null;
-				if (!$u || !validemail($u['email'])) {
-					$job['failed']++;
-					if ($u && count($job['errors']) < 50) $job['errors'][] = array($u['username'], 'Invalid e-mail address: ' . $u['email']);
-					continue;
-				}
-				$subj = str_replace('{username}', $u['username'], $job['subject']);
-				$html = acp_mm_template($subj, str_replace('{username}', tt_h($u['username']), $job['body']), (string)($job['label'] ?? ''));
-				if (sendmail($u['email'], $subj, $html, "Content-type: text/html; charset=utf-8")) {
-					$job['sent']++;
-				} else {
-					$job['failed']++;
-					if (count($job['errors']) < 50) $job['errors'][] = array($u['username'], $GLOBALS['TTMail']->error);
-				}
-			}
-			$GLOBALS['TTMail']->end_batch();
-			if ($job['pos'] >= $total) $job['done'] = true;
-		}
-		if ($job['done'] && empty($job['logged'])) {
-			$job['logged'] = true;
-			write_log("<a href='account-details.php?id=" . (int)$CURUSER["id"] . "'><b>" . tt_h($CURUSER["username"]) . "</b></a> has sent a <b>Mass E-Mail</b> to classes: "
-				. tt_h(implode(' | ', $job['classes'])) . " (" . (int)$job['sent'] . " sent, " . (int)$job['failed'] . " failed" . (!empty($job['cancelled']) ? ", stopped" : "") . ")");
-		}
-		ftruncate($fh, 0);
-		rewind($fh);
-		fwrite($fh, json_encode($job, JSON_UNESCAPED_UNICODE));
-		fflush($fh);
-		flock($fh, LOCK_UN);
-		fclose($fh);
-		if ($job['done']) @unlink($file);
-		acp_mm_json(array('ok' => true, 'done' => $job['done'], 'pos' => $job['pos'], 'total' => $total, 'sent' => $job['sent'], 'failed' => $job['failed'],
-			'errors' => array_map(function ($e) { return array(tt_h($e[0]), tt_h($e[1])); }, $job['errors']), 'cancelled' => !empty($job['cancelled'])));
-	}
-
-	// ---------- page ----------
+	// number of active members per class (shown on every group)
 	$class_count = array();
 	$total_members = 0;
-	$cres = SQL_Query_exec("SELECT class, COUNT(*) AS n FROM users WHERE enabled = 'yes' AND status = 'confirmed' AND email <> '' GROUP BY class");
+	$cres = SQL_Query_exec("SELECT class, COUNT(*) AS n FROM users WHERE enabled = 'yes' AND status = 'confirmed' GROUP BY class");
 	while ($crow = admin_fetch_assoc($cres)) {
 		$class_count[(int)$crow["class"]] = (int)$crow["n"];
 		$total_members += (int)$crow["n"];
 	}
+
 	$res = SQL_Query_exec("SELECT `group_id`, `level` FROM `groups` ORDER BY `group_id` ASC");
-	$checks = acp_mm_checks();
-	$bad = 0;
-	foreach ($checks as $ch) if ($ch[0] === 'bad') $bad++;
 
 	admin_stdhead(T_("MASS_MAIL"));
 	begin_frame(T_("MASS_MAIL"));
 	?>
-	<style>
-	.acp-mm-checks{padding:6px 16px 14px}
-	.acp-mm-row{display:grid;grid-template-columns:22px 230px 1fr;gap:10px;padding:9px 0;border-bottom:1px dashed var(--border,#3a3a3a);font-size:13px;align-items:start}
-	.acp-mm-row:last-child{border-bottom:0}
-	.acp-mm-row .v{word-break:break-all;opacity:.9}
-	.acp-mm-row .h{grid-column:3;font-size:12px;opacity:.8;margin-top:2px}
-	.acp-mm-ok{color:#2ea44f}.acp-mm-warn{color:#e0a800}.acp-mm-bad{color:var(--danger,#d73a49)}
-	.acp-mm-help{padding:0 16px 14px;font-size:12.5px;line-height:1.6;opacity:.9}
-	.acp-mm-help code{font-size:12px;padding:1px 5px;border-radius:5px;background:var(--surface-2,#2c2c2c);word-break:break-all}
-	.acp-mm-help summary{cursor:pointer;font-weight:700;margin:6px 0}
-	.acp-mm-progress{display:none}
-	.acp-mm-bar{height:12px;margin:16px;border-radius:999px;background:var(--surface-2,#2c2c2c);overflow:hidden;border:1px solid var(--border,#3a3a3a)}
-	.acp-mm-bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent,#4c9be8),#2ea44f);transition:width .3s}
-	.acp-mm-stats{display:flex;gap:18px;flex-wrap:wrap;padding:0 16px 12px;font-size:13px}
-	.acp-mm-stats b{font-variant-numeric:tabular-nums}
-	.acp-mm-errors{margin:0 16px 14px;max-height:200px;overflow:auto;font-size:12px;border:1px solid var(--border,#3a3a3a);border-radius:8px;padding:8px 10px;display:none}
-	.acp-mm-msg{margin:0 16px 14px;font-size:13px}
-	.acp-mm-hint{padding:4px 16px 14px;font-size:12px;opacity:.75}
-	@media (max-width:700px){.acp-mm-row{grid-template-columns:22px 1fr}.acp-mm-row .v,.acp-mm-row .h{grid-column:2}}
-	</style>
 
 	<div class="acp-wrap">
 		<div class="acp-toolbar">
 			<div class="acp-intro"><i class="fa-solid fa-envelope" aria-hidden="true"></i> <?php echo tt_t("ACP_MM_INTRO", "Send an e-mail to all active members of the selected groups."); ?> <?php echo tt_t("ACP_MM_TOTAL", "Active members in total"); ?>: <b><?php echo number_format($total_members); ?></b></div>
 		</div>
 
-		<div class="acp-card">
-			<div class="acp-card-head">
-				<span class="acp-card-title"><i class="fa-solid fa-stethoscope" aria-hidden="true"></i> <?php echo tt_t("ACP_MM_CHECK", "Mail setup check"); ?></span>
-				<span class="acp-pill <?php echo $bad ? 'acp-pill-off' : 'acp-pill-on'; ?>"><?php echo $bad ? $bad . ' ' . tt_t("ACP_MM_PROBLEMS", "problem(s)") : 'OK'; ?></span>
-			</div>
-			<div class="acp-mm-checks">
-			<?php foreach ($checks as $ch): $ic = $ch[0] === 'ok' ? 'fa-circle-check' : ($ch[0] === 'warn' ? 'fa-triangle-exclamation' : 'fa-circle-xmark'); ?>
-				<div class="acp-mm-row"><i class="fa-solid <?php echo $ic; ?> acp-mm-<?php echo $ch[0]; ?>" aria-hidden="true"></i><b><?php echo $ch[1]; ?></b><span class="v"><?php echo $ch[2]; ?></span><?php if ($ch[3] !== '') echo '<span class="h">' . $ch[3] . '</span>'; ?></div>
-			<?php endforeach; ?>
-			</div>
-			<div class="acp-mm-help">
-				<details><summary><?php echo tt_t("ACP_MM_HELP", "How to make Gmail accept the mails"); ?></summary>
-				1. SITEEMAIL in config.php must be an address of your own domain (not gmail.com).<br>
-				2. SPF - Cloudflare &rarr; DNS &rarr; TXT, name <code>@</code>, value <code>v=spf1 a mx ip4:IP-OF-THE-SERVER ~all</code><br>
-				3. DKIM - CWP &rarr; Email &rarr; DKIM Manager &rarr; add the domain, copy the TXT record (<code>default._domainkey</code>) to Cloudflare.<br>
-				4. DMARC - TXT, name <code>_dmarc</code>, value <code>v=DMARC1; p=none; rua=mailto:YOUR-ADDRESS</code><br>
-				5. Reverse DNS of the server IP (OVH panel &rarr; IP &rarr; Reverse DNS), e.g. <code>mail.your-domain</code>, with an A record of the same name (DNS only, grey cloud).<br>
-				6. Send a test to yourself and to <a href="https://www.mail-tester.com" target="_blank" rel="noopener">mail-tester.com</a> - it shows the score and what is missing.
-				</details>
-			</div>
-		</div>
-
-		<form id="massmail" name="massmail" method="post" action="admincp.php?action=massmail" onsubmit="return false;">
-			<input type="hidden" name="do" value="start" />
+		<form id="massmail" name="massmail" method="post" action="admincp.php?action=massmail" onsubmit="return acpMassmailCheck(this);">
+			<input type="hidden" name="do" value="send" />
 
 			<div class="acp-card">
 				<div class="acp-card-head">
@@ -5086,36 +4830,14 @@ if ($action == "massmail")
 					<input type="text" id="mm_subject" name="subject" class="acp-input" maxlength="200" placeholder="<?php echo tt_h(tt_t("ACP_MM_SUBJECT_PH", "E-mail subject")); ?>" />
 				</div>
 				<div class="acp-field">
-					<label for="mm_label"><?php echo tt_t("ACP_MM_LABEL", "Label (top left of the e-mail, empty = none)"); ?></label>
-					<input type="text" id="mm_label" name="label" class="acp-input" maxlength="40" value="Announcement" list="mm_labels" />
-					<datalist id="mm_labels"><option value="Announcement"><option value="News"><option value="Event"><option value="Update"><option value="Maintenance"></datalist>
-				</div>
-				<div class="acp-field">
 					<label><?php echo tt_t("ACP_MM_CONTENT", "Content"); ?> <span class="acp-req">*</span></label>
 					<div class="acp-editor"><?php echo textbbcode("massmail", "body"); ?></div>
 				</div>
-				<div class="acp-mm-hint"><?php echo tt_t("ACP_MM_PLACEHOLDER", "{username} in the subject or text is replaced with the name of each member."); ?></div>
-			</div>
-
-			<div class="acp-card acp-mm-progress" id="mm_progress">
-				<div class="acp-card-head">
-					<span class="acp-card-title"><span class="acp-step">3</span> <?php echo tt_t("ACP_MM_SENDING", "Sending"); ?></span>
-					<button type="button" class="acp-btn" id="mm_stop" onclick="acpMmStop()"><i class="fa-solid fa-stop" aria-hidden="true"></i> <?php echo tt_t("ACP_MM_STOP", "Stop"); ?></button>
-				</div>
-				<div class="acp-mm-bar"><span id="mm_bar"></span></div>
-				<div class="acp-mm-stats">
-					<span><?php echo tt_t("ACP_MM_DONE", "Done"); ?>: <b id="mm_pos">0</b> / <b id="mm_total">0</b></span>
-					<span class="acp-mm-ok"><i class="fa-solid fa-check" aria-hidden="true"></i> <?php echo tt_t("ACP_MM_SENT_N", "Sent"); ?>: <b id="mm_sent">0</b></span>
-					<span class="acp-mm-bad"><i class="fa-solid fa-xmark" aria-hidden="true"></i> <?php echo tt_t("ACP_MM_FAILED_N", "Failed"); ?>: <b id="mm_failed">0</b></span>
-				</div>
-				<div class="acp-mm-msg" id="mm_msg"><?php echo tt_t("ACP_MM_KEEP_OPEN", "Keep this page open until the sending is finished."); ?></div>
-				<div class="acp-mm-errors" id="mm_errors"></div>
 			</div>
 
 			<div class="acp-actions">
 				<button type="reset" class="acp-btn" onclick="setTimeout(acpMassmailCount, 0)"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i> <?php echo T_("RESET"); ?></button>
-				<button type="button" class="acp-btn" id="mm_test" onclick="acpMmTest()"><i class="fa-solid fa-vial" aria-hidden="true"></i> <?php echo tt_t("ACP_MM_TEST", "Send a test to me"); ?> <span class="acp-muted">(<?php echo tt_h($CURUSER["email"]); ?>)</span></button>
-				<button type="button" class="acp-btn acp-btn-primary" id="mm_send" onclick="acpMmStart()"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i> <?php echo tt_t("ACP_SEND", "Send"); ?></button>
+				<button type="submit" class="acp-btn acp-btn-primary"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i> <?php echo tt_t("ACP_SEND", "Send"); ?></button>
 			</div>
 		</form>
 	</div>
@@ -5124,15 +4846,8 @@ if ($action == "massmail")
 	var acpMmText = <?php echo json_encode(array(
 		'nogroup'  => tt_t("ACP_MM_JS_NO_GROUP", "Select at least one group."),
 		'nosubj'   => tt_t("ACP_MM_JS_NO_SUBJECT", "Enter a subject."),
-		'nobody'   => tt_t("ACP_MM_JS_NO_BODY", "Enter the text of the e-mail."),
 		'confirm'  => tt_t("ACP_MM_JS_CONFIRM", "Send the e-mail to %s addresses?"),
-		'testok'   => tt_t("ACP_MM_JS_TEST_OK", "The test e-mail was given to the mail server for %s. Check the inbox and the spam folder."),
-		'testbad'  => tt_t("ACP_MM_JS_TEST_BAD", "The test e-mail was not sent:"),
-		'finished' => tt_t("ACP_MM_JS_FINISHED", "Finished."),
-		'stopped'  => tt_t("ACP_MM_JS_STOPPED", "Stopped."),
-		'neterr'   => tt_t("ACP_MM_JS_NET", "Connection problem - trying again in 10 seconds..."),
 	), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT); ?>;
-	var acpMmPause = <?php echo max(0, (float)tt_cfg('MASSMAIL_PAUSE', 2)) * 1000; ?>, acpMmJob = '', acpMmStopReq = false, acpMmTries = 0;
 	function acpMassmailBoxes() { return document.querySelectorAll('#massmail input[name="groups[]"]'); }
 	function acpMassmailCount() {
 		var total = 0, all = true, boxes = acpMassmailBoxes();
@@ -5148,70 +4863,13 @@ if ($action == "massmail")
 		for (var i = 0; i < boxes.length; i++) boxes[i].checked = src.checked;
 		acpMassmailCount();
 	}
-	function acpMmBody() {   // the editor may keep its text outside the textarea (SCEditor)
-		try { if (window.sceditor) { var ta = document.querySelector('#massmail textarea[name="body"]'), ed = ta && sceditor.instance(ta); if (ed) ed.updateOriginal(); } } catch (e) {}
-		var t = document.querySelector('#massmail [name="body"]');
-		return t ? t.value : '';
-	}
-	function acpMmPost(doName, extra) {
-		acpMmBody();
-		var fd = new FormData(document.getElementById('massmail'));
-		fd.set('do', doName);
-		if (extra) for (var k in extra) fd.set(k, extra[k]);
-		return fetch(window.location.href.split('#')[0], { method: 'POST', body: fd, credentials: 'same-origin' })
-			.then(function (r) { return r.text(); })
-			.then(function (t) { try { return JSON.parse(t); } catch (e) { var d = new DOMParser().parseFromString(t, 'text/html'); d.querySelectorAll('script,style,nav,header,noscript').forEach(function (n) { n.remove(); }); throw new Error(((d.body && d.body.textContent) || 'Error').replace(/\s+/g, ' ').trim().slice(0, 300)); } });
-	}
-	function acpMmTest() {
-		var b = document.getElementById('mm_test'); b.disabled = true;
-		acpMmPost('test').then(function (d) {
-			alert(d.ok ? acpMmText.testok.replace('%s', d.to) : acpMmText.testbad + '\n' + (d.error || ''));
-		}).catch(function (e) { alert(e.message); }).then(function () { b.disabled = false; });
-	}
-	function acpMmStart() {
-		var f = document.getElementById('massmail'), any = false, boxes = acpMassmailBoxes();
+	function acpMassmailCheck(f) {
+		var any = false, boxes = acpMassmailBoxes();
 		for (var i = 0; i < boxes.length; i++) if (boxes[i].checked) { any = true; break; }
-		if (!any) { alert(acpMmText.nogroup); return; }
-		if (!f.subject.value.replace(/\s/g, '')) { alert(acpMmText.nosubj); f.subject.focus(); return; }
-		if (!acpMmBody().replace(/\s/g, '')) { alert(acpMmText.nobody); return; }
-		if (!confirm(acpMmText.confirm.replace('%s', document.getElementById('mm_count').textContent))) return;
-		document.getElementById('mm_send').disabled = true;
-		document.getElementById('mm_test').disabled = true;
-		acpMmPost('start').then(function (d) {
-			if (!d.ok) throw new Error(d.error || 'Error');
-			acpMmJob = d.job; acpMmStopReq = false;
-			document.getElementById('mm_total').textContent = d.total;
-			var p = document.getElementById('mm_progress'); p.style.display = 'block'; p.scrollIntoView({ behavior: 'smooth' });
-			acpMmNext();
-		}).catch(function (e) { alert(e.message); document.getElementById('mm_send').disabled = false; document.getElementById('mm_test').disabled = false; });
+		if (!any) { alert(acpMmText.nogroup); return false; }
+		if (!f.subject.value.replace(/\s/g, '')) { alert(acpMmText.nosubj); f.subject.focus(); return false; }
+		return confirm(acpMmText.confirm.replace('%s', document.getElementById('mm_count').textContent));
 	}
-	function acpMmShow(d) {
-		document.getElementById('mm_pos').textContent = d.pos;
-		document.getElementById('mm_sent').textContent = d.sent;
-		document.getElementById('mm_failed').textContent = d.failed;
-		document.getElementById('mm_bar').style.width = (d.total ? Math.floor(d.pos * 100 / d.total) : 100) + '%';
-		var box = document.getElementById('mm_errors');
-		if (d.errors && d.errors.length) { box.style.display = 'block'; box.innerHTML = d.errors.map(function (e) { return '<div><b>' + e[0] + '</b>: ' + e[1] + '</div>'; }).join(''); }
-	}
-	function acpMmNext() {
-		acpMmPost(acpMmStopReq ? 'cancel' : 'batch', { job: acpMmJob }).then(function (d) {
-			if (!d.ok) throw new Error(d.error || 'Error');
-			acpMmTries = 0;
-			acpMmShow(d);
-			if (d.done) {
-				document.getElementById('mm_msg').textContent = d.cancelled ? acpMmText.stopped : acpMmText.finished;
-				document.getElementById('mm_stop').disabled = true;
-				document.getElementById('mm_send').disabled = false;
-				document.getElementById('mm_test').disabled = false;
-				return;
-			}
-			setTimeout(acpMmNext, acpMmPause);
-		}).catch(function (e) {
-			if (++acpMmTries <= 3 && !/exist|Not your/.test(e.message)) { document.getElementById('mm_msg').textContent = acpMmText.neterr; setTimeout(acpMmNext, 10000); }
-			else { document.getElementById('mm_msg').textContent = e.message; document.getElementById('mm_send').disabled = false; document.getElementById('mm_test').disabled = false; }
-		});
-	}
-	function acpMmStop() { acpMmStopReq = true; document.getElementById('mm_stop').disabled = true; }
 	</script>
 
 	<?php
