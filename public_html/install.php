@@ -27,6 +27,8 @@
 #     installed" and changes nothing
 #   - while this file exists after the installation the whole site is closed
 #     (tt_install_guard() in backend/functions.php)
+#   - step 1 also checks .htaccess (router rules) and tests URL rewriting
+#     in the browser (30.11.2026)
 #
 #  The texts are plain English on purpose: the language system of the site
 #  does not work before the installation.
@@ -333,6 +335,13 @@ foreach (array('mysqli' => array('fa-plug', true), 'mbstring' => array('fa-langu
 	$req[] = array('fa-solid ' . $x[0], $ext, extension_loaded($ext) ? 'loaded' : ($x[1] ? 'missing' : 'missing - optional'), extension_loaded($ext) ? 'ok' : ($x[1] ? 'bad' : 'warn'));
 $argon = defined('PASSWORD_ARGON2ID');
 $req[] = array('fa-solid fa-lock', 'Argon2id passwords', $argon ? 'available' : 'missing', $argon ? 'ok' : 'bad');
+// .htaccess with the router rules must be in the package root. Without it every
+// page except index.php shows "File not found" after the installation.
+// (Files that start with a dot are easily lost when a package is zipped/uploaded.)
+$HTA = $ROOT . '/.htaccess';
+$htaTxt = is_file($HTA) ? (string)@file_get_contents($HTA) : '';
+$htaOk = strlen($htaTxt) > 500 && strpos($htaTxt, 'core/router.php') !== false && stripos($htaTxt, 'RewriteEngine On') !== false;
+$req[] = array('fa-solid fa-route', '.htaccess (router)', $htaOk ? 'present' : (is_file($HTA) ? 'empty or wrong' : 'missing'), $htaOk ? 'ok' : 'bad');
 $paths = array('backend/config.php' => true, 'backend/mysql.php' => true, 'cache' => true);
 foreach (array('torrent_dir', 'nfo_dir') as $k)
 	if (!empty($cfg[$k]) && is_string($cfg[$k])) {
@@ -663,9 +672,21 @@ if ($v === 1) {
 	$body = '';
 	$body .= "<div class='sec' style='margin-top:0'>PHP</div><div class='chk'>$rows</div><div class='sec'>Files and folders that must be writable</div><div class='chk'>$wr</div>";
 	if (!is_file($SQLF)) $body .= "<div class='note bad' style='margin-top:14px'><i class='fa-solid fa-circle-xmark bad'></i><div><b>install/install.sql.php is missing.</b> Unpack the whole package into the web folder.</div></div>";
+	if (!$htaOk) $body .= "<div class='note bad' style='margin-top:14px'><i class='fa-solid fa-circle-xmark bad'></i><div><b>.htaccess is missing or empty.</b> Upload the <code>.htaccess</code> file of the package into the web folder (next to <code>index.php</code>). Some FTP programs and file managers hide or skip files that start with a dot - turn on \"show hidden files\".</div></div>";
+	// Live test of URL rewriting, done by the browser: GET index.php must be
+	// redirected (301) to / by the .htaccess rules. If no redirect comes back,
+	// mod_rewrite is off or .htaccess is ignored (AllowOverride None).
+	$body .= "<div class='sec'>Web server</div><div class='chk'><div class='row'><i class='fa-solid fa-shuffle' id='rwi'></i><b>URL rewriting (mod_rewrite)</b><small id='rwtxt'>testing...</small><i class='fa-solid fa-spinner fa-spin' id='rwico'></i></div></div><div id='rwnote'></div>"
+		. "<script>
+document.addEventListener('DOMContentLoaded',function(){var t=document.getElementById('rwtxt'),ic=document.getElementById('rwico'),ri=document.getElementById('rwi'),nb=document.getElementById('nextbtn');
+function res(ok){t.textContent=ok?'working':'not working';ic.className='fa-solid '+(ok?'fa-circle-check ok':'fa-circle-xmark bad');ri.className='fa-solid fa-shuffle '+(ok?'ok':'bad');
+if(!ok){if(nb)nb.disabled=true;document.getElementById('rwnote').innerHTML=\"<div class='note bad' style='margin-top:14px'><i class='fa-solid fa-circle-xmark bad'></i><div><b>URL rewriting does not work.</b> Apache <code>mod_rewrite</code> must be enabled and <code>.htaccess</code> files must be allowed (<code>AllowOverride All</code>). The tracker must be installed in the root of the domain, not in a subfolder. Without this every page shows &quot;File not found&quot;.</div></div>\";}}
+fetch('index.php?tt_rwtest=1',{redirect:'manual',credentials:'same-origin',cache:'no-store'}).then(function(r){res(r.type==='opaqueredirect');}).catch(function(){res(false);});
+});
+</script>";
 	if ($warn) $body .= "<div class='note warn' style='margin-top:14px'><i class='fa-solid fa-triangle-exclamation warn'></i><div>Optional: " . h(implode(', ', $warn)) . " - the site works, but some parts (IMDb / TMDB data, trailers, pictures, compression) need them.</div></div>";
 	$foot = "<a class='btn' href='install.php?step=1'><i class='fa-solid fa-rotate'></i> Check again</a>"
-		. "<form method='post' style='margin-left:auto'>" . csrf_field() . "<input type='hidden' name='action' value='req'><button class='btn p'" . ($reqFail ? " disabled" : "") . ">Next <i class='fa-solid fa-arrow-right'></i></button></form>";
+		. "<form method='post' style='margin-left:auto'>" . csrf_field() . "<input type='hidden' name='action' value='req'><button class='btn p' id='nextbtn'" . ($reqFail ? " disabled" : "") . ">Next <i class='fa-solid fa-arrow-right'></i></button></form>";
 	page(1, 'Step 1 &middot; Requirements', 'The server is checked before anything is written', 'fa-list-check', $body, $foot, err_note($error));
 }
 

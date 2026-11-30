@@ -17,14 +17,17 @@ if (php_sapi_name() !== 'cli' && !isset($_SERVER['HTTP_HOST'])) {
 }
 
 //Filesize stuff. DO NOT CHANGE THIS SECTION
-define('KB', 1024);
-define('MB', 1024 * KB);
-define('GB', 1024 * MB);
+// Guarded with defined(): config.php can be loaded more than once in one
+// request (e.g. by the installer or a cron script). Defining a constant twice
+// is a warning in PHP 8 and will be a fatal error in PHP 9.
+if (!defined('KB')) define('KB', 1024);
+if (!defined('MB')) define('MB', 1024 * KB);
+if (!defined('GB')) define('GB', 1024 * MB);
 
 $site_config = [];
 // File size limits
-$site_config['image_max_filesize'] = 1024 * KB;  // 512 kB (kilobytes). Change as you need
-$site_config['avatar_max_filesize'] = 4 * MB;   // 1 MB (megabyte). Change as you need
+$site_config['image_max_filesize'] = 1024 * KB;  // 1024 kB (kilobytes). Change as you need
+$site_config['avatar_max_filesize'] = 4 * MB;   // 4 MB (megabytes). Change as you need
 
 // Version number and stuff
 $site_config['ttversion'] = '3.8.3'; //DONT CHANGE THIS!
@@ -37,21 +40,22 @@ $site_config['CLOUDSECRET'] = ''; // Cloudflare turnstile captcha Secretkey
 $site_config["YOUTUBE_API_KEY"] = '';
 $site_config['OMDB_API_KEY'] = ''; // https://www.omdbapi.com/apikey.aspx
 
-// ---- Dodati u backend/config.php (ili gdje se definise $site_config) ----
+// TMDB (The Movie Database)
 $site_config['TMDB_API_KEY']    = '';          // v3 API key (https://www.themoviedb.org/settings/api)
-$site_config['TMDB_READ_TOKEN'] = '';          // v4 "API Read Access Token" (ako je popunjen, ima prednost)
-$site_config['TMDB_LANGUAGE']   = 'hr-HR';     // jezik opisa / naslova
-$site_config['TMDB_REGION']     = 'HR';        // za oznake PG-13 / R / TV-MA
-$site_config['TMDB_CACHE_TTL']  = 604800;      // cache u sekundama (7 dana)
+$site_config['TMDB_READ_TOKEN'] = '';          // v4 "API Read Access Token" (if set, it is used instead of the v3 key)
+$site_config['TMDB_LANGUAGE']   = 'hr-HR';     // language of descriptions / titles
+$site_config['TMDB_REGION']     = 'HR';        // region for ratings like PG-13 / R / TV-MA
+$site_config['TMDB_CACHE_TTL']  = 604800;      // cache time in seconds (7 days)
 
-// Opcionalno: dugme "Add bookmark" na details stranici.
-// %d se zamjenjuje ID-em torrenta. Ako ostavis prazno, dugme se ne prikazuje.
-$site_config['BOOKMARK_URL']    = ''; // ako je prazno polje, button se ne pojavljuje ali ako ima 'bookmarks.php?torrent=%d' onda je dugme vidljivo
+// Optional: "Add bookmark" button on the torrent details page.
+// %d is replaced with the torrent ID. Empty = the button is not shown,
+// e.g. 'bookmarks.php?torrent=%d' = the button is shown.
+$site_config['BOOKMARK_URL']    = '';
 $site_config['BOOKMARK_TABLE']  = 'bookmarks';
 $site_config['BOOKMARK_COLUMN'] = 'torrentid';
 
-// Opcionalno: ako scrape externog trackera ne vrati nista, upisi "fake" brojke
-// (ponasanje iz tvog originalnog koda). Stavi false da bi vidjao samo prave brojke.
+// Optional: when the scrape of an external tracker returns nothing, show
+// "fake" numbers (original behaviour). false = show only real numbers.
 $site_config['FAKE_SCRAPE_FALLBACK'] = true;
 
 
@@ -112,7 +116,7 @@ $site_config['AVATAR_MAX_BYTES']          = 2097152;  // 2 MB
 
 
 // NEW MEMEBER UPLOAD RATIO AND INVITES
-$site_config['new_member_upload_ratio'] = 5 * GB; // change the 2 for whatever you want in GB upload
+$site_config['new_member_upload_ratio'] = 5 * GB; // upload credit for new members, change the number as you need
 $site_config['new_member_invites'] = 0 ; // Every new user will get 0 invites to start with as a default. Change as you need
 
 // UPLOAD AVATAR
@@ -280,7 +284,7 @@ $site_config['SITE_TIMEZONE'] = 'Europe/Berlin';
 // ===| Donations - common |============================================
 $site_config['DONATE_CURRENCY']        = 'EUR';   // currency of all donations (PayPal payments in another currency are ignored)
 $site_config['DONATE_GOAL_AMOUNT']     = 100;       // monthly goal on donate.php (0 = no goal bar)
-$site_config['DONATE_VIP_CLASS']       = 4;       // group_id that donors get (lower classes only; staff keeps its class)
+$site_config['DONATE_VIP_CLASS']       = 3;       // group_id that donors get (VIP = 3; lower classes only, staff keeps its class)
 $site_config['DONATE_VIP_REMIND_DAYS'] = 3;       // PM X days before VIP ends (0 = no reminder)
 $site_config['DONATE_LIFETIME_AMOUNT'] = 200;       // permanent VIP from this total (0 = off), e.g. 100
 $site_config['DONATE_LIFETIME_CLASS']  = 4;       // class for permanent VIP (default = DONATE_VIP_CLASS)
@@ -394,9 +398,6 @@ $site_config['DOUBLEUP_SET_CLASS'] = 0;   // e.g. 4 = uploaders too (they also p
 // ---- Side blocks ----
 $site_config['ONLINE_NOW_MINUTES']  = 15;    // "Online users" block: active in the last N minutes
 $site_config['SEEDWANTED_EXTERNAL'] = false; // "Seeders wanted" block: also external torrents
-
-// ---- check this one (VIP class on tracker is 3) ----
-$site_config['DONATE_VIP_CLASS']    = 3;
 
 
 // ---- Site settings page (added 27.11.2026) ----
