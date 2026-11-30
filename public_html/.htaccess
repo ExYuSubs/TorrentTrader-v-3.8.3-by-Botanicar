@@ -15,12 +15,28 @@
 #  This file contains NO domain names, IP addresses or absolute paths,
 #  so it works on any domain as long as the site is installed in the
 #  root of public_html. Requires Apache mod_rewrite and AllowOverride All.
+#  All redirects keep the visitor's scheme (http/https), also behind
+#  Cloudflare Flexible SSL or an nginx reverse proxy.
 # =====================================================================
 
 Options -Indexes
 RewriteEngine On
 RewriteBase /
 ErrorDocument 404 /404.php
+
+# ---------------------------------------------------------------------
+# Detect the real scheme the VISITOR used (http or https)
+# Behind Cloudflare "Flexible" or a reverse proxy (nginx -> Apache) the
+# server itself only sees http, so redirects would point to http:// and
+# browsers block them on an https page ("mixed content", e.g. an empty
+# shoutbox iframe). The scheme is stored in %{ENV:PROTO} and used in
+# every redirect below. Works with and without Cloudflare.
+# ---------------------------------------------------------------------
+RewriteRule ^ - [E=PROTO:http]
+RewriteCond %{HTTPS} =on [OR]
+RewriteCond %{HTTP:X-Forwarded-Proto} =https [NC,OR]
+RewriteCond %{HTTP:CF-Visitor} https [NC]
+RewriteRule ^ - [E=PROTO:https]
 
 # ---------------------------------------------------------------------
 # Camelot Mailer: block direct access to its .txt files
@@ -43,11 +59,11 @@ RewriteRule ^camelotemail/.+\.txt$ - [F,L,NC]
 #    /ID/name form) and account-logout (logout).
 # ---------------------------------------------------------------------
 RewriteCond %{THE_REQUEST} ^GET\s/index\.php[\s?] [NC]
-RewriteRule ^index\.php$ / [R=301,L]
+RewriteRule ^index\.php$ %{ENV:PROTO}://%{HTTP_HOST}/ [R=301,L]
 
 RewriteCond %{THE_REQUEST} ^GET\s/([A-Za-z0-9_-]+)\.php[\s?] [NC]
 RewriteCond %1 !^(announce|scrape|download|torrents-details|account-logout)$ [NC]
-RewriteRule ^([A-Za-z0-9_-]+)\.php$ /$1 [R=301,L]
+RewriteRule ^([A-Za-z0-9_-]+)\.php$ %{ENV:PROTO}://%{HTTP_HOST}/$1 [R=301,L]
 
 # ---------------------------------------------------------------------
 # Leave real files and folders alone (images, css, js, .php...)
@@ -90,7 +106,7 @@ RewriteCond %{DOCUMENT_ROOT}/modules/account/$2 -f [OR]
 RewriteCond %{DOCUMENT_ROOT}/modules/torrents/$2 -f [OR]
 RewriteCond %{DOCUMENT_ROOT}/modules/tracker/$2 -f [OR]
 RewriteCond %{DOCUMENT_ROOT}/$2 -f
-RewriteRule ^([0-9]+)/(.+\.php)$ /$2 [R=307,L]
+RewriteRule ^([0-9]+)/(.+\.php)$ %{ENV:PROTO}://%{HTTP_HOST}/$2 [R=307,L]
 
 # c) pages without .php (e.g. /7864/forums) -> redirect to /forums
 RewriteCond %{DOCUMENT_ROOT}/modules/admin/$2.php -f [OR]
@@ -104,10 +120,10 @@ RewriteCond %{DOCUMENT_ROOT}/modules/account/$2.php -f [OR]
 RewriteCond %{DOCUMENT_ROOT}/modules/torrents/$2.php -f [OR]
 RewriteCond %{DOCUMENT_ROOT}/modules/tracker/$2.php -f [OR]
 RewriteCond %{DOCUMENT_ROOT}/$2.php -f
-RewriteRule ^([0-9]+)/([A-Za-z0-9_-]+)$ /$2 [R=307,L]
+RewriteRule ^([0-9]+)/([A-Za-z0-9_-]+)$ %{ENV:PROTO}://%{HTTP_HOST}/$2 [R=307,L]
 
 # d) torrent link from another torrent page (/7864/7850/name) -> /7850/name
-RewriteRule ^[0-9]+/([0-9]+/[^/]+)$ /$1 [R=301,L]
+RewriteRule ^[0-9]+/([0-9]+/[^/]+)$ %{ENV:PROTO}://%{HTTP_HOST}/$1 [R=301,L]
 
 # ---------------------------------------------------------------------
 # TORRENT: /ID/name  ->  torrents-details.php?id=ID
@@ -115,7 +131,7 @@ RewriteRule ^[0-9]+/([0-9]+/[^/]+)$ /$1 [R=301,L]
 RewriteRule ^([0-9]+)/([^/]+)$ torrents-details.php?id=$1 [L,QSA]
 
 # Old form from the first version (/ID-name) -> new form /ID/name
-RewriteRule ^([0-9]+)-([^/]+)$ /$1/$2 [R=301,L]
+RewriteRule ^([0-9]+)-([^/]+)$ %{ENV:PROTO}://%{HTTP_HOST}/$1/$2 [R=301,L]
 
 # ---------------------------------------------------------------------
 # Other pages: /name -> name.php  (only if name.php really exists in root)
@@ -139,4 +155,3 @@ RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteRule ^([A-Za-z0-9_-]+)$ core/router.php?_r=$1 [L,QSA]
 # === END ROUTER ===
-
