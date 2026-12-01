@@ -18,6 +18,16 @@
 #   - account menu from tt_account_menu() (same menu on all account pages)
 #   - overview styles moved from this file to themes/default/ui.css (theme colours)
 #
+#  Changes (01.12.2026):
+#   - own length limit for private messages: $site_config['PM_MAX_BODY'] in
+#     config.php (characters; without it the old floodsize value is used,
+#     like before). Same idea as FORUM_MAX_BODY for the forum.
+#   - the limit counts the real characters of the message (before it counted the
+#     escaped SQL text, so quotes and new lines counted double)
+#   - compose: live counter "123 / 2000" under the editor, typing stops at the
+#     limit, a too long message is not sent (staff with Admin CP access has no
+#     limit, as before)
+#
 require_once("backend/functions.php");
 require_once("includes/mailbox-functions.php");
 dbconn(false);
@@ -28,6 +38,10 @@ loggedinonly();
 	{
 		tt_account_menu("mailbox");
 	}
+
+	//==| Length limit of a private message (config.php: PM_MAX_BODY, characters)
+	$pmMax = max(100, (int) tt_cfg('PM_MAX_BODY', (int) ($site_config['floodsize'] ?? 5000)));
+	$pmNoLimit = (($CURUSER["control_panel"] ?? 'no') === "yes");   // staff: no limit (as before)
 
 	$readme = add_get('read') . '=';
 	$unread = false;
@@ -69,11 +83,16 @@ loggedinonly();
 				$res = SQL_Query_exec("SELECT * FROM messages WHERE `id` = $_POST[usetemplate] AND `location` = 'template' LIMIT 1");
 				$arr = mysqli_fetch_array($res);
 				$subject = $arr['subject'] . (@($_POST['oldsubject'] ?? null) ? " (was " . ($_POST['oldsubject'] ?? null) . ")" : "");
+				$msgRaw = (string) $arr['msg'];
 				$msg = sqlesc($arr['msg']);
 			} else {
 				$subject = @($_POST['subject'] ?? null);
+				$msgRaw = (string) ($_POST['msg'] ?? '');
 				$msg = sqlesc(@($_POST['msg'] ?? null));
 			}
+			//==| length limit (real characters, staff has no limit)
+			if (!$pmNoLimit && mb_strlen(str_replace("\r\n", "\n", $msgRaw)) > $pmMax)
+				show_error_msg(T_("ERROR"), T_("MESSAGE_IS_TOO_LONG") . " (" . number_format(mb_strlen(str_replace("\r\n", "\n", $msgRaw))) . " / " . number_format($pmMax) . ")", 1);
 			if ($msg) {
 				$subject = sqlesc($subject);
 				if ((isset($_POST['draft']) || isset($_POST['template'])) && isset($_POST['msgid']))
@@ -83,8 +102,7 @@ loggedinonly();
 					$status = (@($_POST['send'] ?? null) ? 'yes' : 'no');
 					
 					//=== Antiflood ===//
-						if (strlen($msg) > $site_config['floodsize'] && $CURUSER["control_panel"] != "yes")
-							show_error_msg(T_("ERROR"), "".T_("MESSAGE_IS_TOO_LONG").".", 1);
+						// (length limit is checked above with PM_MAX_BODY)
 						$res = SQL_Query_exec("SELECT COUNT(*) FROM `messages` WHERE sender = $CURUSER[id] AND added > '" . get_date_time(gmtime() - ($site_config['floodtime'] * 60)) . "'");
 						$row = mysqli_fetch_row($res);
 						if ($row[0] > $site_config['floodlimit'] && $CURUSER["control_panel"] != "yes")
@@ -299,6 +317,35 @@ else
 			require_once("backend/bbcode.php");
 			echo "</table>";
 			print textbbcode("compose", "msg", "$msg");
+			//==| live counter under the editor (works with the plain text box and with SCEditor)
+			echo "<div class='pm-count' id='pmCount' style='text-align:right;font-size:12px;opacity:.8;margin:6px 4px 0'><i class='fa-regular fa-keyboard'></i> <span>0</span>" . ($pmNoLimit ? "" : " / " . number_format($pmMax)) . "</div>";
+			?>
+<script>
+(function () {
+	var max = <?php echo $pmNoLimit ? 0 : (int) $pmMax; ?>;
+	var form = document.forms['compose']; if (!form) return;
+	var ta = form.querySelector('textarea[name=msg]'), box = document.getElementById('pmCount');
+	if (!ta || !box) return;
+	var num = box.querySelector('span');
+	if (max) ta.maxLength = max;
+	function ed() { return (window.sceditor && sceditor.instance) ? sceditor.instance(ta) : null; }
+	function len() { var e = ed(); var v = e ? e.val() : ta.value; return v.replace(/\r\n/g, '\n').length; }
+	function upd() {
+		var n = len(); num.textContent = n.toLocaleString();
+		var over = max && n > max;
+		box.style.color = over ? '#ff6b6b' : (max && n > max * 0.9 ? '#f0b35a' : '');
+		box.style.fontWeight = over ? '700' : '';
+		return !over;
+	}
+	ta.addEventListener('input', upd);
+	setTimeout(function () { var e = ed(); if (e) e.bind('valuechanged keyup nodechanged', upd); upd(); }, 300);
+	form.addEventListener('submit', function (e) {
+		if (!upd()) { e.preventDefault(); box.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+	});
+	upd();
+})();
+</script>
+<?php
 			echo "<table border='0' align='center' cellpadding='5' cellspacing='5' class='table table-bordered'>";
 			
 			if (!isset($_GET['templates']))
