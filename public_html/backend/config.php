@@ -334,6 +334,8 @@ $site_config['SNATCH_HNR_CLEAR_CLASS']   = 8;   // who may remove H&R marks ther
 $site_config['SNATCH_VIEW_OTHERS_CLASS'] = 6;   // who may open snatched.php?id=<user> of another member
 $site_config['SNATCH_SEED_HOURS']        = 72;  // seed goal per torrent (progress bar)
 
+// ---- Limiting the message length (added 01.12.2026) ----
+$site_config['PM_MAX_BODY'] = 2000;   // most characters in one private message
 
 // ---- Hit & Run (added 27.11.2026) ----
 $site_config['HNR_ENABLED']      = true;  // false = whole H&R system off
