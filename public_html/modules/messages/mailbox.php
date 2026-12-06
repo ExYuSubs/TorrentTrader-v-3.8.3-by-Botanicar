@@ -28,6 +28,16 @@
 #     limit, a too long message is not sent (staff with Admin CP access has no
 #     limit, as before)
 #
+#  Changes (06.12.2026):
+#   - flood protection fixed: members got "EXCEDED_LIMIT MESSAGES_IN MINUTES."
+#     already on their first message. config.php has no floodlimit / floodtime,
+#     so the limit was 0 and every member who had sent one message recently
+#     was stopped. Now: PM_FLOOD_LIMIT messages in PM_FLOOD_TIME minutes from
+#     config.php (old floodlimit / floodtime still work), defaults 10 in 5
+#   - only really sent messages count (drafts and templates do not), saving a
+#     draft or a template is never stopped by the flood protection
+#   - readable error text with the numbers (tt_t, English fallback)
+#
 require_once("backend/functions.php");
 require_once("includes/mailbox-functions.php");
 dbconn(false);
@@ -42,6 +52,15 @@ loggedinonly();
 	//==| Length limit of a private message (config.php: PM_MAX_BODY, characters)
 	$pmMax = max(100, (int) tt_cfg('PM_MAX_BODY', (int) ($site_config['floodsize'] ?? 5000)));
 	$pmNoLimit = (($CURUSER["control_panel"] ?? 'no') === "yes");   // staff: no limit (as before)
+
+	//==| Flood protection: at most PM_FLOOD_LIMIT messages in PM_FLOOD_TIME minutes (config.php)
+	//    (old names floodlimit / floodtime are used when the new ones are not set; 0 or missing = default)
+	$pmFloodLimit = (int) tt_cfg('PM_FLOOD_LIMIT', (int) ($site_config['floodlimit'] ?? 0));
+	if ($pmFloodLimit <= 0)
+		$pmFloodLimit = 10;
+	$pmFloodTime = (int) tt_cfg('PM_FLOOD_TIME', (int) ($site_config['floodtime'] ?? 0));
+	if ($pmFloodTime <= 0)
+		$pmFloodTime = 5;
 
 	$readme = add_get('read') . '=';
 	$unread = false;
@@ -101,13 +120,15 @@ loggedinonly();
 					$to = (@($_POST['draft'] ?? null) ? 'draft' : (@($_POST['template'] ?? null) ? 'template' : (@($_POST['save'] ?? null) ? 'both' : 'in')));
 					$status = (@($_POST['send'] ?? null) ? 'yes' : 'no');
 					
-					//=== Antiflood ===//
+					//=== Antiflood (only when a message is really sent; staff has no limit) ===//
 						// (length limit is checked above with PM_MAX_BODY)
-						$res = SQL_Query_exec("SELECT COUNT(*) FROM `messages` WHERE sender = $CURUSER[id] AND added > '" . get_date_time(gmtime() - ($site_config['floodtime'] * 60)) . "'");
-						$row = mysqli_fetch_row($res);
-						if ($row[0] > $site_config['floodlimit'] && $CURUSER["control_panel"] != "yes")
-							show_error_msg(T_("ERROR"), "".T_("EXCEDED_LIMIT")." $site_config[floodlimit] ".T_("MESSAGES_IN")." $site_config[floodtime] ".T_("MINUTES").".", 1);
-					//=== End Antiflood ===//*/
+						if ($status === 'yes' && !$pmNoLimit) {
+							$res = SQL_Query_exec("SELECT COUNT(*) FROM `messages` WHERE sender = " . (int) $CURUSER['id'] . " AND `location` IN ('in','both','out') AND added > '" . get_date_time(gmtime() - ($pmFloodTime * 60)) . "'");
+							$row = $res ? mysqli_fetch_row($res) : array(0);
+							if ((int) $row[0] >= $pmFloodLimit)
+								show_error_msg(T_("ERROR"), htmlspecialchars(sprintf(tt_t("PM_FLOOD", "You can send at most %d messages in %d minutes. Please wait a few minutes and try again."), $pmFloodLimit, $pmFloodTime)), 1);
+						}
+					//=== End Antiflood ===//
 					
 					//===| Start Blocked Users |===//
 					$blocked = SQL_Query_exec("SELECT id FROM blocked WHERE userid=$sendto AND blockid=$CURUSER[id]");
