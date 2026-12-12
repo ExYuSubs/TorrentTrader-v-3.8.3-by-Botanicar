@@ -1,28 +1,11 @@
 <?php
-
 #================================#
-#       TorrentTrader 3.8.3      #
-#  http://torrenttrader.uk       #
+#       TorrentTrader 3.00       #
+#  http://www.torrenttrader.uk   #
 #--------------------------------#
 #       Created by M-Jay         #
-#       Modified by MicroMonkey, #
-#       Coco, Botanicar          #
+#       Modified by Botanicar    #
 #================================#
-#
-#  Changes (18.11.2026, same font size everywhere):
-#   - "font:normal 11px Tahoma" and <font color> removed; values are shown in a
-#     label / value list with the theme's font, size and colours (ui.css)
-#   - PHP 8.5: no warnings when "uptime", /etc/lsb-release or /proc/meminfo
-#     give an unexpected answer (values show "--")
-#
-#  Changes (27.11.2026, side block look - ui.css section 20):
-#   - load now / 5 min / 15 min as three tiles
-#   - CPU bar (load of the last minute divided by the number of CPU cores
-#     from /proc/cpuinfo) and RAM bar; green up to 60%, yellow up to 85%,
-#     red above
-#   - uptime as a row, operating system in a dotted note
-#
-
 
 // SERVER LOAD BLOCK
 if (get_user_class() >= 6)
