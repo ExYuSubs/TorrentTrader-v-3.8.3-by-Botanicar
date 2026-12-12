@@ -1,33 +1,11 @@
 <?php
 #================================#
-#       TorrentTrader 3.8.3      #
-#  http://torrenttrader.uk       #
+#       TorrentTrader 3.00       #
+#  http://www.torrenttrader.uk   #
 #--------------------------------#
 #       Created by M-Jay         #
 #       Modified by Botanicar    #
-#   Refurbished for PHP 8.3 /    #
-#   MariaDB 10.11 + Public-only  #
 #================================#
-#
-#  Changes (18.11.2026):
-#   - images (reply, edit, delete, refresh, history) -> Font Awesome icons
-#   - Font Awesome is loaded in this page (it runs in an iframe with its own <head>)
-#   - editor CSS path scripts/ -> js/ (scripts/ was merged into js/; the old path gave 404)
-#   - motmadd() is called only if it exists (otherwise Fatal error when MOTM is enabled)
-#   - messages through T_(), comments in English, no font definitions in the CSS
-#
-#  Emoji round (18.11.2026):
-#   - smilies are emoji: the editor gets the groups from backend/smilies.php
-#     (data-smilies) and the picker style / script (smilies_css())
-#
-#  Fonts (18.11.2026):
-#   - the shoutbox runs in an iframe and loaded only the colour variables of the
-#     theme, so the browser used its default font and size. It now loads the
-#     theme's theme.css too, so font, size and links are the same as on the site
-#   - two <script> blocks were printed BEFORE <!doctype html>, so the browser drew
-#     the page in "quirks mode", where tables ignore the page font size (the
-#     shoutbox lines were bigger than the rest). They are now inside <head>
-#
 
 require_once("backend/functions.php");
 require_once("backend/smilies.php");
