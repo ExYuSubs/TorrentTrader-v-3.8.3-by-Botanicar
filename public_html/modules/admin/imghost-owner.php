@@ -1,18 +1,11 @@
 <?php
-
 #================================#
-#       TorrentTrader 3.8.3      #
-#  __TT_SITENAME__ tracker - Owner images  #
+#       TorrentTrader 3.00       #
+#  http://www.torrenttrader.uk   #
+#--------------------------------#
+#       Created by M-Jay         #
+#       Modified by Botanicar    #
 #================================#
-#
-#  modules/admin/imghost-owner.php - private image host of the owner (25.11.2026)
-#  For logos, banners, images in news / announcements / rules ...
-#   - access: class IMGHOST_OWNER_CLASS (config.php, default 11)
-#   - only real images (checked with getimagesize): jpg, png, gif, webp
-#   - random file names, files in IMGHOST_DIR/YYYY/MM (default uploads/owner-images)
-#   - the folder gets an .htaccess that forbids running scripts and listing
-#   - copy buttons for the direct link, BBCode and HTML
-#
 
 require_once("backend/functions.php");
 dbconn();
