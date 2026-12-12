@@ -1,23 +1,11 @@
 <?php
-
 #================================#
-#       TorrentTrader 3.8.3      #
-#  http://torrenttrader.uk       #
+#       TorrentTrader 3.00       #
+#  http://www.torrenttrader.uk   #
 #--------------------------------#
 #       Created by M-Jay         #
-#       Modified by MicroMonkey, #
-#       Coco, Botanicar          #
+#       Modified by Botanicar    #
 #================================#
-#
-#  Changes (27.11.2026, side block look - ui.css section 20):
-#   - two tiles (torrents, members), sections Torrents / Members / Online
-#     with rows (icon in a ring, label, value), seeders green, leechers red
-#   - staff (edit_users = yes) sees everything, members only the torrent
-#     part - the same as before
-#   - "total online" is counted from numbers, not from formatted text
-#     (1,234 + 5 gave a wrong result); empty sums show 0 B
-#   - the queries run only when the block is really shown
-#
 
 if (isset($CURUSER["edit_users"])) {
 	$is_staff = ($CURUSER["edit_users"] == "yes");
