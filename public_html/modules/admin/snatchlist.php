@@ -1,17 +1,11 @@
 <?php
-
 #================================#
-#       TorrentTrader 3.8.3      #
-#  __TT_SITENAME__ tracker - Snatch list   #
+#       TorrentTrader 3.00       #
+#  http://www.torrenttrader.uk   #
+#--------------------------------#
+#       Created by M-Jay         #
+#       Modified by Botanicar    #
 #================================#
-#
-#  modules/admin/snatchlist.php - all snatches for the staff (25.11.2026)
-#   - filter by member, torrent (name or ID) and status
-#     (seeding, leeching, completed, H&R)
-#   - seed time with a progress bar (goal SNATCH_SEED_HOURS)
-#   - remove the H&R mark of selected entries: class SNATCH_HNR_CLEAR_CLASS
-#   - access: class SNATCHLIST_CLASS (config.php, default 7)
-#
 
 require_once("backend/functions.php");
 dbconn();
