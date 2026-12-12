@@ -1,16 +1,11 @@
 <?php
-
 #================================#
-#       TorrentTrader 3.8.3      #
-#  __TT_SITENAME__ tracker - Donations     #
+#       TorrentTrader 3.00       #
+#  http://www.torrenttrader.uk   #
+#--------------------------------#
+#       Created by M-Jay         #
+#       Modified by Botanicar    #
 #================================#
-#
-#  modules/admin/donations-admin.php - donations in the admin panel (25.11.2026)
-#   Tabs: payments, unmatched payments, manual entry, tiers, donors, setup.
-#   Access: class DONATE_ADMIN_CLASS (config.php, default 8).
-#   Rewards (VIP, upload, bonus points, personal freeleech) are given by
-#   tt_donation_apply() in backend/extras.php - exactly once per payment.
-#
 
 require_once("backend/functions.php");
 dbconn();
