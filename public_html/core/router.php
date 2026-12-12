@@ -1,12 +1,12 @@
 <?php
-/**
- * Page router (tracker_reorg.sh)
- * .htaccess sends here the requests for pages that are no longer in the root:
- *    /name.php?x=1  or  /name  ->  core/router.php?_r=name&x=1
- * The router loads modules/.../name.php with the site root as the working
- * directory, so the page works exactly as before (same URL, same $_GET/$_POST,
- * same PHP_SELF).
- */
+#================================#
+#       TorrentTrader 3.00       #
+#  http://www.torrenttrader.uk   #
+#--------------------------------#
+#       Created by M-Jay         #
+#       Modified by Botanicar    #
+#================================#
+
 if (!defined('ROOT_DIR')) define('ROOT_DIR', dirname(__DIR__));
 
 $__rt_qs = isset($_SERVER['QUERY_STRING']) ? $_SERVER['QUERY_STRING'] : '';
