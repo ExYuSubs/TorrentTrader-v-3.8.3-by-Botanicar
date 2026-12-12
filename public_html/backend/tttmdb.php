@@ -5,7 +5,6 @@
 #  Kompatibilno sa PHP 8.1 - 8.5 #
 #================================#
 #
-# Potrebne postavke u config.php (vidi tmdb-config-snippet.txt):
 #   $site_config['TMDB_API_KEY']    - v3 API key           (ili)
 #   $site_config['TMDB_READ_TOKEN'] - v4 Read Access Token (preferirano)
 #   $site_config['TMDB_LANGUAGE']   - npr. 'en-US'
