@@ -1,22 +1,11 @@
 <?php
-
 #================================#
-#       TorrentTrader 3.8.3      #
-#  __TT_SITENAME__ tracker - Freeleech     #
+#       TorrentTrader 3.00       #
+#  http://www.torrenttrader.uk   #
+#--------------------------------#
+#       Created by M-Jay         #
+#       Modified by Botanicar    #
 #================================#
-#
-#  modules/admin/setfreeleech.php - freeleech manager (25.11.2026)
-#   Tab "Torrents": search torrents, set / remove freeleech for the selected
-#     ones - for ever or for X days (the end is handled by the maintenance)
-#   Tab "Events": site-wide freeleech for a period (e.g. a weekend). At the
-#     start every local torrent without freeleech gets it, at the end ONLY
-#     those torrents lose it again - freeleech that was set by hand stays.
-#   Access: class FREELEECH_CLASS (config.php, default 7)
-#
-#  27.11.2026: double upload "x2" - the same list can set / remove x2 for
-#   the selected torrents (for ever or for X days); filter "only x2";
-#   column x2 in the list. Needs sql/tracker_slots_x2_install.sql.
-#
 
 require_once("backend/functions.php");
 dbconn();
