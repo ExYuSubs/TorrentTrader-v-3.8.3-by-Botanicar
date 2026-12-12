@@ -1,12 +1,16 @@
-/* ==========================================================
-   modal.css - search modal (bez Bootstrapa)
-   Smjesti u: /themes/default/modal.css
-   Tema se mijenja preko atributa data-theme na <html>:
-     <html data-theme="dark">  /  <html data-theme="light">
-   Sve boje se mijenjaju samo u varijablama ispod.
-   ========================================================== */
+/*=====================================================================
 
-/* ---------- DARK (podrazumijevano) ---------- */
+#================================#
+#       TorrentTrader 3.8.3      #
+#  http://torrenttrader.uk       #
+#--------------------------------#
+#       Created by M-Jay         #
+#       Modified by MicroMonkey, #
+#       Coco, Botanicar          #
+#       Theme: default           #
+#================================#
+
+=====================================================================*/
 :root,
 :root[data-theme="dark"]{
   --sm-overlay-bg:   rgba(0,0,0,.65);
