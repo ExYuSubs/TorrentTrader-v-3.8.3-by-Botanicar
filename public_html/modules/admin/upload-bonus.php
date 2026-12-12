@@ -1,18 +1,11 @@
 <?php
-
 #================================#
-#       TorrentTrader 3.8.3      #
-#  __TT_SITENAME__ tracker - Upload bonus  #
+#       TorrentTrader 3.00       #
+#  http://www.torrenttrader.uk   #
+#--------------------------------#
+#       Created by M-Jay         #
+#       Modified by Botanicar    #
 #================================#
-#
-#  modules/admin/upload-bonus.php - give / take upload (25.11.2026)
-#   - targets: single members (user names), whole classes, or all members
-#   - add or remove an amount in GB (decimals allowed), optional PM
-#   - every action is saved in upload_bonus_log (history below the form)
-#   - access: class UPLOAD_BONUS_CLASS (config.php, default 8)
-#   - you never change your own upload; upload can only be REMOVED from
-#     members of a lower class; MAX_GB per action from config
-#
 
 require_once("backend/functions.php");
 dbconn();
