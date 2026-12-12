@@ -6,14 +6,6 @@
 #       Created by M-Jay         #
 #       Modified by Botanicar    #
 #================================#
-#
-#  Ispravke (18.11.2026):
-#   - uklonjen poziv security() (funkcija ne postoji na ovom sajtu -> Fatal error)
-#   - uklonjen ini_set('display_errors') (greske su se prikazivale posjetiocima)
-#   - postavke iz config.php imaju rezervne vrijednosti (nema 0 B / dijeljenja nulom)
-#   - sve poruke idu preko T_() (jezicki fajl), ID korisnika je (int)
-#   - otvaranje stranice bez slanja forme vodi nazad na bitbucket.php
-#
 
 require_once("backend/functions.php");
 dbconn();
