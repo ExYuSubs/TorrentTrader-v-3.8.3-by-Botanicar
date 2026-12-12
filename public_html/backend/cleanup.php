@@ -1,21 +1,11 @@
 <?php
-
 #================================#
-#       TorrentTrader 3.8.3      #
-#  http://torrenttrader.uk       #
+#       TorrentTrader 3.00       #
+#  http://www.torrenttrader.uk   #
 #--------------------------------#
 #       Created by M-Jay         #
-#       Modified by MicroMonkey, #
-#       Coco, Botanicar          #
+#       Modified by Botanicar    #
 #================================#
-
-#
-#  backend/cleanup.php - periodic site cleanup and maintenance.
-#
-#  Loaded and started by autoclean() in backend/functions.php when the
-#  cleanup interval has passed. Reorganised on 18.11.2026: comments are in
-#  English and the steps are marked; the code itself is unchanged.
-#
 #  Contents:
 #    1. autoinvites()  - gives automatic invites to users who meet the conditions
 #    2. do_cleanup()   - the cleanup itself, steps in this order:
