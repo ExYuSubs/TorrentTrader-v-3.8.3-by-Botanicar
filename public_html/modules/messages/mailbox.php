@@ -6,38 +6,7 @@
 #       Created by M-Jay         #
 #       Modified by Botanicar    #
 #================================#
-#
-#  Changes (18.11.2026):
-#   - flaticon icons, images/plus.gif and <font> tags -> Font Awesome / <span> (no font sizes in code)
-#   - overview page: clear boxes with icons and counters, texts through T_()
-#   - message IDs from forms are cast to (int) in UPDATE / DELETE queries
-#   - templates: "To" field showed the literal text '".T_("WHO_CARES")."' - fixed
-#   - read() toggles the message and the +/- icon (works with Font Awesome)
-#
-#  Changes (18.11.2026, Font Awesome round 2):
-#   - account menu from tt_account_menu() (same menu on all account pages)
-#   - overview styles moved from this file to themes/default/ui.css (theme colours)
-#
-#  Changes (01.12.2026):
-#   - own length limit for private messages: $site_config['PM_MAX_BODY'] in
-#     config.php (characters; without it the old floodsize value is used,
-#     like before). Same idea as FORUM_MAX_BODY for the forum.
-#   - the limit counts the real characters of the message (before it counted the
-#     escaped SQL text, so quotes and new lines counted double)
-#   - compose: live counter "123 / 2000" under the editor, typing stops at the
-#     limit, a too long message is not sent (staff with Admin CP access has no
-#     limit, as before)
-#
-#  Changes (06.12.2026):
-#   - flood protection fixed: members got "EXCEDED_LIMIT MESSAGES_IN MINUTES."
-#     already on their first message. config.php has no floodlimit / floodtime,
-#     so the limit was 0 and every member who had sent one message recently
-#     was stopped. Now: PM_FLOOD_LIMIT messages in PM_FLOOD_TIME minutes from
-#     config.php (old floodlimit / floodtime still work), defaults 10 in 5
-#   - only really sent messages count (drafts and templates do not), saving a
-#     draft or a template is never stopped by the flood protection
-#   - readable error text with the numbers (tt_t, English fallback)
-#
+
 require_once("backend/functions.php");
 require_once("includes/mailbox-functions.php");
 dbconn(false);
