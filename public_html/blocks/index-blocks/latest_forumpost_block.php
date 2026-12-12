@@ -1,25 +1,11 @@
 <?php
 #================================#
-#       TorrentTrader 3.8.3      #
+#       TorrentTrader 3.00       #
 #  http://www.torrenttrader.uk   #
 #--------------------------------#
 #       Created by M-Jay         #
 #       Modified by Botanicar    #
 #================================#
-#
-#  blocks/latest_forumpost_block.php - latest forum topics (28.11.2026, forum v2 look)
-#
-#  - the same look as the new forum: forum icon in its colour, thread prefix,
-#    avatar of the last poster, "2 hours ago", replies / views, best answer
-#    and locked / sticky marks, a dot on topics with new posts
-#  - permissions as in forums.php: the visitor sees only topics of forums his
-#    class can read (guests: only forums with "guests can read"); deleted
-#    topics and posts are never shown
-#  - one query for the topics, one for the forums, one for the users
-#    (the old block ran 5 queries per topic)
-#  - number of topics: FORUM_BLOCK_TOPICS in config.php (default 5)
-#  - works with the old forum tables too (before sql/forum_v2_install.sql)
-#
 
 // forum phrases (languages/<language>_forum.php from forum v2), if not loaded yet
 if (!isset($GLOBALS['LANG']['FRM_NEW_POSTS'])) {
