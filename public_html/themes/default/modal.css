@@ -1,12 +1,13 @@
-/* ==========================================================
-   modal.css - search modal (bez Bootstrapa)
-   Smjesti u: /themes/default/modal.css
 
-   Boje se automatski preuzimaju iz varijabli tvoje teme
-   (--bg, --panel, --panel-alt, --border, --text, --muted)
-   pa prate dark/light toggle. Druga vrijednost u var(...)
-   je rezervna, ako varijabla u temi ne postoji.
-   ========================================================== */
+#================================#
+#       TorrentTrader 3.8.3      #
+#  http://torrenttrader.uk       #
+#--------------------------------#
+#       Created by M-Jay         #
+#       Modified by MicroMonkey, #
+#       Coco, Botanicar          #
+#       Theme: default           #
+#================================#
 
 :root{
   --sm-overlay-bg:   rgba(0,0,0,.6);
