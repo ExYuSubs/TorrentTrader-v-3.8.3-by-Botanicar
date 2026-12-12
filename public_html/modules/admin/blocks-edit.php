@@ -1,36 +1,11 @@
 <?php
-
 #================================#
-#       TorrentTrader 3.8.3      #
-#  http://torrenttrader.uk       #
+#       TorrentTrader 3.00       #
+#  http://www.torrenttrader.uk   #
 #--------------------------------#
 #       Created by M-Jay         #
-#       Modified by MicroMonkey, #
-#       Coco, Botanicar          #
+#       Modified by Botanicar    #
 #================================#
-#
-#  Changes (18.11.2026, Font Awesome round 2):
-#   - the 10 GIF arrows (images/blocks/*enable.gif / *disable.gif) -> Font Awesome
-#     icon buttons (be_arrow); a button that cannot be used is shown faded and
-#     tells why when clicked (same messages as before)
-#   - success / error messages: <center><font size=3> -> coloured notice boxes
-#   - table headings: <font size=2> removed, <font color> -> <span>
-#
-#  Security / multi-language round (25.11.2026):
-#   - access: managing blocks needs class BLOCKS_MANAGE_MIN_CLASS (default 8),
-#     uploading a block (= a PHP file!) needs BLOCKS_UPLOAD_MIN_CLASS
-#     (default 11) - before, EVERY staff member with control_panel could
-#     upload PHP code to the server
-#   - "delete permanently": only real *_block.php files from blocks/ that are
-#     not in the database (before: path traversal, any file could be deleted,
-#     e.g. ../backend/config.php)
-#   - preview: only existing blocks/<name>_block.php (no path tricks), name escaped
-#   - SQL injection in the "enabled" update fixed (value went into SQL as typed)
-#   - CSRF: every change (POST form or arrow link) needs the csrf_token
-#   - PHP 8: undefined variables ($indb, $infolder, $success, $uplsort) fixed
-#   - block cache is cleared after every change
-#   - all phrases through T_() / tt_t() (English fallback, keys in languages/)
-#
 
 require_once("backend/functions.php");
 dbconn();
