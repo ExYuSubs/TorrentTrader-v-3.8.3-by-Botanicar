@@ -1,14 +1,11 @@
 <?php
-
 #================================#
-#       TorrentTrader 3.8.3      #
-#  __TT_SITENAME__ tracker - Announcements #
+#       TorrentTrader 3.00       #
+#  http://www.torrenttrader.uk   #
+#--------------------------------#
+#       Created by M-Jay         #
+#       Modified by Botanicar    #
 #================================#
-#
-#  modules/account/announcement-read.php - marks an announcement as read (25.11.2026)
-#  Called by the OK button of the announcement popup (fetch or normal form).
-#  Only POST with the CSRF token of the member.
-#
 
 require_once("backend/functions.php");
 dbconn();
