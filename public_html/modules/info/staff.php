@@ -8,15 +8,6 @@
 #       Modified by MicroMonkey, #
 #       Coco, Botanicar          #
 #================================#
-#
-#  Changes (18.11.2026, Font Awesome round 2):
-#   - online / offline: images/button_online.png / button_offline.png -> coloured dot
-#   - send PM: images/button_pm.gif (did not exist) -> Font Awesome envelope button
-#   - new look: one card per staff member in a grid (ui.css) instead of a
-#     14-column table; <font color> -> badge, <hr> -> title line
-#   - "HIDDEN FROM PUBLIC" through T_() with a key without a space (HIDDEN_FROM_PUBLIC)
-#   - usernames escaped, user ids cast to (int)
-#
 
 require_once("backend/functions.php");
 dbconn();
