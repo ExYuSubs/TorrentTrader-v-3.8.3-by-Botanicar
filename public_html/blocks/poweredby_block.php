@@ -1,22 +1,11 @@
 <?php
-
 #================================#
-#       TorrentTrader 3.8.3      #
-#  http://torrenttrader.uk       #
+#       TorrentTrader 3.00       #
+#  http://www.torrenttrader.uk   #
 #--------------------------------#
 #       Created by M-Jay         #
-#       Modified by MicroMonkey, #
-#       Coco, Botanicar          #
+#       Modified by Botanicar    #
 #================================#
-#
-#  29.11.2026 - every logo sits in its own navy carbon button (200 x 90 px),
-#  in the colours of the theme:
-#   - the logo is scaled to fit and centred, never stretched
-#   - hover: the button lifts and gets a blue frame
-#   - dark logos ('glow' => true) get a thin light outline so they stay
-#     readable on the dark carbon
-#  New logo: add one line to $tt_powered_by below.
-#
 
 begin_block("Powered By");
 
