@@ -1,4 +1,12 @@
 <?php
+#================================#
+#       TorrentTrader 3.00       #
+#  http://www.torrenttrader.uk   #
+#--------------------------------#
+#       Created by M-Jay         #
+#       Modified by Botanicar    #
+#================================#
+
 function begin_form($action='', $extra='', $method='post')
 {
  //if (!$action) $action = substr($_SERVER['REQUEST_URI'], 1);
