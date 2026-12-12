@@ -1,28 +1,11 @@
 <?php
-
 #================================#
-#       TorrentTrader 3.8.3      #
-#  http://torrenttrader.uk       #
+#       TorrentTrader 3.00       #
+#  http://www.torrenttrader.uk   #
 #--------------------------------#
 #       Created by M-Jay         #
-#       Modified by MicroMonkey, #
-#       Coco, Botanicar          #
+#       Modified by Botanicar    #
 #================================#
-#
-#  Changes (18.11.2026, Font Awesome round 2):
-#   - new look: profile header with avatar, statistic tiles, cards and forms
-#     (classes from themes/default/ui.css), account menu from tt_account_menu()
-#   - flaticon icons (the font is not loaded) and images/default_avatar.png -> Font Awesome
-#   - <font> tags and inline font sizes removed
-#   - settings: the avatar field was shown twice (the second copy overwrote the first)
-#   - settings: "Accept PMs" always showed "From all" - now shows the saved value
-#   - change password: "too short" was overwritten by the next check - fixed
-#   - your torrents: no SQL error when you have no torrents (page 0 / negative LIMIT)
-#   - (30.11.2026) settings: language choice under the theme; theme and language are
-#     saved only when they exist
-#   - PHP 8.5: no warnings for missing form fields (teams, acceptpms...) and for an
-#     avatar URL that is not an image
-#
 
 require_once("backend/functions.php");
 dbconn();
