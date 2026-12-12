@@ -1,19 +1,11 @@
 <?php
-#=====================================================#
-#   __TT_DOMAIN__ - snow effect for all themes         #
-#   backend/snow.php                                  #
-#   Prints backend/snow/snow.js inline into the page  #
-#   PHP 7.4 - 8.5+                                    #
-#=====================================================#
-#
-#  27.11.2026: taken over from exyusubs. The settings come from config.php
-#  or from Admin CP -> Site settings (tab Blocks):
-#   $site_config['SNOW_MODE'] ('auto')  'auto' = only in the season, 'on' = always, 'off' = never
-#   $site_config['SNOW_FROM'] (1215)    season start as MMDD (15 December)
-#   $site_config['SNOW_TO']   (115)     season end as MMDD (15 January); the season may cross New Year
-#  The script file is in backend/snow/ (direct access blocked by .htaccess).
-#  Called from themes/default/header.php.
-#
+#================================#
+#       TorrentTrader 3.00       #
+#  http://www.torrenttrader.uk   #
+#--------------------------------#
+#       Created by M-Jay         #
+#       Modified by Botanicar    #
+#================================#
 
 if (!function_exists('tt_snow_footer')) {
     /**
