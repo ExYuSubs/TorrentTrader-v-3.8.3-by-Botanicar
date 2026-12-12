@@ -1,19 +1,11 @@
 <?php
-
 #================================#
-#       TorrentTrader 3.8.3      #
-#  __TT_SITENAME__ tracker - Announcements #
+#       TorrentTrader 3.00       #
+#  http://www.torrenttrader.uk   #
+#--------------------------------#
+#       Created by M-Jay         #
+#       Modified by Botanicar    #
 #================================#
-#
-#  modules/admin/announcements.php - announcements for members (25.11.2026)
-#   - every member sees an announcement once as a popup (until he clicks OK)
-#   - safe HTML is allowed (images, links, <center>, lists ...); scripts,
-#     event handlers and javascript: links are removed (tt_ann_clean())
-#   - for a class range, from / until a date (site time zone, SITE_TIMEZONE)
-#   - "show again" resets who has read it
-#   - access: class ANNOUNCE_CLASS (config.php, default 8)
-#  The popup is printed by tt_announcements_render() in the theme footer.
-#
 
 require_once("backend/functions.php");
 dbconn();
