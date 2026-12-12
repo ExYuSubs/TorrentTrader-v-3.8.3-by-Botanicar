@@ -1,16 +1,11 @@
 <?php
-
 #================================#
-#       TorrentTrader 3.8.3      #
-#  __TT_SITENAME__ tracker - My snatches   #
+#       TorrentTrader 3.00       #
+#  http://www.torrenttrader.uk   #
+#--------------------------------#
+#       Created by M-Jay         #
+#       Modified by Botanicar    #
 #================================#
-#
-#  modules/account/snatched.php - snatch list of a member (25.11.2026)
-#   - every member sees his own list (no IP addresses are shown)
-#   - staff from class SNATCH_VIEW_OTHERS_CLASS (config.php, default 6)
-#     can open the list of another member with ?id=<user id>
-#   - seed time with a progress bar (goal SNATCH_SEED_HOURS)
-#
 
 require_once("backend/functions.php");
 dbconn();
