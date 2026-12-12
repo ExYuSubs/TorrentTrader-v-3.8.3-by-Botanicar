@@ -1,28 +1,11 @@
 <?php
-
 #================================#
-#       TorrentTrader 3.8.3      #
-#  Forum v2 - forum manager      #
+#       TorrentTrader 3.00       #
+#  http://www.torrenttrader.uk   #
+#--------------------------------#
+#       Created by M-Jay         #
+#       Modified by Botanicar    #
 #================================#
-#
-#  modules/admin/forum-manager.php - forum administration (28.11.2026, part 3)
-#
-#  Tabs:
-#   - Forums:   categories and forums - add, edit, sort, delete; icon (Font
-#               Awesome, live preview), colour, description, parent forum
-#               (one level of sub-forums), read / write class, guests
-#   - Prefixes: thread prefixes (English + Bosnian name, colour, order)
-#   - Deleted:  soft deleted topics and posts - restore or remove for good
-#   - Repair:   old posts with broken letters ("Iâ€™ve", "RijeÅ¡eno") - shows
-#               the result first, repairs only what is ticked, the old text
-#               is kept in the edit history (forum_post_history)
-#
-#  Security: class FORUM_ADMIN_CLASS (config.php, default 8 = Owner, as the old page),
-#  every change is a POST with the CSRF token, every value is checked
-#  (icons only fa-..., colours only #rrggbb, classes from the groups table),
-#  every change goes to the site log.
-#  Needs sql/forum_v2_install.sql (part 1).
-#
 
 require_once("backend/functions.php");
 dbconn();
