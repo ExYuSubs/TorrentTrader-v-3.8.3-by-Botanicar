@@ -1,29 +1,11 @@
 <?php
 #================================#
-#       TorrentTrader 3.8.3      #
-#  http://torrenttrader.uk       #
+#       TorrentTrader 3.00       #
+#  http://www.torrenttrader.uk   #
 #--------------------------------#
 #       Created by M-Jay         #
-#       Modified by MicroMonkey, #
-#       Coco, Botanicar          #
+#       Modified by Botanicar    #
 #================================#
-#
-#  backend/smilies.php - smilies as emoji (the only source for the whole site).
-#  Rewritten 18.11.2026 (same system as on exyusubs.com).
-#
-#  The codes in the database do NOT change: old posts with :) or :beer: are
-#  turned into emoji when they are shown (format_comment -> smilies_render).
-#
-#  Groups = tabs in the picker (Faces, Hands, People and activities, Food, Objects).
-#  Value of a smiley:
-#    'emoji'                       plain emoji
-#    'fa:classes'                  Font Awesome icon (e.g. 'fa:fa-brands fa-linux')
-#    'hdr:classes|LANG_KEY|Text'   header in a torrent description (icon + text)
-#    'img:file.gif'                picture from images/smilies/ (not used now)
-#
-#  New smiley = one line in the right group. All editors and the display get it automatically.
-#  Codes that mean the same thing (e.g. :8) and :cool:) show the emoji once in the picker.
-#
 
 /** Smiley groups [id => [icon, key, label, items => [code => value]]] */
 function smilies_groups(): array
