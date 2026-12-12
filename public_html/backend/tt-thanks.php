@@ -1,21 +1,11 @@
 <?php
 #================================#
-#  backend/tt-thanks.php         #
-#  __TT_DOMAIN__ (27.11.2026)     #
+#       TorrentTrader 3.00       #
+#  http://www.torrenttrader.uk   #
+#--------------------------------#
+#       Created by M-Jay         #
+#       Modified by Botanicar    #
 #================================#
-#
-#  "Thanks before download": a member has to say thanks to the uploader
-#  before the .torrent file can be downloaded.
-#   - no thanks needed: the uploader, staff with the edit_torrents right,
-#     downloads through the passkey (RSS / torrent client)
-#   - table: thanks (sql/tracker_thanks_install.sql); while the table is
-#     missing, nothing is blocked
-#   - used by torrents-details.php (button, list), download.php and
-#     torrents-download.php (check)
-#  Settings (config.php, defaults in brackets):
-#   $site_config['THANKS_REQUIRED']  (true)  false = thanks is optional, download always open
-#   $site_config['THANKS_RSS_FREE']  (true)  passkey / RSS downloads need no thanks
-#
 
 if (defined('TT_THANKS_LOADED'))
 	return;
