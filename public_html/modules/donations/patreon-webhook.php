@@ -1,24 +1,11 @@
 <?php
-
 #================================#
-#       TorrentTrader 3.8.3      #
-#  __TT_SITENAME__ tracker - Patreon hook  #
+#       TorrentTrader 3.00       #
+#  http://www.torrenttrader.uk   #
+#--------------------------------#
+#       Created by M-Jay         #
+#       Modified by Botanicar    #
 #================================#
-#
-#  modules/donations/patreon-webhook.php - Patreon webhook (25.11.2026)
-#  Patreon calls this address on member events (see Admin CP -> Donations -> Setup).
-#  Events to tick at Patreon: members:create, members:update, members:delete
-#  (members:pledge:* works too).
-#
-#  Checks:
-#   - X-Patreon-Signature = HMAC-MD5 of the body with PATREON_WEBHOOK_SECRET
-#     (without the right secret nothing is accepted)
-#   - every successful monthly charge is saved ONCE:
-#     txn id = patreon-<member id>-<date of the last charge>
-#   - the member is found by his Patreon e-mail (set on donate.php) or the
-#     account e-mail; otherwise the payment waits in "Unmatched"
-#  VIP ends by itself when no new charge comes (tier VIP days run out).
-#
 
 require_once("backend/functions.php");
 dbconn();
