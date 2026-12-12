@@ -1,20 +1,12 @@
-/*=====================================================================
-
 #================================#
 #       TorrentTrader 3.8.3      #
 #  http://torrenttrader.uk       #
 #--------------------------------#
+#       Created by M-Jay         #
+#       Modified by MicroMonkey, #
+#       Coco, Botanicar          #
 #       Theme: default           #
-#       ui.css - shared UI parts #
 #================================#
-
-  Shared components used by the account pages, blocks, torrent details,
-  mailbox, staff page, polls, BBCode editor and avatar pages.
-
-  - every class starts with "tt-" so nothing clashes with theme.css
-  - all colours come from the theme variables in theme-themable.css,
-    so the light / dark switch works automatically
-  - loaded in themes/default/header.php right after theme.css
 
   Contents:
      1. Helpers (text colours, spacing)
