@@ -1,24 +1,11 @@
 <?php
-
 #================================#
-#       TorrentTrader 3.8.3      #
-#  http://torrenttrader.uk       #
+#       TorrentTrader 3.00       #
+#  http://www.torrenttrader.uk   #
 #--------------------------------#
 #       Created by M-Jay         #
-#       Modified by MicroMonkey, #
-#       Coco, Botanicar          #
+#       Modified by Botanicar    #
 #================================#
-#
-#  blocks/maincats_block.php - main categories (26.11.2026)
-#   - every main category: round icon in its colour + name in one line
-#   - a main category with sub categories opens a tree menu (dotted lines)
-#     with "All <category>" and the sub categories; one sub category named
-#     "All" -> simple link
-#   - icon / colour: fa_icon / fa_color of the category in the database
-#     (Admin CP - Categories); if not set, an icon chosen by the name
-#   - the tree of the category that is open on torrents.php stays open
-#   - takes exactly the width of its column, colours from the theme
-#
 
 if (!$site_config["MEMBERSONLY"] || $CURUSER) {
 	begin_block(T_("BROWSE_TORRENTS"));
