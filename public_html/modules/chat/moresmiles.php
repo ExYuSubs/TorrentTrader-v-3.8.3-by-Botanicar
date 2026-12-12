@@ -1,25 +1,11 @@
 <?php
-
 #================================#
-#       TorrentTrader 3.8.3      #
-#  http://torrenttrader.uk       #
+#       TorrentTrader 3.00       #
+#  http://www.torrenttrader.uk   #
 #--------------------------------#
 #       Created by M-Jay         #
-#       Modified by MicroMonkey, #
-#       Coco, Botanicar          #
+#       Modified by Botanicar    #
 #================================#
-#
-#  Changes (18.11.2026):
-#   - err_msg() does not exist and constant CLOSE is undefined -> both were Fatal errors on PHP 8
-#   - "form" and "text" parameters go into JavaScript, so only letters, digits, _ and - are allowed (XSS)
-#   - smiley code is escaped correctly for JavaScript and HTML
-#   - theme / language IDs are cast to (int); $THEME has a default
-#   - smilies are shown in a grid (the images stay until smilies become emoji)
-#
-#  Emoji round (18.11.2026):
-#   - smilies are emoji, in tabs by group (same picker as in the editors);
-#     a click inserts the code (e.g. :) ) into the text box of the opener window
-#
 
 require_once("backend/smilies.php");
 require_once("backend/functions.php");
