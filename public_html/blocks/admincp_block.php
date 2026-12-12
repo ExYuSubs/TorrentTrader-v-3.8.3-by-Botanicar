@@ -1,27 +1,11 @@
 <?php
-
 #================================#
-#       TorrentTrader 3.8.3      #
-#  http://torrenttrader.uk       #
+#       TorrentTrader 3.00       #
+#  http://www.torrenttrader.uk   #
 #--------------------------------#
 #       Created by M-Jay         #
-#       Modified by MicroMonkey, #
-#       Coco, Botanicar          #
+#       Modified by Botanicar    #
 #================================#
-#
-#  Changes (27.11.2026, side block look - ui.css section 20):
-#   - the long drop-down list is replaced by groups (Users, Torrents,
-#     Content, Security, Site, Extras) that open as a tree, every tool
-#     with its own icon
-#   - "Open Admin CP" button and a filter field: typing shows only the
-#     tools with that text (and opens their groups)
-#   - "Extras" lists the new pages (donations, announcements, ...) only if
-#     the page exists on this site
-#   - all labels are translated (tt_t)
-#   - 27.11.2026: Extras group - "Site settings" (site-settings.php)
-#   - 28.11.2026: Extras group - "Text repair" (text-repair.php)
-#   - 28.11.2026: Forum Management opens forum-manager.php (forum v2) when it is installed
-#
 
 if (($CURUSER["control_panel"] ?? "no") == "yes") {
 	begin_block(tt_t("ACB_TITLE", "AdminCP"));
