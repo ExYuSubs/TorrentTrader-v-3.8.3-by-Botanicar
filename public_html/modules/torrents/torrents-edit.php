@@ -7,12 +7,6 @@
 #       Modified by MicroMonkey  #
 #       Coco, Botanicar          #
 #================================#
-#
-#  Changes (27.11.2026):
-#   - double upload "x2": set / remove it here as well, for ever or for
-#     X days (staff with edit_torrents, or class DOUBLEUP_SET_CLASS and
-#     higher) - tt_doubleup_*() in backend/extras.php, section 8
-#
 
 require_once("backend/functions.php");
 dbconn();
