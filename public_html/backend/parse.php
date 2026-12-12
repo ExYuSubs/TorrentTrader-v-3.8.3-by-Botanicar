@@ -1,26 +1,11 @@
 <?php
-
 #================================#
-#       TorrentTrader 3.8.3      #
-#  http://torrenttrader.uk       #
+#       TorrentTrader 3.00       #
+#  http://www.torrenttrader.uk   #
 #--------------------------------#
 #       Created by M-Jay         #
-#       Modified by MicroMonkey, #
-#       Coco, Botanicar          #
+#       Modified by Botanicar    #
 #================================#
-
-
-/*array info for ref:
-announce
-infohash
-creation date
-intenal name
-torrentsize
-filecount
-announceruls
-comment
-filelist
-*/
 
 
 function ParseTorrent($filename) {
