@@ -1,4 +1,11 @@
 <?php
+#================================#
+#       TorrentTrader 3.00       #
+#  http://www.torrenttrader.uk   #
+#--------------------------------#
+#       Created by M-Jay         #
+#       Modified by Botanicar    #
+#================================#
 
 /**
  * PHPMailer - PHP email creation and transport class.
