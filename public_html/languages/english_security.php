@@ -1,16 +1,11 @@
 <?php
-#
-#  languages/english_security.php - English (base language)
-#
-#  New phrases for admincp.php, blocks-edit.php, admin-modtasks.php and
-#  backend/functions.php (security / multi-language round, 25.11.2026).
-#
-#  Add this ONE line at the END of languages/english.php:
-#      include __DIR__ . '/english_security.php';
-#
-#  $LANG += array(...) only ADDS keys that do not exist yet - your own
-#  translations in the main language file are never overwritten.
-#
+#================================#
+#       TorrentTrader 3.00       #
+#  http://www.torrenttrader.uk   #
+#--------------------------------#
+#       Created by M-Jay         #
+#       Modified by Botanicar    #
+#================================#
 
 if (!isset($LANG) || !is_array($LANG)) $LANG = array();
 
