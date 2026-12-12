@@ -1,25 +1,11 @@
 <?php
-
 #================================#
-#       TorrentTrader 3.8.3      #
-#  http://torrenttrader.uk       #
+#       TorrentTrader 3.00       #
+#  http://www.torrenttrader.uk   #
 #--------------------------------#
 #       Created by M-Jay         #
-#       Modified by MicroMonkey, #
-#       Coco, Botanicar          #
+#       Modified by Botanicar    #
 #================================#
-#
-#  blocks/latestuploads_block.php - latest torrents (26.11.2026)
-#   - round poster on the left (poster from the IMDb / TMDB cache,
-#     cache/imdb/<id>.cache); without a poster: round category-style icon
-#   - name next to the poster in one line, shortened with "..." (full name in the tooltip)
-#   - pills below in one row: seeders, leechers, size
-#   - the block takes exactly the width of its column (width:0 +
-#     min-width:100%), long names never widen the side column
-#   - colours from the theme variables (dark / light)
-#   - 27.11.2026: gold "x2" pill for double upload torrents (cached list,
-#     the x2 state itself is read fresh)
-#
 
 if (!$site_config["MEMBERSONLY"] || $CURUSER) {
 	begin_block(T_("LATEST_TORRENTS"));
