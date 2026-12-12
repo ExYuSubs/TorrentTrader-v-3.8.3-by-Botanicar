@@ -1,20 +1,11 @@
 <?php
-
 #================================#
-#       TorrentTrader 3.8.3      #
-#  http://torrenttrader.uk       #
+#       TorrentTrader 3.00       #
+#  http://www.torrenttrader.uk   #
 #--------------------------------#
 #       Created by M-Jay         #
-#       Modified by MicroMonkey, #
-#       Coco, Botanicar          #
+#       Modified by Botanicar    #
 #================================#
-#
-#  Changes (18.11.2026):
-#   - e-mail address is escaped in every SQL query (was used raw -> SQL injection)
-#   - no "undefined" warnings ($_GET["take"], $message) on PHP 8.5
-#   - after a successful retry of the INSERT the page no longer shows a database error
-#   - texts through T_() (language file), Font Awesome icons, no <font> tags
-#
 
 require_once("backend/functions.php");
 dbconn();
