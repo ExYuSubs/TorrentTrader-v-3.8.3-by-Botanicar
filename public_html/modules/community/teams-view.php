@@ -1,19 +1,11 @@
 <?php
-
 #================================#
-#       TorrentTrader 3.8.3      #
-#  http://torrenttrader.uk       #
+#       TorrentTrader 3.00       #
+#  http://www.torrenttrader.uk   #
 #--------------------------------#
 #       Created by M-Jay         #
-#       Modified by MicroMonkey, #
-#       Coco, Botanicar          #
+#       Modified by Botanicar    #
 #================================#
-#
-#  Changes (18.11.2026):
-#   - team without members no longer throws PHP 8.5 notices (explode on NULL)
-#   - each team is a card: image (or an icon if there is none), owner, date, info, members
-#   - texts through T_() (language file), Font Awesome icons
-#
 
 require_once("backend/functions.php");
 dbconn();
