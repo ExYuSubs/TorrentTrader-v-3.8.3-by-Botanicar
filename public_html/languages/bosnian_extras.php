@@ -1,15 +1,11 @@
 <?php
-#
-#  languages/bosnian_extras.php - Bosnian
-#
-#  Phrases of the new systems (25.11.2026): donations, owner image host,
-#  upload bonus, announcements, freeleech manager, inactive users, snatch lists.
-#
-#  Add this ONE line at the END of your Bosnian language file:
-#      include __DIR__ . '/bosnian_extras.php';
-#
-#  $LANG += array(...) only ADDS keys that do not exist yet.
-#
+#================================#
+#       TorrentTrader 3.00       #
+#  http://www.torrenttrader.uk   #
+#--------------------------------#
+#       Created by M-Jay         #
+#       Modified by Botanicar    #
+#================================#
 
 if (!isset($LANG) || !is_array($LANG)) $LANG = array();
 
