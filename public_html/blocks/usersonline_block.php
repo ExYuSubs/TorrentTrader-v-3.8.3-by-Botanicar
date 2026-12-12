@@ -1,27 +1,12 @@
 <?php
-
 #================================#
-#       TorrentTrader 3.8.3      #
-#  http://torrenttrader.uk       #
+#       TorrentTrader 3.00       #
+#  http://www.torrenttrader.uk   #
 #--------------------------------#
-#   Created by M-Jay             #
-#   Modified by MicroMonkey,     #
-#   Coco, Botanicar, Spiritblue  #
+#       Created by M-Jay         #
+#       Modified by Botanicar    #
 #================================#
-#
-#  Changes (18.11.2026, same font size everywhere):
-#   - <font color> -> <span style="color:..."> (colours of the user classes from config.php)
-#   - the legend showed "Power User" twice: the uploader button had the wrong
-#     text and a "ban" icon -> "Uploader" with an upload icon
-#   - bootstrap classes text-red / text-gold (not loaded) -> theme classes
-#   - one list of classes instead of 9 copies of the same code; usernames escaped
-#
-#  Changes (27.11.2026, side block look - ui.css sections 20 + 21):
-#   - number of members online today as a big counter
-#   - legend as small chips (icon + name in the class colour), only classes
-#     that really have somebody online today are listed, with their count
-#   - names as chips in the class colour; donor star / warned sign kept
-#
+
 
 begin_frame(T_("ONLINE_USERS_TODAY"));
 
