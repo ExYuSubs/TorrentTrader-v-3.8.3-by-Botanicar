@@ -1,21 +1,11 @@
 <?php
-
 #================================#
-#       TorrentTrader 3.8.3      #
-#  http://torrenttrader.uk       #
+#       TorrentTrader 3.00       #
+#  http://www.torrenttrader.uk   #
 #--------------------------------#
 #       Created by M-Jay         #
-#       Modified by MicroMonkey, #
-#       Coco, Botanicar          #
+#       Modified by Botanicar    #
 #================================#
-#
-#  blocks/navigate_block.php - navigation (26.11.2026)
-#   - every link is a button: icon in a rounded square, name, arrow
-#   - the page you are on is highlighted
-#   - dotted lines between the groups (torrents / members / info)
-#   - the same permissions as before (view_torrents, edit_torrents, view_users)
-#   - takes exactly the width of its column, colours from the theme
-#
 
 if (!$site_config["MEMBERSONLY"] || $CURUSER) {
 	begin_block(T_("NAVIGATION"));
