@@ -1,33 +1,11 @@
 <?php
-
 #================================#
-#       TorrentTrader 3.8.3      #
-#  http://torrenttrader.uk       #
+#       TorrentTrader 3.00       #
+#  http://www.torrenttrader.uk   #
 #--------------------------------#
 #       Created by M-Jay         #
-#       Modified by MicroMonkey, #
-#       Coco, Botanicar          #
+#       Modified by Botanicar    #
 #================================#
-#
-#  Changes (18.11.2026, Font Awesome round 2):
-#   - new look: avatar, statistics list and menu (classes from themes/default/ui.css)
-#   - default_avatar.png and images/lb-staffchat.png -> Font Awesome
-#   - <font> tags and "font: 12px Verdana" removed (no font definitions in code)
-#   - links to pages that do not exist on this site are shown only if the page exists
-#   - PHP 8.5: missing columns (seedbonus, reputation, seedtime) no longer give warnings
-#
-#  Changes (27.11.2026, side block look - ui.css section 20):
-#   - avatar in a coloured ring, name, class badge
-#   - uploaded / downloaded as two tiles, the other values as rows with icons
-#   - menu as buttons (icon, name, arrow); staff chat gets a red frame when
-#     there is a message
-#   - language and theme in rounded select fields with icons
-#
-#  Changes (27.11.2026, H&R / slots):
-#   - seed bonus shown with one decimal at most
-#   - new rows: download slots (used / allowed, backend/tt-slots.php) and
-#     Hit & Runs (red with a link to the snatch list when there are any)
-#
 
 // Fallback for old block functions
 if (!function_exists('begin_block')) {
