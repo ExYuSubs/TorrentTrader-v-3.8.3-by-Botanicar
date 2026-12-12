@@ -1,23 +1,11 @@
 <?php
 #================================#
-#       TorrentTrader 3.8.3      #
-#  __TT_SITENAME__ tracker - Donate block  #
+#       TorrentTrader 3.00       #
+#  http://www.torrenttrader.uk   #
+#--------------------------------#
+#       Created by M-Jay         #
+#       Modified by Botanicar    #
 #================================#
-#
-#  blocks/donate_block.php (26.11.2026)
-#   - pulsing heart, short text, monthly goal bar (DONATE_GOAL_AMOUNT)
-#   - own VIP status for donors
-#   - members: "PayPal" button posts straight to PayPal (amount is entered
-#     there, the payment is credited automatically), "Patreon" opens the
-#     Patreon page; guests get a link to donate.php (login first)
-#   - "All options" -> donate.php (tiers, rewards, donor list)
-#   Add it in Admin CP - Blocks (name: donate). Settings in backend/config.php.
-#
-#   Width: the side columns of the theme are table cells with automatic
-#   layout - a cell grows to the widest line of its content. ".dnb" has
-#   width:0 + min-width:100%, so the block never asks for more space and
-#   always takes exactly the width of its column; the text wraps.
-#
 
 if (!function_exists('tt_donation_paypal_ready'))
 	return; // backend/extras.php is missing - show nothing instead of an error
