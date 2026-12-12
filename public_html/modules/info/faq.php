@@ -8,13 +8,6 @@
 #       Modified by MicroMonkey, #
 #       Coco, Botanicar          #
 #================================#
-#
-#  Changes (18.11.2026, Font Awesome round 2):
-#   - images/faq/updated.png and images/faq/new.png -> coloured badges with an icon
-#   - contents: list with Font Awesome icons instead of nested <ul style=...>
-#   - every question is a card; "Top" link is a small button with an arrow
-#   - PHP 8.5: categories without questions and orphaned questions no longer give warnings
-#
 
 require_once("backend/functions.php");
 dbconn();
