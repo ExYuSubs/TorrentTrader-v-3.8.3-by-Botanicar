@@ -1,22 +1,11 @@
 <?php
 #================================#
-#       TorrentTrader 3.8.3      #
-#  http://torrenttrader.uk       #
+#       TorrentTrader 3.00       #
+#  http://www.torrenttrader.uk   #
 #--------------------------------#
 #       Created by M-Jay         #
 #       Modified by Botanicar    #
 #================================#
-#
-#  Changes (18.11.2026):
-#   - editor CSS/JS path scripts/ -> js/ (scripts/ was merged into js/; the old path gave 404)
-#   - messages through T_() (language file), comments in English
-#   - <font> in the site log replaced with <span>; no font definitions in the CSS
-#
-#  Emoji round (18.11.2026): the editor gets the emoji groups (data-smilies)
-#  and the picker style / script (smilies_css()) from backend/smilies.php
-#  Fonts (18.11.2026): loads the theme's theme.css too, so font and size are the
-#  same as on the rest of the site (before only the colour variables were loaded)
-#
 
 require_once("backend/functions.php");
 require_once("backend/smilies.php");
