@@ -1,22 +1,12 @@
 <?php
-
 #================================#
-#       TorrentTrader 3.8.3      #
-#  http://torrenttrader.uk       #
+#       TorrentTrader 3.00       #
+#  http://www.torrenttrader.uk   #
 #--------------------------------#
 #       Created by M-Jay         #
-#       Modified by MicroMonkey, #
-#       Coco, Botanicar          #
+#       Modified by Botanicar    #
 #================================#
-#
-#  Changes (18.11.2026, Font Awesome round 2):
-#   - result bars: images/poll/bar_left.gif, bar.gif, bar_right.gif -> CSS bars (ui.css)
-#   - options shown as clickable rows, texts through T_()
-#   - your own vote is marked (before, the poll row was read instead of your answer,
-#     so the "*" mark never appeared, and after sorting it pointed to the wrong option)
-#   - PHP 8.5: no "Undefined array key" warnings; choice is checked and cast to (int)
-#   - "Vote" is only handled when this form was sent (act=takepoll)
-#
+
 
 begin_block(T_("POLL"));
 
