@@ -9,21 +9,6 @@
 #       Coco, Botanicar          #
 #       Theme: default           #
 #================================#
-#
-#  Changes (27.11.2026):
-#   - two capsules left of the user menu (logged in members only):
-#     download slots (used red / allowed green) and seeding | downloading,
-#     from tt_header_capsules() in backend/extras.php (ui.css section 22)
-#   - new header: the PNG logo smaller (56 px high) on the left, info bar on
-#     the right (capsules, member chip with avatar and class, round buttons,
-#     unread PM badge, theme switch, logout)
-#   - navigation as one rounded bar that stays at the top while scrolling
-#     (position: sticky), current page highlighted, "Upload Torrent" as a
-#     button on the right; on small screens only the icons are shown
-#   - info bar moved 85 px away from the right edge (room for the page scroller)
-#   - snow effect in winter (backend/snow.php, tt_snow_footer())
-#   - ui.css?v=6 (new version, so Cloudflare loads the new file)
-#
 
 function_exists('T_') or die;
 
