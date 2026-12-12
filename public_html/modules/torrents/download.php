@@ -8,21 +8,6 @@
 #       Modified by MicroMonkey, #
 #       Coco, Botanicar          #
 #================================#
-#
-#  Changes (27.11.2026):
-#   - Hit & Run: a member with HNR_MAX or more Hit & Runs can not take the
-#     .torrent of a local torrent (external torrents and own uploads stay
-#     allowed); the page explains how to fix it, with a link to the snatch
-#     list and to the seed bonus shop
-#   - passkey login (RSS): only a 32 character passkey is accepted
-#   - error texts were in Bulgarian -> translated (tt_t, English fallback)
-#   - the file name in Content-Disposition is cleaned (no quotes / line breaks)
-#   - FIX: the browser showed the torrent as text - flush() sent the default
-#     text/html headers before the download headers; now all output buffers
-#     are dropped first and the headers are sent once (tt_dl_send_headers)
-#   - "Thanks before download" (backend/tt-thanks.php): without thanks the
-#     member is sent back to the torrent page; passkey (RSS) downloads are free
-#
 
 require_once("backend/functions.php");
 require_once("backend/tt-thanks.php");
