@@ -8,18 +8,6 @@
 #       Modified by MicroMonkey, #
 #       Coco, Botanicar          #
 #================================#
-#
-#  tags.php - list of BBCode tags with a test box (opens in a popup window
-#  from the BBCode editor: "More tags").
-#
-#  Changes (18.11.2026, Font Awesome round 2):
-#   - own <style> with fixed dark colours and font definitions removed; the page
-#     now loads the site theme (theme-themable.css, theme.css, ui.css) and follows
-#     the light / dark switch (same localStorage key "tt-theme" as the site)
-#   - example picture images/banner.jpg (did not exist) -> the site logo
-#   - all texts through tt_t() with English as the base
-#   - Font Awesome icons in the headings and on the button
-#
 
 require_once("backend/functions.php");
 dbconn(false);
