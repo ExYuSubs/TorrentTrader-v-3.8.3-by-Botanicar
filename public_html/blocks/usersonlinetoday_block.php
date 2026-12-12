@@ -1,24 +1,12 @@
 <?php
-
 #================================#
-#       TorrentTrader 3.8.3      #
-#  http://torrenttrader.uk       #
+#       TorrentTrader 3.00       #
+#  http://www.torrenttrader.uk   #
 #--------------------------------#
 #       Created by M-Jay         #
-#       Modified by MicroMonkey, #
-#       Coco, Botanicar          #
+#       Modified by Botanicar    #
 #================================#
-#
-#  This block shows the LATEST NEWS (the file name is old).
-#
-#  Changes (27.11.2026, side block look - ui.css sections 20 + 21):
-#   - the old Dynamic Drive marquee script (white background, timers) is
-#     replaced by a small CSS animation: with more than 3 news the list
-#     scrolls slowly, stops under the mouse and does not move at all for
-#     visitors who turned animations off (prefers-reduced-motion)
-#   - every news item: date badge (day / month), title, number of comments
-#   - titles escaped (XSS), ids cast to int
-#
+
 
 if ($site_config['NEWSON']) { // news turned on?
 	begin_block(T_("LATEST_NEWS"));
