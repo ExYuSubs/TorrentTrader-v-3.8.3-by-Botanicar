@@ -1,23 +1,11 @@
 <?php
 #================================#
-#       TorrentTrader 3.8.3      #
-#  http://torrenttrader.uk       #
+#       TorrentTrader 3.00       #
+#  http://www.torrenttrader.uk   #
 #--------------------------------#
 #       Created by M-Jay         #
-#       Modified by MicroMonkey, #
-#       Coco, Botanicar          #
-#  Rewritten for PHP 8.x (2026)  #
+#       Modified by Botanicar    #
 #================================#
-#
-#  Changes (18.11.2026, Font Awesome round 2):
-#   - own dark colours (they ignored the light theme) -> theme colours via ui.css
-#   - images/default_avatar.gif (did not exist) -> avatar with a Font Awesome user icon
-#   - upload icon (inline SVG) -> Font Awesome; <font color=red> -> notice box
-#   - all texts through tt_t() with English as the base (they were in Bosnian
-#     directly in the code); comments in English
-#   - account menu (tt_account_menu) on top of the page
-#   - the picture processing itself is unchanged
-#
 
 require_once("backend/functions.php");
 dbconn();
