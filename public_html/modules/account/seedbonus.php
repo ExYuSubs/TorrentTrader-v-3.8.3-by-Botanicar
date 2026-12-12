@@ -1,24 +1,11 @@
 <?php
-
 #================================#
-#       TorrentTrader 3.8.3      #
-#  __TT_SITENAME__ tracker - Seed bonus    #
+#       TorrentTrader 3.00       #
+#  http://www.torrenttrader.uk   #
+#--------------------------------#
+#       Created by M-Jay         #
+#       Modified by Botanicar    #
 #================================#
-#
-#  modules/account/seedbonus.php - seed bonus shop (27.11.2026)
-#   - points come from announce.php (1 point per seeded hour and torrent,
-#     double for rare torrents, at most BONUS_MAX_TORRENTS at a time)
-#   - shop: upload, invite, personal freeleech 24 h, remove a Hit & Run,
-#     VIP 7 days, custom title, gift points to another member
-#   - every purchase runs under a database lock and takes the points with
-#     one conditional UPDATE, so points can never be spent twice
-#     (double click, two tabs)
-#   - invites: limited per period, only for members that meet the
-#     conditions, and not when members invited earlier were banned / warned
-#     or are blocked because of Hit & Runs
-#   - history in the table bonus_log (sql/tracker_hnr_bonus_install.sql)
-#   - staff from class BONUS_VIEW_OTHERS_CLASS (default 6) can look at the
-#     page of another member with ?id=<user id> (read only)
 #
 #  Settings (config.php, defaults in brackets):
 #   BONUS_PRICE_UP1 (100), BONUS_PRICE_UP10 (900), BONUS_PRICE_INVITE (500),
