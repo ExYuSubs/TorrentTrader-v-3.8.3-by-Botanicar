@@ -1,55 +1,11 @@
 <?php
-
 #================================#
-#       TorrentTrader 3.8.3      #
-#  http://torrenttrader.uk       #
+#       TorrentTrader 3.00       #
+#  http://www.torrenttrader.uk   #
 #--------------------------------#
 #       Created by M-Jay         #
-#       Modified by MicroMonkey, #
-#       Coco, Botanicar          #
+#       Modified by Botanicar    #
 #================================#
-
-#
-#  backend/functions.php - all core functions of the site.
-#
-#  28.11.2026: dbconn() calls tt_install_guard() - the site is closed while install.php
-#  is in the web folder (and goes to the installer before the installation).
-#  28.11.2026: stdhead() calls tt_blocks_scope() (backend/extras.php) - the
-#  side blocks are shown only on the pages chosen in Site settings.
-#
-#  Reorganised on 18.11.2026: the functions are grouped by topic and every
-#  function has a short English description. The code of the functions is
-#  unchanged - only the order in the file and the comments are new.
-#
-#  Font Awesome round 2 (18.11.2026): images in class_user(), format_comment()
-#  (spoilers, censored words), torrenttable(), commenttable() and ratingpic()
-#  are now Font Awesome icons; new section 11 with interface helpers.
-#
-#  Emoji round (18.11.2026): format_comment() shows smilies as emoji through
-#  smilies_render() from backend/smilies.php (was: images/smilies/*.gif).
-#
-#  Security / multi-language round (25.11.2026):
-#   - getip(): proxy headers (Cloudflare / X-Forwarded-For) are trusted only
-#     when the request really comes from Cloudflare or from a local proxy
-#     (before: anybody could fake an IP with one header and dodge IP bans)
-#   - IP bans: correct IPv4 + IPv6 range check (IPv6 check was broken)
-#   - class_user(): SQL injection + XSS fixed, one query per name per page
-#   - torrenttable(): torrent name / category / TMDB data escaped (stored XSS)
-#   - deletetorrent(): bug that overwrote $site_config["torrent_dir"] fixed,
-#     works without the removed image1/image2 columns
-#   - torrent_scrape_url(): only http/https/udp scrape URLs (SSRF, file://)
-#   - tt_safe_redirect_url(): also blocks /\evil.com and other scheme tricks
-#   - is_valid_id() strict, validemail() returns true/false, mksecret() uses
-#     a cryptographic random generator
-#   - NEW section 12: CSRF tokens (added automatically to every POST form),
-#     safe HTML for logs, IP/CIDR helpers, safe remote URL check
-#   - visible phrases go through tt_t() (English fallback, keys in languages/)
-#
-#  26.11.2026: torrent name cell without nowrap (long names wrap).
-#  27.11.2026: torrenttable() shows the "x2" badge of double upload torrents
-#              (tt_doubleup_badge() in backend/extras.php); dbconn() loads the
-#              settings of Admin CP -> Site settings (tt_settings_apply()).
-#
 #  Contents:
 #     0. Setup (error level, time zone, config / database / cache / language files)
 #     1. DATABASE
