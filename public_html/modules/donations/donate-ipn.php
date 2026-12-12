@@ -1,23 +1,11 @@
 <?php
-
 #================================#
-#       TorrentTrader 3.8.3      #
-#  __TT_SITENAME__ tracker - PayPal IPN    #
+#       TorrentTrader 3.00       #
+#  http://www.torrenttrader.uk   #
+#--------------------------------#
+#       Created by M-Jay         #
+#       Modified by Botanicar    #
 #================================#
-#
-#  modules/donations/donate-ipn.php - PayPal Instant Payment Notification (25.11.2026)
-#  PayPal calls this address after every payment (see Admin CP -> Donations -> Setup).
-#
-#  Checks before anything is saved:
-#   1. the message is sent back to PayPal and must come back as "VERIFIED"
-#      (nobody can fake a payment by calling this URL)
-#   2. the receiver must be our PayPal e-mail (PAYPAL_EMAIL)
-#   3. currency must be DONATE_CURRENCY
-#   4. txn_id is unique - a repeated notification is ignored
-#   5. the member comes from the signed "custom" field (or the payer e-mail)
-#  Refunds / reversals mark the original payment as refunded (rewards are
-#  not taken back automatically - the staff sees it in the list).
-#
 
 require_once("backend/functions.php");
 dbconn();
