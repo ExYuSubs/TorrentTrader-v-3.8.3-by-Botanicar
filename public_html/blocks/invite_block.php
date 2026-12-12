@@ -1,18 +1,11 @@
 <?php
-
 #================================#
-#       TorrentTrader 3.8.3      #
-#  http://torrenttrader.uk       #
+#       TorrentTrader 3.00       #
+#  http://www.torrenttrader.uk   #
 #--------------------------------#
 #       Created by M-Jay         #
-#       Modified by MicroMonkey, #
-#       Coco, Botanicar          #
+#       Modified by Botanicar    #
 #================================#
-#
-#  Changes (27.11.2026, side block look - ui.css section 20):
-#   - pulsing envelope in a ring, the number of invites big in the middle,
-#     "Send an invite" button (only when there are invites left)
-#
 
 if ((!empty($site_config["INVITEONLY"]) || !empty($site_config["ENABLEINVITES"])) && !empty($CURUSER) && isset($CURUSER["invites"])) {
 	$invites = (int)$CURUSER["invites"];
