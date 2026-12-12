@@ -1,22 +1,11 @@
 <?php
-
 #================================#
-#       TorrentTrader 3.8.3      #
-#  http://torrenttrader.uk       #
+#       TorrentTrader 3.00       #
+#  http://www.torrenttrader.uk   #
 #--------------------------------#
 #       Created by M-Jay         #
-#       Modified by MicroMonkey, #
-#       Coco, Botanicar          #
+#       Modified by Botanicar    #
 #================================#
-#
-#  Changes (27.11.2026, side block look - ui.css sections 20 + 21):
-#   - every torrent as a row: pulsing seed icon, name on one line,
-#     pills for leechers and size
-#   - only local torrents (external torrents can not be seeded through
-#     this tracker); SEEDWANTED_EXTERNAL = true in config.php shows them too
-#   - note that seeding a torrent with few seeders gives more bonus points
-#   - names escaped (XSS), ids cast to int
-#
 
 if (!$site_config["MEMBERSONLY"] || $CURUSER) {
 	begin_block(T_("SEEDERS_WANTED"));
