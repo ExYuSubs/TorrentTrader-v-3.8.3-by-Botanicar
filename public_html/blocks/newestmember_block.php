@@ -1,20 +1,11 @@
 <?php
-
 #================================#
-#       TorrentTrader 3.8.3      #
-#  http://torrenttrader.uk       #
+#       TorrentTrader 3.00       #
+#  http://www.torrenttrader.uk   #
 #--------------------------------#
 #       Created by M-Jay         #
-#       Modified by MicroMonkey, #
-#       Coco, Botanicar          #
+#       Modified by Botanicar    #
 #================================#
-#
-#  Changes (27.11.2026, side block look - ui.css sections 20 + 21):
-#   - every new member as a row: avatar, name in the class colour,
-#     "joined ... ago" and the country flag is left out (fewer queries)
-#   - user names escaped (XSS), ids cast to int
-#   - link to the member list when that page exists
-#
 
 if (!$site_config["MEMBERSONLY"] || $CURUSER) {
 
