@@ -6,18 +6,6 @@
 #       Created by M-Jay         #
 #       Modified by Botanicar    #
 #================================#
-#
-#  Changes (18.11.2026, Font Awesome round 2):
-#   - display_errors was switched on (errors were shown to visitors) - removed
-#   - delete link sent the TORRENT id as bookmarkid -> now sends the bookmark id
-#     (takedelbookmark.php is part of this round and accepts both)
-#   - flaticon icons (the font is not loaded) and sticky.gif / free.gif / rosub.gif
-#     (did not exist) -> Font Awesome
-#   - category: same Font Awesome icon as in the torrent list (get_category_icon)
-#   - new look: table, empty state and account menu (ui.css, tt_account_menu)
-#   - unused queries removed (poster lookup per row), <font> tags removed
-#   - PHP 8.5: $x, sticky, rosub, genre and page were undefined - fixed
-#
 
 require_once("backend/functions.php");
 dbconn(false);
