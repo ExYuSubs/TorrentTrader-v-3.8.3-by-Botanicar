@@ -1,20 +1,11 @@
 <?php
-
 #================================#
-#       TorrentTrader 3.8.3      #
-#  http://torrenttrader.uk       #
+#       TorrentTrader 3.00       #
+#  http://www.torrenttrader.uk   #
 #--------------------------------#
 #       Created by M-Jay         #
-#       Modified by MicroMonkey, #
-#       Coco, Botanicar          #
+#       Modified by Botanicar    #
 #================================#
-#
-#  Changes (27.11.2026, side block look - ui.css section 20):
-#   - search field with a magnifier, rounded select fields with icons,
-#     big search button, link to the full search page
-#   - the chosen values (category, dead, external) stay selected
-#   - PHP 8.5: no warning when "cat" is not in the address
-#
 
 if (!$site_config["MEMBERSONLY"] || $CURUSER) {
 	begin_block(T_("SEARCH"));
