@@ -9,13 +9,6 @@
 #      show its content)         #
 #  PHP 8.1 - 8.5                 #
 #================================#
-#
-#  Changes (27.11.2026):
-#   - thanks check through backend/tt-thanks.php (tracker version, table thanks);
-#     download.php checks the same, so a direct link can not skip it
-#   - comments in English
-#   - TT_DL_WRAPPER tells download.php that this wrapper sends the headers
-#
 
 require_once("backend/functions.php");
 require_once("backend/tt-thanks.php");
