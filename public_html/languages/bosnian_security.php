@@ -1,16 +1,11 @@
 <?php
-#
-#  languages/bosnian_security.php - Bosnian
-#
-#  New phrases for admincp.php, blocks-edit.php, admin-modtasks.php and
-#  backend/functions.php (security / multi-language round, 25.11.2026).
-#
-#  Add this ONE line at the END of your Bosnian language file:
-#      include __DIR__ . '/bosnian_security.php';
-#
-#  $LANG += array(...) only ADDS keys that do not exist yet - your own
-#  translations in the main language file are never overwritten.
-#
+#================================#
+#       TorrentTrader 3.00       #
+#  http://www.torrenttrader.uk   #
+#--------------------------------#
+#       Created by M-Jay         #
+#       Modified by Botanicar    #
+#================================#
 
 if (!isset($LANG) || !is_array($LANG)) $LANG = array();
 
