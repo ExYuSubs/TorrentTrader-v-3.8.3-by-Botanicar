@@ -1,34 +1,11 @@
 <?php
-
 #================================#
-#       TorrentTrader 3.8.3      #
-#  http://torrenttrader.uk       #
+#       TorrentTrader 3.00       #
+#  http://www.torrenttrader.uk   #
 #--------------------------------#
 #       Created by M-Jay         #
-#       Modified by MicroMonkey, #
-#       Coco, Botanicar          #
+#       Modified by Botanicar    #
 #================================#
-#
-#  Changes (18.11.2026, Font Awesome round 2):
-#   - new look: profile header with avatar, statistic tiles and cards (ui.css)
-#   - images/default_avatar.png -> avatar with a Font Awesome user icon
-#   - SECURITY: the staff form showed the password HASH in the password field
-#     (value="$user[password]") - the field is now empty; type a new password
-#     and tick "Change password" to change it (the form will not send an empty
-#     password when the box is ticked)
-#   - stdhead() was called twice (two page headers) - fixed
-#   - team name went through sqlesc() and was shown with quotes -> htmlspecialchars()
-#   - ratio shown with 2 decimals; average daily up/down no longer divides by zero
-#   - staff form fields escaped (title, e-mail, IP); "Forum Posts" through tt_t()
-#   - PHP 8.5: $country undefined when the country is not set - fixed
-#
-#  Changes (27.11.2026, seed bonus / Hit & Run / download slots):
-#   - statistics: seed bonus points, Hit & Runs and download slots
-#     (shown to the member himself and to staff)
-#   - staff form: download slots of the member - by the rules (class +
-#     earned slots), no limit, or a fixed number (SLOTS_EDIT_CLASS, default 5)
-#     saved by admin-modtasks.php
-#
 
 require_once("backend/functions.php");
 dbconn();
