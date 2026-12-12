@@ -1,18 +1,11 @@
 <?php
-
 #================================#
-#       TorrentTrader 3.8.3      #
-#  __TT_SITENAME__ tracker - Inactive users#
+#       TorrentTrader 3.00       #
+#  http://www.torrenttrader.uk   #
+#--------------------------------#
+#       Created by M-Jay         #
+#       Modified by Botanicar    #
 #================================#
-#
-#  modules/admin/inactiveusers.php - inactive members (25.11.2026)
-#   - list of members that did not visit the site for X days (filter by days and class)
-#   - for the selected ones: send a reminder e-mail, disable, delete
-#   - only members of a LOWER class than yours can be changed
-#   - automatic reminders / disabling: INACTIVE_AUTO_MAIL and
-#     INACTIVE_AUTO_DISABLE_DAYS in config.php (run by the maintenance)
-#   - access: class INACTIVE_CLASS (config.php, default 8)
-#
 
 require_once("backend/functions.php");
 dbconn();
