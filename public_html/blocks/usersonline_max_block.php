@@ -1,22 +1,12 @@
 <?php
-
 #================================#
-#       TorrentTrader 3.8.3      #
-#  http://torrenttrader.uk       #
+#       TorrentTrader 3.00       #
+#  http://www.torrenttrader.uk   #
 #--------------------------------#
 #       Created by M-Jay         #
-#       Modified by MicroMonkey, #
-#       Coco, Botanicar          #
+#       Modified by Botanicar    #
 #================================#
-#
-#  Changes (27.11.2026, side block look - ui.css sections 20 + 21):
-#   - "Online now": members active in the last ONLINE_NOW_MINUTES minutes
-#     (config.php, default 15); before it showed the last 24 hours, the
-#     same as the "online today" block
-#   - record of members online at the same time (with the date), kept in
-#     the cache folder (online_record.json)
-#   - avatars + names, user names escaped (XSS), cached for 60 seconds
-#
+
 
 if ($CURUSER) {
 	begin_block(T_("ONLINE_USERS"));
