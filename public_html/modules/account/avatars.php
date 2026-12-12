@@ -1,19 +1,11 @@
 <?php
 #================================#
-#       TorrentTrader 3.8.3      #
+#       TorrentTrader 3.00       #
 #  http://www.torrenttrader.uk   #
 #--------------------------------#
 #       Created by M-Jay         #
 #       Modified by Botanicar    #
 #================================#
-#
-#  Changes (18.11.2026, Font Awesome round 2):
-#   - security() does not exist on this site -> Fatal error, the page did not open. Removed.
-#   - the rights check now runs before stdhead() (no half-printed page)
-#   - own dark colours (they ignored the light theme) -> theme colours via ui.css
-#   - images/default_avatar.gif (did not exist) -> avatar with a Font Awesome user icon
-#   - texts through T_() / tt_t() with English as the base, comments in English
-#
 
 require_once("backend/functions.php");
 dbconn(false);
