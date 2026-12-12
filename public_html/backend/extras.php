@@ -1,21 +1,11 @@
 <?php
-
 #================================#
-#       TorrentTrader 3.8.3      #
-#  __TT_SITENAME__ tracker - extras        #
+#       TorrentTrader 3.00       #
+#  http://www.torrenttrader.uk   #
+#--------------------------------#
+#       Created by M-Jay         #
+#       Modified by Botanicar    #
 #================================#
-#
-#  backend/extras.php - shared code of the new systems (25.11.2026):
-#     1. small helpers (settings, columns, PM, admin layout)
-#     2. donations (PayPal / Patreon / manual) and donor VIP
-#     3. announcements (safe HTML + popup for members)
-#     4. maintenance: VIP end, personal freeleech end, timed freeleech,
-#        freeleech events, inactive users (runs from autoclean())
-#
-#  Loaded automatically by backend/functions.php. All settings are read
-#  from backend/config.php ($site_config) - see config.php_ADD_THESE_LINES.txt.
-#  All phrases go through tt_t() (English fallback, keys in languages/).
-#
 
 if (defined('TT_EXTRAS_LOADED'))
 	return;
