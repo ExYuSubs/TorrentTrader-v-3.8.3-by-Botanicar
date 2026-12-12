@@ -8,31 +8,6 @@
 #       Modified by MicroMonkey, #
 #       Coco, Botanicar          #
 #================================#
-#
-#  torrents-details.php - torrent details page
-#
-#  28.11.2026, new look (version 2):
-#   - hero header: poster, blurred poster background, title, category /
-#     language / size, rating capsules (IMDb, TMDB, Rotten Tomatoes,
-#     Metacritic), seeders / leechers / completed, health, all buttons
-#     (thanks, download, freeleech, x2, update stats, report, edit)
-#   - pill tabs; only the open tab is built (the IMDb / trailer lookups ran
-#     on every page view before, now only when that tab is opened)
-#   - details: information tiles, info hash with a copy button, the
-#     description in a box with a fixed height and its own scroll bar
-#   - broken letters in old descriptions ("pustolovÅ¡Äina") are repaired when
-#     shown (tt_unmojibake in backend/extras.php); text-repair.php repairs the
-#     database for good
-#   - IMDb tab: facts, plot, cast with photos; trailer 16:9; posters gallery;
-#     ratings / trackers / NFO / files / peers as cards and modern tables
-#   - security: rating and comment forms need POST + CSRF token; IMDb / TMDB
-#     data, names of peers and links are escaped (external data could carry
-#     HTML); the IMDb link must be http(s)
-#   - all texts through tt_t() (English / Bosnian)
-#
-#  Earlier changes (kept): Font Awesome health / stars / file icons (18.11.),
-#  thanks before download with toast (27.11.), H&R / slots / x2 line (27.11.).
-#
 
 require_once("backend/functions.php");
 require_once("backend/BDecode.php");
