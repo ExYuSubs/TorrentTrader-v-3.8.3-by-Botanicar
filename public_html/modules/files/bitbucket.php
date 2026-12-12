@@ -6,20 +6,6 @@
 #       Created by M-Jay         #
 #       Modified by Botanicar    #
 #================================#
-#
-#  Fixes (18.11.2026):
-#   - Division by zero (line 182): MAX_BITBUCKET_SIZE_* was not in config.php -> fallback values
-#   - ini_set('display_errors') removed (errors were shown to visitors)
-#   - $_GET["delete"] / $_GET["sure"] without warnings, all IDs (int), file name basename()
-#   - menu links are shown only if the page exists (snatched, debts, seedbonus, friends do not exist)
-#   - flaticon icons, picture from freepik.com and images/delsub.png (did not exist) -> Font Awesome
-#   - no font-size / font definitions in the code (the look comes from the theme)
-#
-#  Changes (18.11.2026, Font Awesome round 2):
-#   - account menu: after the move into modules/ the old is_file("account.php")
-#     check found no page any more, so the menu was empty -> tt_account_menu()
-#     (it reads core/routes.php); "Change password" / "Your torrents" links fixed
-#
 
 require_once("backend/functions.php");
 dbconn();
