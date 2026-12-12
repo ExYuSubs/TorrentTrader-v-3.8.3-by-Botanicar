@@ -1,40 +1,13 @@
-<?php defined('ROOT_DIR') || define('ROOT_DIR', dirname(__DIR__, 2));
+<?php 
+defined('ROOT_DIR') || define('ROOT_DIR', dirname(__DIR__, 2));
 
 #================================#
-#       TorrentTrader 3.8.3      #
-#  http://torrenttrader.uk       #
+#       TorrentTrader 3.00       #
+#  http://www.torrenttrader.uk   #
 #--------------------------------#
 #       Created by M-Jay         #
-#       Modified by MicroMonkey, #
-#       Coco, Botanicar          #
+#       Modified by Botanicar    #
 #================================#
-#
-#  Security / multi-language round (25.11.2026):
-#   - ACCESS: every action has a minimum user class ($ACP_ACL below, can be
-#     changed in config.php with $site_config['ADMINCP_ACL']). Before, every
-#     staff member with control_panel=yes could open EVERY action by typing
-#     the URL (e.g. an Uploader could edit user groups and give himself rights).
-#   - CSRF: every POST and every link that changes data (delete, clear,
-#     force clean...) needs the csrf_token (backend/functions.php, tt_csrf_*)
-#   - SQL injection fixed: groups update, news add/edit, categories, seedbonus
-#     (extract($_POST) could overwrite any variable), invites, theme add ...
-#   - XSS fixed: torrent names, search words, SQL error log, site log,
-#     report subjects, user search "referer", pager links of the user search
-#   - staff can disable / delete / warn only members of a LOWER class
-#   - forum delete removed posts of the wrong topic (data loss) - fixed
-#   - rules editor never saved (wrong save flag) - fixed
-#   - theme folder name is checked (it is used in require_once)
-#   - Camelot Mailer folder gets an .htaccess (the address list was public)
-#   - all phrases go through T_() / tt_t() (English fallback, keys in languages/)
-#
-#  27.11.2026: Owner panel - new link "Site settings" (site-settings.php).
-#  28.11.2026: Owner panel - new link "Text repair" (text-repair.php).
-#  28.11.2026: every admincp.php?action=... page has a "Back to Admin CP" button at the top;
-#              the full icon menu is shown only on the start page of the panel.
-#  28.11.2026: Peers list - new look; the Peer-ID shows the client and its version
-#              ("-UT2210-" = µTorrent 2.2.1), the random bytes as short hex (no more   signs).
-#  28.11.2026: "Forum manager" opens the new forum-manager.php (forum v2) when it is installed.
-#
 
 require_once ("backend/functions.php");
 require_once ("backend/bbcode.php");
