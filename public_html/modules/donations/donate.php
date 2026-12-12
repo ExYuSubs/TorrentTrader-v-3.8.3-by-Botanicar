@@ -1,29 +1,11 @@
 <?php
-
 #================================#
-#       TorrentTrader 3.8.3      #
-#  __TT_SITENAME__ tracker - Donate        #
+#       TorrentTrader 3.00       #
+#  http://www.torrenttrader.uk   #
+#--------------------------------#
+#       Created by M-Jay         #
+#       Modified by Botanicar    #
 #================================#
-#
-#  modules/donations/donate.php - donation page for members (25.11.2026)
-#   - monthly goal, tiers with their rewards, own donor status
-#   - PayPal button (the user id is signed in "custom", so a payment can
-#     only be credited to the member who started it)
-#   - Patreon link + the member can enter his Patreon e-mail, so monthly
-#     Patreon payments are matched automatically
-#   - public donor list (only members who allowed it)
-#   - 26.11.2026: "quick donation" card on top with two big buttons
-#     (PayPal: the amount is entered on PayPal / Patreon: opens the page),
-#     notice for staff when PayPal / Patreon is not set up yet, notice for
-#     members when no payment method is available; anchors #paypal and
-#     #patreon for the donate block
-#   - 26.11.2026: new look - icons centred in a coloured ring (tier colour),
-#     price under the name, reward rows separated by dotted lines, stat
-#     tiles with icons, settings rows and donor list in the same style.
-#     All colours come from the theme variables (dark / light), only the
-#     tier colours and the PayPal / Patreon brand colours are fixed.
-#   Settings: backend/config.php (PAYPAL_*, PATREON_*, DONATE_*).
-#
 
 require_once("backend/functions.php");
 dbconn();
