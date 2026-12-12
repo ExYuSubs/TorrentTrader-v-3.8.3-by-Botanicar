@@ -1,29 +1,11 @@
 <?php
-
 #================================#
-#       TorrentTrader 3.8.3      #
-#  http://torrenttrader.uk       #
+#       TorrentTrader 3.00       #
+#  http://www.torrenttrader.uk   #
 #--------------------------------#
 #       Created by M-Jay         #
-#       Modified by MicroMonkey, #
-#       Coco, Botanicar          #
+#       Modified by Botanicar    #
 #================================#
-#
-#  Changes (18.11.2026, Font Awesome round 2):
-#   - images/imdb/no-poster.png and images/nocover.jpg did not exist -> a small
-#     built-in SVG placeholder (TTIMDB::PLACEHOLDER), no image file needed
-#   - PHP 8.5: curl_close() is deprecated (it does nothing since PHP 8.0) -> removed
-#   - renderStars10(): <small> -> <span class="rating-max"> (look in ui.css)
-#   - comments in English
-#
-#  Changes (18.11.2026, installer round):
-#   - the OMDb, TMDb and YouTube API keys were written in this file. They now come
-#     from backend/config.php ($site_config['OMDB_API_KEY'], ['TMDB_API_KEY'],
-#     ['YOUTUBE_API_KEY']), so the file can be copied to another site without keys.
-#     An empty key simply means: no data from that service.
-#   - key() also reads backend/config.php directly when $site_config is not
-#     visible as a global (live site: config loaded inside the router).
-#
 
 class TTIMDB
 {
