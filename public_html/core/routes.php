@@ -1,6 +1,12 @@
 <?php
-// GENERATED AUTOMATICALLY (tracker_reorg.sh) - do not edit by hand
-// page name => file (relative to the site root)
+#================================#
+#       TorrentTrader 3.00       #
+#  http://www.torrenttrader.uk   #
+#--------------------------------#
+#       Created by M-Jay         #
+#       Modified by Botanicar    #
+#================================#
+
 return array(
     'account-ce' => 'modules/account/account-ce.php',
     'account-confirm-ok' => 'modules/account/account-confirm-ok.php',
