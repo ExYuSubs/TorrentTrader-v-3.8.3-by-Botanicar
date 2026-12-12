@@ -1,34 +1,11 @@
 <?php
-
 #================================#
-#       TorrentTrader 3.8.3      #
-#  http://torrenttrader.uk       #
+#       TorrentTrader 3.00       #
+#  http://www.torrenttrader.uk   #
 #--------------------------------#
 #       Created by M-Jay         #
-#       Modified by MicroMonkey, #
-#       Coco, Botanicar          #
+#       Modified by Botanicar    #
 #================================#
-#
-#  Security / multi-language round (25.11.2026):
-#   - CSRF: every action needs the csrf_token of the logged in staff member
-#     (the forms on account-details.php get it automatically, see
-#     tt_csrf_ob_filter() in backend/functions.php)
-#   - rank check: staff can edit / warn / delete ONLY users of a LOWER class.
-#     Before, a Moderator could change the e-mail and password of the Owner
-#     (account takeover) and promote anybody to any class, even above himself.
-#   - a new class must exist and must be lower than your own class
-#   - avatar check: only http(s) addresses on public servers (SSRF: file://,
-#     phar://, localhost and the internal network were possible before)
-#   - new password: minimum length from config.php (ADMIN_PASSWORD_MIN_LENGTH)
-#   - all phrases through T_() / tt_t() (English fallback, keys in languages/)
-#
-#  Changes (27.11.2026, download slots):
-#   - edituser saves the download slots of the member from the staff form on
-#     account-details.php: by the rules (NULL), no limit (0) or a fixed number;
-#     only staff from class SLOTS_EDIT_CLASS (default 5), only when the slot
-#     columns exist (sql/tracker_slots_x2_install.sql); the change is logged
-#     and the member gets a PM
-#
 
 require_once("backend/functions.php");
 dbconn();
