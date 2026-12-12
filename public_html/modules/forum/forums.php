@@ -7,46 +7,6 @@
 #       Modified by MicroMonkey, #
 #       Coco, Botanicar          #
 #================================#
-#
-#  modules/forum/forums.php - forum, version 2 (28.11.2026), part 1 of 3
-#
-#  New look (XenForo-like): category blocks with forum icons, sub-forums,
-#  thread prefixes, user cards beside every post, side column with forum
-#  statistics, members online and the latest posts. Everything (CSS, editor
-#  JavaScript) is in this file; colours come from the site theme
-#  (dark and light mode).
-#
-#  Security (compared with the old file):
-#   - EVERY action that changes data is a POST with the site CSRF token
-#     (tt_csrf_require); before, lock / sticky / catch-up were plain links
-#   - read access is checked everywhere a post can be reached: topic view,
-#     "go to post", quote, search, unread list, latest posts, preview of a
-#     quote - a member never sees posts of a forum his class can not read
-#   - write access: class (minclasswrite), not forum-banned, topic not
-#     locked (staff can still answer)
-#   - flood protection: FORUM_POST_INTERVAL seconds between two posts
-#   - BBCode through format_comment() (escapes everything first) plus the
-#     forum tags; every link / picture address that is not http(s), a site
-#     path or an anchor is removed (no javascript: or data:)
-#   - deleting is "soft": a deleted post or topic is hidden, staff can see
-#     and restore it; only staff with delete_forum can remove a topic for
-#     good; every moderator action is written to the site log
-#   - every edit keeps the old text (forum_post_history), staff and the
-#     author can look at the history
-#   - all ids are cast to int, all text goes through sqlesc() / tt_h()
-#
-#  Needs: sql/forum_v2_install.sql (new columns and tables). Settings in
-#  config.php (defaults in brackets): FORUM_TOPICS_PER_PAGE (20),
-#  FORUM_POSTS_PER_PAGE (15), FORUM_POST_INTERVAL (15), FORUM_MAX_SUBJECT
-#  (100), FORUM_MAX_BODY (65000), FORUM_EDIT_MINUTES (0 = authors can always
-#  edit), FORUM_UNREAD_DAYS (30), FORUM_ONLINE_MINUTES (15)
-#
-#  Part 2 (sql/forum_v2_part2.sql): reactions, watched topics, alerts (bell),
-#  @mentions, multi-quote, best answer.
-#  Part 3: inline moderation - tick topics (move, merge, lock, stick, delete,
-#  restore) or posts (split into a new topic, move to another topic, delete,
-#  restore); forum administration in modules/admin/forum-manager.php.
-#
 
 require_once("backend/functions.php");
 if (is_file("backend/smilies.php"))
