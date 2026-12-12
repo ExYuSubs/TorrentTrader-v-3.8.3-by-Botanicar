@@ -1,10 +1,11 @@
 <?php
-#
-#  languages/bosnian_forum.php - forum v2 phrases (Bosnian), parts 1-3
-#  Loaded automatically by modules/forum/forums.php and
-#  modules/admin/forum-manager.php (no include line needed).
-#  Returns an array; keys that already exist in $LANG are not overwritten.
-#
+#================================#
+#       TorrentTrader 3.00       #
+#  http://www.torrenttrader.uk   #
+#--------------------------------#
+#       Created by M-Jay         #
+#       Modified by Botanicar    #
+#================================#
 
 return array(
 	'FM_ADD'                 => 'Dodaj',
