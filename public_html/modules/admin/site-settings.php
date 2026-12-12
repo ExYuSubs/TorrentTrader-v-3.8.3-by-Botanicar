@@ -1,30 +1,11 @@
 <?php
-
 #================================#
-#       TorrentTrader 3.8.3      #
-#  __TT_SITENAME__ tracker - Site settings #
+#       TorrentTrader 3.00       #
+#  http://www.torrenttrader.uk   #
+#--------------------------------#
+#       Created by M-Jay         #
+#       Modified by Botanicar    #
 #================================#
-#
-#  modules/admin/site-settings.php - settings from the admin panel (27.11.2026)
-#   - change some settings of config.php here: download slots, Hit & Run,
-#     seed bonus and shop prices, invites, class colours, x2 / freeleech /
-#     thanks, side blocks
-#   - config.php stays the base; a value changed here is stored in the table
-#     site_settings and overrides config.php (label "panel"); the reset button
-#     takes the config.php value back
-#   - ONLY the keys of tt_settings_schema() (backend/extras.php, section 10)
-#     can be stored, every value is checked (numbers within limits, colours
-#     only #rrggbb); API keys, payment secrets, database and paths are never
-#     shown or stored here
-#   - access: class SITE_SETTINGS_CLASS (config.php only, default 7),
-#     CSRF token, every change goes to the site log
-#   - needs sql/tracker_site_settings_install.sql
-#   - 27.11.2026 (later): number fields with own - / + buttons (the browser
-#     arrows were glued to the digits), source badges line up on every row,
-#     class table tidied (label, badge and hint)
-#   - 28.11.2026: Blocks tab - where the side blocks are shown (BLOCKS_SHOW,
-#     BLOCKS_PAGES with the new field type "pages"), left / right column on / off
-#
 
 require_once("backend/functions.php");
 dbconn();
