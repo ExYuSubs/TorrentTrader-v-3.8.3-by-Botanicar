@@ -6,12 +6,7 @@
 #       Created by M-Jay         #
 #       Modified by Botanicar    #
 #================================#
-#
-#  Changes (27.11.2026):
-#   - double upload "x2" can be set at once while uploading (staff with
-#     edit_torrents, or class DOUBLEUP_SET_CLASS and higher), for ever or
-#     for X days - tt_doubleup_*() in backend/extras.php, section 8
-#
+
 
 require_once("backend/functions.php");
 dbconn();
