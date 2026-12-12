@@ -1,13 +1,11 @@
 <?php
-#===============================================================#
-#  Bosanski jezicki fajl                                	#
-#---------------------------------------------------------------#
-#  TorrentTrader v3.x                                   	#
-#  http://www.torrenttrader.uk                         		#
-#---------------------------------------------------------------#
-#  Last Changed: 2022-11-30 by M-Jay                    	#
-#  Contributors: M-Jay, SpiritBlue,STorrents2020,Botanicar	#
-#===============================================================#
+#================================#
+#       TorrentTrader 3.00       #
+#  http://www.torrenttrader.uk   #
+#--------------------------------#
+#       Created by M-Jay         #
+#       Modified by Botanicar    #
+#================================#
 
 $LANG = array();
 
