@@ -1,15 +1,11 @@
 <?php
-/**
- * ITSE Camelot Mailer
- * Kompatibilno sa PHP 8.1 - 8.5+
- *
- * Tok rada:
- *   GET  -> pregled (primaoci, posiljalac, naslov, preview poruke) + dugme "Send"
- *   POST -> slanje u serijama uz live progres
- *
- * Pristup je dozvoljen samo korisnicima sa pravom control_panel = yes
- * (isto kao admincp.php).
- */
+#================================#
+#       TorrentTrader 3.00       #
+#  http://www.torrenttrader.uk   #
+#--------------------------------#
+#       Created by M-Jay         #
+#       Modified by Botanicar    #
+#================================#
 
 // ------------------------------------------------------------------
 // Konfiguracija
