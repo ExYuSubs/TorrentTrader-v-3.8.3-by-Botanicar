@@ -1,20 +1,11 @@
 <?php
-
 #================================#
-#       TorrentTrader 3.8.3      #
-#  http://torrenttrader.uk       #
+#       TorrentTrader 3.00       #
+#  http://www.torrenttrader.uk   #
 #--------------------------------#
 #       Created by M-Jay         #
-#       Modified by MicroMonkey, #
-#       Coco, Botanicar          #
+#       Modified by Botanicar    #
 #================================#
-#
-#  Changes (18.11.2026, Font Awesome round 2):
-#   - new look of the login form and the user box (classes from themes/default/ui.css)
-#   - images/default_avatar.png -> avatar with a Font Awesome user icon
-#   - <center>, inline colours and the layout table removed
-#   - connectable status shown as a coloured badge
-#
 
 if (!function_exists('begin_block')) {
     function begin_block(string $title = ''): void {
