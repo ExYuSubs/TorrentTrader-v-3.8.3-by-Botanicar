@@ -1,21 +1,11 @@
 <?php
-
 #================================#
-#       TorrentTrader 3.8.3      #
-#  http://torrenttrader.uk       #
+#       TorrentTrader 3.00       #
+#  http://www.torrenttrader.uk   #
 #--------------------------------#
 #       Created by M-Jay         #
-#       Modified by MicroMonkey, #
-#       Coco, Botanicar          #
+#       Modified by Botanicar    #
 #================================#
-#
-#  Changes (18.11.2026, same font size everywhere):
-#   - inline "font:20px / 16px / 14px Georgia, oblique" removed: the text now uses
-#     the font and size of the theme like the rest of the site
-#   - colours from the theme (red / orange / green follow the light / dark switch)
-#   - layout: notice line + label / value list (classes from themes/default/ui.css)
-#   - texts through tt_t() with English as the base, comments in English
-#
 
 if (!isset($GLOBALS["DBconnector"])) {
     require_once("backend/functions.php");
