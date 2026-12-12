@@ -1,24 +1,11 @@
 <?php
-
 #================================#
-#       TorrentTrader 3.8.3      #
-#  Text repair (broken letters)  #
+#       TorrentTrader 3.00       #
+#  http://www.torrenttrader.uk   #
+#--------------------------------#
+#       Created by M-Jay         #
+#       Modified by Botanicar    #
 #================================#
-#
-#  modules/admin/text-repair.php - repairs text that was saved with the wrong
-#  encoding (28.11.2026): "pustolovÅ¡Äina" -> "pustolovščina", "Iâ€™ve" -> "I've".
-#
-#  Tabs: torrent descriptions, torrent names, torrent comments, news.
-#  The page first shows every hit (left: now, right: after the repair), only
-#  the ticked rows are changed. Every old text is kept in the table
-#  text_repair_log (created by this page) and can be put back with "Undo".
-#  The repair itself is tt_unmojibake() in backend/extras.php; normal letters
-#  (š, č, ž, đ, ć) are never changed.
-#
-#  Security: class TEXT_REPAIR_CLASS (config.php, default 7 = Administrator),
-#  POST + CSRF token for every change, every change goes to the site log.
-#  Forum posts are repaired in Forum manager -> Repair text.
-#
 
 require_once("backend/functions.php");
 dbconn();
