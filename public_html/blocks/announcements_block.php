@@ -1,28 +1,11 @@
 <?php
-
 #================================#
-#       TorrentTrader 3.8.3      #
-#  http://torrenttrader.uk       #
+#       TorrentTrader 3.00       #
+#  http://www.torrenttrader.uk   #
 #--------------------------------#
 #       Created by M-Jay         #
-#       Modified by MicroMonkey, #
-#       Coco, Botanicar          #
+#       Modified by Botanicar    #
 #================================#
-#
-#  Changes (18.11.2026, Font Awesome round 2):
-#   - PHP 8: $CURUSER[username] without quotes was a Fatal error -> $CURUSER["username"]
-#   - new look: coloured bars with Font Awesome icons (ui.css), no <font> tags,
-#     no "bold 14px Times New Roman" and no fixed colours in the code
-#   - images/close.jpg and images/load.gif did not exist -> not needed any more
-#   - the site announcement opened through js/announcement.js, js/preview.js and
-#     clear_ann.php, which do not exist on this site. It now opens in place
-#     (no JavaScript) and "Delete this announcement" is handled by this block
-#     (the button posts to index.php, so no other page form is triggered)
-#   - links to pages that do not exist (snatched, required, staffbox, donatebox)
-#     are shown only when the page exists; the staff / donation bars are shown
-#     only when their page exists (there is nothing to open otherwise)
-#   - counters that need a missing table no longer break the page
-#
 
 if ($CURUSER)
 {
