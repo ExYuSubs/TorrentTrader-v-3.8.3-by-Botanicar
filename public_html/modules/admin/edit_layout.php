@@ -1,17 +1,10 @@
 <?php
-
 #================================#
-#   TorrentTrader - Layout Mgmt  #
+#       TorrentTrader 3.00       #
+#  http://www.torrenttrader.uk   #
 #--------------------------------#
-#  Drag & drop editor that lets  #
-#  class >= LAYOUT_EDITOR_CLASS  #
-#  propose a new homepage block  #
-#  order. Proposals are stored   #
-#  in pending_block_order.json   #
-#  and must be approved by a     #
-#  class >= LAYOUT_SUPERADMIN_-  #
-#  CLASS user before they go     #
-#  live (see index.php).         #
+#       Created by M-Jay         #
+#       Modified by Botanicar    #
 #================================#
 
 require_once("backend/functions.php");
