@@ -7,21 +7,6 @@
 #       Modified by Botanicar    #
 #================================#
 #
-#  Changes (18.11.2026, Font Awesome round 2):
-#   - toolbar: text buttons (B, I, U, QUOTE, URL...) -> Font Awesome icon buttons
-#   - the 28 smilies are no longer a column of images next to the text box;
-#     they open from one button above the text box (still images until the
-#     emoji round), "More smilies" and "More tags" are in the same pop-up
-#   - one small function wraps the selected text in tags (was 10 copies of the same code)
-#   - YouTube button inserted the Bosnian text "Ubaci YouTube link" -> [youtube][/youtube]
-#   - <big'> (broken tag) removed, no inline font styles
-#   - look comes from themes/default/ui.css (.tt-bb), +/- logic from js/ui.js
-#
-#  Emoji round (18.11.2026):
-#   - the smiley button opens the emoji picker with tabs (backend/smilies.php);
-#     a click inserts the code (e.g. :) ) at the cursor, the post shows the emoji
-#   - the 28 picture smilies (images/smilies/*.png) are no longer used
-#
 #  Usage stays the same:  textbbcode($form, $name, $content)
 #     $form    = form name
 #     $name    = textarea name
