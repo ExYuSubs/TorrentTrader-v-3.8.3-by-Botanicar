@@ -1,26 +1,11 @@
 <?php
-
 #================================#
-#       TorrentTrader 3.8.3      #
-#  http://torrenttrader.uk       #
+#       TorrentTrader 3.00       #
+#  http://www.torrenttrader.uk   #
 #--------------------------------#
 #       Created by M-Jay         #
-#       Modified by MicroMonkey, #
-#       Coco, Botanicar          #
+#       Modified by Botanicar    #
 #================================#
-#
-#  29.11.2026 - mail sending rewritten (Gmail / Outlook accept the mails):
-#   - every mail is a correct MIME mail: Date, Message-ID with the site domain,
-#     MIME-Version, UTF-8 subject (č ć š ž đ), quoted-printable body (no lines
-#     longer than 998 characters), HTML + plain text part
-#   - From is always the site address (SITEEMAIL), so SPF / DKIM / DMARC of the
-#     site domain fit; another From of the caller becomes Reply-To
-#   - envelope sender (Return-Path) = SITEEMAIL in both modes
-#   - SMTP: port 465 = SSL (SMTPS), other ports with mail_smtp_ssl = STARTTLS;
-#     one connection for many mails (begin_batch / end_batch)
-#   - optional DKIM signing in PHP (mail_dkim_*), for hosting without DKIM
-#   - Send() / sendmail() return true / false; the reason is in $TTMail->error
-#   - without the PHPMailer folder the mail is built by hand and sent with mail()
 #
 #  config.php (all optional except mail_type):
 #   $site_config['mail_type']          = 'php';   // 'php' = server (Postfix/Exim), 'smtp' = SMTP server
