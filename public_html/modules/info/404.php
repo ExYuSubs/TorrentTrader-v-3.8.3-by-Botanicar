@@ -2,27 +2,15 @@
 
 #================================#
 #       TorrentTrader 3.8.3      #
-#  __TT_SITENAME__ tracker - 404 page      #
+#  http://torrenttrader.uk       #
+#--------------------------------#
+#       Created by M-Jay         #
+#       Modified by MicroMonkey, #
+#       Coco, Botanicar          #
+#       Theme: default           #
 #================================#
-#
-#  modules/info/404.php - "404 File not found" page (25.11.2026)
-#   - big Font Awesome icon in the middle with pulsing rings around it
-#   - "404 FILE NOT FOUND", the address that was asked for, buttons
-#     Home / Back / Search
-#   - colours from the theme variables (follows the dark / light switch);
-#     no font definitions - the theme fonts are used
-#   - multi-language through tt_t() (keys in languages/*_extras.php)
-#
-#  Works in two ways:
-#   1. included by core/router.php when a page does not exist:
-#        require ROOT_DIR . '/modules/info/404.php'; exit;
-#   2. as Apache error page (.htaccess):  ErrorDocument 404 /404.php
-#      (route '404' => 'modules/info/404.php' in core/routes.php)
-#
 
-// Torrent clients (announce / scrape) can not read HTML: answer them with a
-// bencoded failure, so the client shows a clear message instead of
-// "Could not parse bencoded data".
+
 $tt404_uri = (string)($_SERVER['REDIRECT_URL'] ?? ($_SERVER['REQUEST_URI'] ?? ''));
 if (isset($_GET['info_hash']) || isset($_GET['peer_id']) || preg_match('#/(announce|scrape)(\.php)?(/|\?|$)#i', $tt404_uri)) {
 	$msg = 'Tracker URL not found (404) - re-download the .torrent file';
